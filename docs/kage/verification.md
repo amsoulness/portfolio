@@ -1,28 +1,20 @@
-# Kage homepage rebuild verification
+# Fresh Kage public-site rebuild
 
-## Implementation
-Homepage uses an isolated full-size Kage document. Old homepage archived under src/legacy/App.original.tsx. Other routes continue through the legacy application. All source content is inventoried in home-copy-verbatim.txt and home-content.json.
+The canonical generator is scripts/build-kage-fresh.py, followed by scripts/build-kage-public-pages.py. Both start from the untouched official Kage source, not the previous website markup. Earlier attempts are archived under src/legacy/kage-first-attempt. Do not run the old extraction/refinement scripts over the finished components.
 
-Official original SHA256: da0df3a0f9245e369d1c25e452fbc959aaaee21cb98b08115027c4a040c9531c (verified unchanged).
+Public routes use Kage documents with their original navigation, scene, camera chapters, gallery, list rows and footer. React portals mount functional tool controls inside the workspace chapter. Public pages do not import the former global styles. Only /our-space loads PrivateEntry and the legacy private route. Private-page source, API handlers and backend were not modified.
 
-Latest user request changes the palette to jade/ivory/charcoal. Typography uses Newsreader/Geist per supplied configuration. Renderer output is tinted via CSS; authored shader and camera logic retained. Supabase scene dependencies and selected Google Fonts are self-hosted; originals and source URLs are recorded in assets.json and custom-fonts.json. Original archival HTML retains its original remote references intentionally.
+Palette: jade, ivory and charcoal per the user correction. Typography: Newsreader/Geist. Camera and shader source are retained; CSS tints the renderer. Original source SHA256 remains da0df3a0f9245e369d1c25e452fbc959aaaee21cb98b08115027c4a040c9531c. Assets/font provenance is recorded in assets.json and custom-fonts.json.
 
-## Build and lint
-npm run build passed. npx eslint src/App.tsx src/KageHome.tsx passed. Full npm run lint reports 11 errors and one warning in existing/archived code; see lint-report.txt.
+## Validation
+- Production build passes.
+- Scoped lint for App, KagePublic and src/kage passes.
+- Full lint still reports 11 errors and one warning in existing/archived files (lint-report.txt).
+- Real Brave desktop: Session preloader completes; ASLNS wordmark and scene render; scrolling changes the camera; session consent and pairing controls mount.
+- Real Brave desktop: QR route renders all controls and its generated preview; gallery labels now number 01–05 correctly.
+- Fixed a startup exception when Kage chapter navigation received cross-route links. Internal portal navigation now targets the top window.
 
-## Browser checks
-Desktop 1440x900: preloader completed, scene and ASLNS wordmark rendered. Skills nav triggered a chapter/camera transition. No browser console errors observed.
-Mobile 390x844: preloader completed, scene, hero, navigation and chapter labels rendered.
-/tools loaded its five tools. /our-space loaded its sealed invitation screen. No private access was attempted.
+## Remaining verification
+Fresh public routes still require full mobile, reduced-motion, forced WebGL failure and every-card interaction coverage. Earlier homepage checks do not substitute for this new build. Authenticated WhatsApp/deployment operations were not submitted. Local Vite does not serve production analytics/API handlers; deployment behavior is unverified. Missing project artwork remains marked DRAFT; original scene artwork is not represented as user portfolio work.
 
-## Not yet verified
-Every chapter/card interaction; reduced-motion emulation; forced WebGL failure; authenticated private contents; production Vercel header/rewrite behavior; live analytics and visit-counter API (unavailable in plain Vite preview).
-
-## Content still requiring artwork
-The three creative projects retain exact descriptions and explicit DRAFT imagery labels. No invented portfolio work or client screenshots were introduced.
-
-## Release status
-Local kage-rebuild branch only. Main and production have not been changed.
-
-## Follow-up audit
-All six authored camera anchors remain present. Internal route links use target=_top. Static HTML asset audit found no missing local dependencies or external downloaded assets (canonical metadata excluded). Added matching jade fallback backgrounds and tinted the preview image. Local fault harness scripts/verify-kage-server.py serves forced-WebGL-failure and reduced-motion variants without modifying the production document. Browser access became unavailable when attempting these variants, so they remain unverified visually.
+Local kage-rebuild branch only. Main and production are unchanged.

@@ -1,0 +1,62 @@
+[
+  [
+    "tools",
+    "Tools for big ideas.",
+    "Five tools I built for things I needed: update a WhatsApp photo, work with images, make QR codes, try colors, and generate passwords."
+  ],
+  [
+    "session",
+    "Your bot. Your connection.",
+    "Link WhatsApp to Amsoulness in a few simple steps. Scan a QR or use your phone number. Then copy your session and deploy your bot."
+  ],
+  [
+    "deploy",
+    "Your bot. Anywhere.",
+    "Copy your private session from the session page, then choose how to deploy."
+  ],
+  [
+    "plugins",
+    "Plugins for your bot.",
+    "Copy an install command and send it to your bot from your owner account."
+  ],
+  [
+    "whatsapp",
+    "WhatsApp Profile Updater",
+    "Preview the whole photo, link your account, and update your profile picture."
+  ],
+  [
+    "image",
+    "Image Studio",
+    "Compress, convert or resize images right in your browser."
+  ],
+  [
+    "qr",
+    "QR Code Studio",
+    "Make a QR code for a link, a note, an email address or Wi-Fi."
+  ],
+  [
+    "color",
+    "Color Lab",
+    "Try color combinations, make gradients and save a palette you like."
+  ],
+  [
+    "password",
+    "Password Studio",
+    "Generate passwords or passphrases on your device."
+  ],
+  [
+    "render",
+    "Deploy on Render.",
+    "Connect GitHub. Configure your bot. Watch it go live."
+  ],
+  [
+    "koyeb",
+    "Deploy on Koyeb.",
+    "Configure once. Launch your bot. Rebuild from WhatsApp."
+  ],
+  [
+    "heroku",
+    "Deploy on Heroku.",
+    "Configure once. Launch your bot. Rebuild from WhatsApp."
+  ]
+]

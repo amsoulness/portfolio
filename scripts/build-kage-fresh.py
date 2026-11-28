@@ -1,0 +1,50 @@
+"""Build fresh from licensed pristine Kage, never from the former website markup."""
+from pathlib import Path
+from bs4 import BeautifulSoup
+from html import escape as e
+import json,re
+root=Path('public/kage');raw=(root/'kage.original.html').read_text(encoding='utf-8')
+for u in set(re.findall(r'https://[^\s\x22\x27<>]+\.webp',raw)):raw=raw.replace(u,'assets/'+u.split('/')[-1])
+d=BeautifulSoup(raw,'html.parser');data=json.loads(Path('docs/kage/home-content.json').read_text(encoding='utf-8'))
+def text(sel,value):d.select_one(sel).clear();d.select_one(sel).append(value)
+def html(sel,value):d.select_one(sel).clear();d.select_one(sel).append(BeautifulSoup(value,'html.parser'))
+def link(url,label):return '<a href="'+e(url)+'" target="_top">'+e(label)+'</a>'
+hero='I’m Emmanuel, a BCA student who builds web projects and edits videos. This is where I share what I’m learning, the things I make, and a few tools I wanted for myself.'
+text('title','AMSOULNESS | Emmanuel Cherian');d.select_one('meta[name="description"]')['content']=hero
+text('.brand-tx b','ASLNS');text('.brand-tx i','AMSOULNESS / ASLNS')
+html('.h-hero','<span class="mask-line"><span>Emmanuel</span></span><span class="mask-line"><span>Cherian.</span></span>');text('.hero-sub',hero)
+text('.eyebrow','✦ DEVELOPER × CREATIVE EDITOR');text('.hero-side span','ASLNS');text('.word-fb','ASLNS');text('.peek-cap b','ASLNS');text('.peek-cap i','AMSOULNESS / ASLNS')
+labels=['Projects','Cinematic Edits','Skills','Experience']
+for a,label in zip(d.select('.nav-links a'),labels):
+ for span in a.select('span'):span.string=label
+for chip,label in zip(d.select('.chip'),labels):chip.select_one('b').string=label;chip.select_one('p').string=''
+for sel,label in zip(['#gate','#pathways','#lessons'],labels):text(sel+' .sec-head .k',label)
+text('#gate h2','Things I’ve worked on.')
+text('#gate .lead','Amsoulness / ASLNS is my WhatsApp bot distribution with group moderation, media tools, scheduling, and community plugins. Link your account, get a private session, and choose where to deploy.')
+text('#gate .body','WhatsApp Automation Bot')
+a=d.select_one('#gate .arrowlink');a['href']='/session';a['target']='_top';a.select_one('span').string='Connect WhatsApp ↗'
+html('.gate-stats',''.join('<div>'+link(u,t)+'</div>' for u,t in [('/tools','TOOLS LAB'),('/session/deploy','Deploy bot ↗'),('/session/plugins','Plugins ↗')]))
+for card,item in zip(d.select('.cards .card'),data['creativeProjects']):
+ card.select_one('.card-lab b').string=item['title'];card.select_one('.card-lab .jp').string='DRAFT';card.select_one('.card-meta span').string=item['category'];card.append(BeautifulSoup('<p class="body">'+e(item['description'])+'</p><p class="k">'+e(' · '.join(item['tags']))+'</p>','html.parser'))
+text('#lessons h2','Technical × creative.');text('#lessons .body-lg','My creative toolkit')
+rows=d.select('#cur .les')
+content=[('Skills','<br>'.join(link(data['resourceLinks'][n],n)+' — '+e(data['skillDetails'][n]['description']) for n in data['skills'])),('VIDEO EDITING TOOLS','<br>'.join(link(data['resourceLinks'][x['name']],x['name'])+' — '+e(x['level'])+' · '+str(x['progress'])+'%' for x in data['editingTools'])),('A few things I’m into.','<br>'.join(link(x['url'],x['title'])+' — '+e(x['subtitle']) for x in data['inspirations'])),('Two worlds. One mindset.',"I'm Emmanuel Cherian, a BCA student at Al Azhar College of Arts and Science, affiliated with Mahatma Gandhi University, Kerala. I’m learning software development by building projects and figuring things out as I go.<br>Outside college, I edit videos as AMSOULNESS / ASLNS. I’m usually drawn to films, anime, web series and short-form edits, and I like trying new ways to tell a story."),('Beyond the code.','Kerala, India<br>BCA · Expected 2027<br>Software Development · Automation · AI<br>Technology · Programming · Music · Reading')]
+for row,(title,body) in zip(rows,content):
+ row.select_one('h3').clear();row.select_one('h3').string=title;row.select_one('p').clear();row.select_one('p').append(BeautifulSoup(body,'html.parser'));row.select_one('.t').string='ASLNS'
+text('#eternity .eyebrow','EXPERIENCE & EDUCATION');text('#eternity h2','Learning by doing.')
+html('#eternity .body-lg','<br><br>'.join(e(x['date'])+'<br>'+e(x['title'])+'<br>'+e(x['company'])+'<br>'+e(x['description']) for x in data['experiences']))
+a=d.select_one('#eternity .cta');a['href']='https://wa.me/'+data['WHATSAPP_NUMBER'];a['target']='_top';a.select_one('span').string='MESSAGE ON WHATSAPP ↗'
+text('.foot-brand p','Open to conversations about software development, creative editing, collaboration and new opportunities. The fastest way to reach me is WhatsApp.')
+for ul,items in zip(d.select('.foot-grid ul'),[[('/#gate','Projects'),('/#pathways','Cinematic Edits'),('/#lessons','Skills'),('/#eternity','Experience')],[('/tools','TOOLS LAB'),('/session','SESSION'),('/session/deploy','Deploy'),('/session/plugins','Plugins'),('/our-space','OUR LITTLE SPACE ♥')],[(data['EMAIL'],'SEND AN EMAIL'),(data['GITHUB'],'GITHUB'),(data['LINKEDIN'],'LINKEDIN'),(data['INSTAGRAM'],'INSTAGRAM @FT.ASLNS')]]):
+ ul.clear()
+ for u,t in items:ul.append(BeautifulSoup('<li>'+link(u,t)+'</li>','html.parser'))
+text('.foot-base','© 2026 AMSOULNESS / ASLNS — EMMANUEL CHERIAN · BUILT WITH CURIOSITY & CREATIVITY ✳')
+for el in d.select('.jp'):
+ if re.search('[\u3040-\u30ff\u3400-\u9fff]',el.get_text()):el.string='ASLNS'
+for icon in d.select('link[rel="icon"]'):icon.decompose()
+d.head.append(BeautifulSoup('<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="custom-fonts.css"><link rel="stylesheet" href="customization.css">','html.parser'))
+d.head.append(BeautifulSoup('<link rel="canonical" href="https://www.aslns.online/"><meta property="og:title" content="AMSOULNESS | Emmanuel Cherian"><meta property="og:description" content="'+e(hero)+'"><meta property="og:type" content="website"><meta property="og:url" content="https://www.aslns.online/">','html.parser'))
+out=str(d).replace('KAGE','ASLNS').replace('Kage','AMSOULNESS')
+out=re.sub(r"const names = \[.*?\];", "const names = ['Emmanuel Cherian', 'Projects', 'Cinematic Edits', 'Skills', 'Experience', 'Contact'];",out)
+out=out.replace("SECS.indexOf(document.querySelector(l.getAttribute('href')))","SECS.indexOf(l.hash && l.getAttribute('href').startsWith('#') ? document.getElementById(l.hash.slice(1)) : null)")
+(root/'index.html').write_text(out,encoding='utf-8')

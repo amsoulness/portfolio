@@ -71,7 +71,7 @@
       ]
     },
     {
-      "source": "/kage/index.html",
+      "source": "/kage/:page.html",
       "headers": [
         {
           "key": "X-Frame-Options",

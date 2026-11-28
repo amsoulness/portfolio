@@ -1,0 +1,33 @@
+/* Fresh controls inside the authored Kage document. No legacy stylesheet is loaded here. */
+.workspace-chapter{margin:64px 0;position:relative;z-index:8}
+.kage-workspace{background:rgba(5,10,11,.94);padding:clamp(20px,4vw,64px);border-block:1px solid #eee9de33;color:var(--bone);font-family:Geist,sans-serif;line-height:1.7;overflow-wrap:anywhere}
+.kage-workspace *{box-sizing:border-box;min-width:0}
+.kage-workspace h1,.kage-workspace h2,.kage-workspace h3{font-family:Newsreader,serif;font-weight:400;line-height:1.15;margin:24px 0}
+.kage-workspace h2{font-size:clamp(30px,4vw,54px)}.kage-workspace h3{font-size:28px}
+.kage-workspace p{margin:18px 0;max-width:75ch}
+.kage-workspace label{display:block;margin:18px 0;font-size:14px;letter-spacing:.02em}
+.kage-workspace input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),.kage-workspace select,.kage-workspace textarea{display:block;width:100%;font:inherit;color:var(--bone);background:#0a1112;border:1px solid #eee9de55;padding:14px;border-radius:0;margin-top:8px;min-height:48px}
+.kage-workspace option{background:#0a1112}.kage-workspace textarea{min-height:130px;resize:vertical}
+.kage-workspace input[type=checkbox],.kage-workspace input[type=radio]{accent-color:#2ba89b;width:20px;height:20px;vertical-align:middle;margin-right:12px}
+.kage-workspace button,.kage-workspace a[class*="primary"],.kage-workspace a[class*="secondary"]{font:500 12px/1.4 Geist,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--bone);background:transparent;border:1px solid #eee9de55;border-radius:0;padding:15px 20px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin:6px 8px 6px 0;max-width:100%}
+.kage-workspace button:hover,.kage-workspace button[aria-selected=true]{background:#2ba89b;color:#050a0b;border-color:#2ba89b}
+.kage-workspace button:disabled{opacity:.45;cursor:not-allowed}.kage-workspace :focus-visible{outline:2px solid #65d5bd;outline-offset:4px}
+.kage-workspace svg{vertical-align:middle;flex-shrink:0;max-width:100%}.kage-workspace img,.kage-workspace canvas{max-width:100%;height:auto;object-fit:contain}
+.kage-workspace fieldset{border:0;padding:0;margin:24px 0}.kage-workspace legend{font-size:24px}.kage-workspace details{padding:22px 0;border-block-start:1px solid #eee9de33}.kage-workspace summary{cursor:pointer}.kage-workspace pre,.kage-workspace code{white-space:pre-wrap;overflow-wrap:anywhere}
+.kage-workspace [role=alert]{color:#ffada3}.kage-workspace [role=tablist]{display:flex;flex-wrap:wrap;border-bottom:1px solid #eee9de44;margin:24px 0}
+.kage-workspace .route-list>a,.kage-workspace .as-plugin-card,.kage-workspace dl>div{display:block;padding:28px 0;border-bottom:1px solid #eee9de33}
+.kage-workspace [class*=grid],.kage-workspace [class*=split],.kage-workspace [class*=toolbar]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.kage-workspace .as-plugin-grid{display:block}.kage-workspace .as-plugin-card{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.kage-workspace [class*=heading],.kage-workspace [class*=kicker],.kage-workspace [class*=eyebrow]{letter-spacing:.08em}
+.kage-workspace [class*=panel],.kage-workspace [class*=card]{border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.kage-workspace .as-render-stages{display:flex;flex-wrap:wrap;gap:24px;list-style:none;padding:0}.kage-workspace .as-render-stages li{border-top:1px solid #eee9de44;padding:16px}.kage-workspace .as-render-stages small{display:block}
+.kage-workspace [class*=tabs]{display:flex;flex-wrap:wrap}.kage-workspace .as-session-nav,.kage-workspace .as-session-footer{display:none}
+@media(max-width:700px){.kage-workspace [class*=grid],.kage-workspace [class*=split],.kage-workspace [class*=toolbar],.kage-workspace .as-plugin-card{grid-template-columns:1fr}.kage-workspace{padding:20px}.workspace-chapter{margin-top:32px}}
+
+/* An open chapter, with functional controls laid out as editorial rows. */
+.kage-workspace{background:linear-gradient(90deg,rgba(5,10,11,.96),rgba(5,10,11,.78));padding:clamp(20px,4vw,64px);border:0}
+.as-section-number{display:block;font:12px/1.4 Geist,sans-serif;color:var(--ember);margin-bottom:18px;letter-spacing:.15em}
+.as-panel-title{display:flex;align-items:flex-start;gap:22px}.as-icon-tile{margin-top:30px}.as-pair-panel{max-width:860px}.as-plugin-link-panel{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:32px;border-top:1px solid #eee9de33;padding:36px 0;margin-top:32px}.as-plugin-link-panel a{justify-self:start}
+@media(max-width:700px){.as-plugin-link-panel{grid-template-columns:1fr}.as-panel-title{gap:12px}}
+
+.kage-workspace button{border-radius:0!important;box-shadow:none!important;background:transparent!important;color:var(--bone)!important;border-color:#eee9de55!important}.kage-workspace button:hover,.kage-workspace button[aria-selected=true]{background:#2ba89b!important;color:#050a0b!important}.kage-workspace h2 span,.kage-workspace h3 span{color:var(--ember)!important}

@@ -1,5 +1,5 @@
 .kage-home{position:fixed;inset:0;background:#05070a;z-index:1000;color:#dfe7e0;isolation:isolate}
 .kage-home-frame{display:block;width:100%;height:100%;border:0;filter:none}
 .kage-home-visits{position:absolute;bottom:12px;left:16px;z-index:1;pointer-events:none}
-.kage-home-visits .aslns-view-counter{background:#05070acc;border-color:#e0231c66;color:#dfe7e0;font:10px monospace;box-shadow:none}
+.kage-home-visits .aslns-view-counter{background:#05070acc;border-color:#2ba89b66;color:#dfe7e0;font:10px monospace;box-shadow:none}
 @media(max-width:600px){.kage-home-visits{bottom:calc(8px + env(safe-area-inset-bottom));left:8px}}

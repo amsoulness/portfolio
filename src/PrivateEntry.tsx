@@ -1,0 +1,7 @@
+import './index.css'
+import './responsive.css'
+import './theme-motion.css'
+import './RichTypography.css'
+import './KageFlow.css'
+import './Renovation.css'
+export {default} from './legacy/App.original'

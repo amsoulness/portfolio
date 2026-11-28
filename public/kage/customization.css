@@ -11,7 +11,6 @@ h1:not(.jp),h2:not(.jp),h3:not(.jp),.display:not(.jp){font-family:'Newsreader',G
 .body{font-size:17px}
 /* Authored renderer remains unchanged; tint only its visual output. */
 #gl{filter:hue-rotate(165deg)}
-.cards .card-fr{background-image:url('assets/favicon.svg');background-size:contain;background-color:#0a1112}
 
 .pre svg circle,.brand svg circle,.foot-brand svg circle{fill:#2ba89b}
 
