@@ -7,10 +7,10 @@ transforming...
 ✓ 2682 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/tools/index.html                            2.84 kB │ gzip:  1.14 kB
+dist/tools/index.html                            2.84 kB │ gzip:  1.15 kB
 dist/index.html                                  6.79 kB │ gzip:  2.16 kB
 dist/assets/CloudDeploy-OjMi4SDy.css             1.36 kB │ gzip:  0.57 kB
-dist/assets/main-CWt0lgZd.css                    1.39 kB │ gzip:  0.66 kB
+dist/assets/main-BD6bI_CS.css                    1.39 kB │ gzip:  0.66 kB
 dist/assets/RenderDeploy-dwQaVvhh.css            6.71 kB │ gzip:  1.71 kB
 dist/assets/PluginsPage-V77ASX1Z.css             9.89 kB │ gzip:  2.31 kB
 dist/assets/SessionPage-_QJjPtx9.css            10.05 kB │ gzip:  2.65 kB
@@ -33,23 +33,23 @@ dist/assets/ConnectionGraphic-BDeWTCy-.js        1.58 kB │ gzip:  0.60 kB
 dist/assets/createLucideIcon-iAjGl61D.js         3.08 kB │ gzip:  1.48 kB
 dist/assets/session-deployment-D73Cjqk1.js       3.88 kB │ gzip:  1.82 kB
 dist/assets/PluginCatalog-Q0NcTmnL.js            4.39 kB │ gzip:  1.78 kB
-dist/assets/PluginsPage-CjOfwdpm.js              5.89 kB │ gzip:  2.20 kB
+dist/assets/PluginsPage-hTaWPpFf.js              5.89 kB │ gzip:  2.20 kB
 dist/assets/CloudDeploy-BhEVi5ZJ.js              6.81 kB │ gzip:  2.73 kB
-dist/assets/CloudDeploy-DZaNLny2.js              7.58 kB │ gzip:  2.95 kB
+dist/assets/CloudDeploy-CoBMmkMg.js              7.58 kB │ gzip:  2.95 kB
 dist/assets/DeploymentHub-AtlPG9h5.js            8.41 kB │ gzip:  2.96 kB
 dist/assets/jsx-runtime-Wy9s6hX0.js              8.91 kB │ gzip:  3.39 kB
-dist/assets/DeployPage-1fcO9llS.js              10.28 kB │ gzip:  3.42 kB
+dist/assets/DeployPage-CZpXA7ZG.js              10.28 kB │ gzip:  3.43 kB
 dist/assets/SessionPage-UhooBrWA.js             10.77 kB │ gzip:  3.89 kB
-dist/assets/SessionPage-DuHo_b0O.js             12.60 kB │ gzip:  4.41 kB
+dist/assets/SessionPage-CFc0M2wq.js             12.60 kB │ gzip:  4.41 kB
 dist/assets/community-plugins-CU94HABp.js       13.85 kB │ gzip:  3.04 kB
 dist/assets/RenderDeploy-75cjJVIw.js            15.32 kB │ gzip:  4.95 kB
-dist/assets/RenderDeploy-BG7Cq3Xi.js            16.77 kB │ gzip:  5.35 kB
+dist/assets/RenderDeploy-DQ4o7Pn6.js            16.77 kB │ gzip:  5.35 kB
 dist/assets/browser-C65k9LF4.js                 24.99 kB │ gzip:  9.58 kB
 dist/assets/PrivatePage-BXoD-_s2.js             34.92 kB │ gzip: 11.73 kB
 dist/assets/ToolWorkbench-Co_EqeI6.js           74.31 kB │ gzip: 20.85 kB
-dist/assets/ToolsHub-6ImA_fCX.js                95.46 kB │ gzip: 26.93 kB
+dist/assets/ToolsHub-YTF1qTw3.js                95.46 kB │ gzip: 26.93 kB
 dist/assets/getCountryCallingCode-D-e3jmN-.js  120.97 kB │ gzip: 30.19 kB
-dist/assets/main-BnaOveDA.js                   218.77 kB │ gzip: 69.20 kB
-dist/assets/PrivateEntry-ClQm_nUU.js           246.89 kB │ gzip: 76.93 kB
+dist/assets/main-QPHiLj7e.js                   219.18 kB │ gzip: 69.34 kB
+dist/assets/PrivateEntry-D4ZmTvum.js           246.89 kB │ gzip: 76.94 kB
 
-✓ built in 685ms
+✓ built in 661ms

@@ -31,3 +31,11 @@
 @media(max-width:700px){.as-plugin-link-panel{grid-template-columns:1fr}.as-panel-title{gap:12px}}
 
 .kage-workspace button{border-radius:0!important;box-shadow:none!important;background:transparent!important;color:var(--bone)!important;border-color:#eee9de55!important}.kage-workspace button:hover,.kage-workspace button[aria-selected=true]{background:#2ba89b!important;color:#050a0b!important}.kage-workspace h2 span,.kage-workspace h3 span{color:var(--ember)!important}
+
+@media(max-width:700px){
+ .kage-workspace input,.kage-workspace select,.kage-workspace textarea{font-size:16px!important}
+ .kage-workspace [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ .kage-workspace [style*="gridTemplateColumns"]{grid-template-columns:minmax(0,1fr)!important}
+ .kage-workspace button{white-space:normal;overflow-wrap:anywhere}
+ .kage-workspace pre{max-width:100%;overflow:auto}
+}
