@@ -1,3 +1,5 @@
+if __import__('pathlib').Path('src/legacy/App.original.tsx').exists():
+ raise SystemExit('Legacy archive already exists; refusing to overwrite it.')
 from pathlib import Path
 import re,json
 p=Path('src/App.tsx');s=p.read_text(encoding='utf-8');s=re.sub(r"(['\"])\./",r'\1../',s);Path('src/legacy').mkdir(exist_ok=True);p.rename('src/legacy/App.original.tsx');Path('src/legacy/App.original.tsx').write_text(s,encoding='utf-8')

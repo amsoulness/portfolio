@@ -64,5 +64,6 @@ style=soup.new_tag('style');style.string='.aslns-picks{display:grid;grid-templat
 out=str(soup).replace("const word = 'KAGE'","const word = 'ASLNS'")
 # No source shaders/rig changed; only brand token in comments/text too.
 out=out.replace('KAGE','ASLNS').replace('Kage','AMSOULNESS')
+out=out.replace("const names = ['The Hidden Gate','The Sanmon','Still Gardens','Sacred Craft','Afterlight','Colophon'];","const names = ['Emmanuel Cherian','Projects','Cinematic Edits','Skills','Experience','Contact'];")
 p.write_text(out,encoding='utf-8')
 

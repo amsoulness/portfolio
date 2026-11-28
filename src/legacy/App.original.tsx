@@ -768,6 +768,7 @@ export default function App(){
     if (destination.origin !== window.location.origin) return
     const nextPath = normalizeSitePath(destination.pathname)
 
+    if (nextPath === '/') return
     if (destination.hash && nextPath !== path) return
     if (destination.hash && nextPath === path) {
       const section = document.getElementById(decodeURIComponent(destination.hash.slice(1)))
