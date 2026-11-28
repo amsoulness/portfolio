@@ -1,0 +1,74 @@
+
+> portfolio@0.0.0 lint
+> eslint .
+
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\PrivateAsciiMotif.tsx
+  152:3  error  React Hook "useEffect" is called conditionally. React Hooks must be called in the exact same order in every component render. Did you accidentally call a React Hook after an early return?  react-hooks/rules-of-hooks
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\PrivateButterflyScene.tsx
+   25:9   error  The value assigned to 'x' is not used in subsequent statements  no-useless-assignment
+   25:16  error  The value assigned to 'y' is not used in subsequent statements  no-useless-assignment
+  138:13  error  The value assigned to 'x' is not used in subsequent statements  no-useless-assignment
+  138:35  error  The value assigned to 'y' is not used in subsequent statements  no-useless-assignment
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\RenderDeploy.tsx
+  37:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\RenderDeploy.tsx:37:7
+  35 |     if (ticket) {
+  36 |       window.history.replaceState({}, '', window.location.pathname)
+> 37 |       setBusy('github')
+     |       ^^^^^^^ Avoid calling setState() directly within an effect
+  38 |       void request('/api/render/ticket', 'POST', { ticket }).then(d => { if (!mounted.current) return; connection.current = d.id; setLogin(d.login); setStep(1) }).catch(e => { if (mounted.current) setError(e.message) }).finally(() => { if (mounted.current) setBusy('') })
+  39 |     }
+  40 |     return () => { mounted.current = false; clearTimeout(pollTimer.current); document.title = title }  react-hooks/set-state-in-effect
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\ToolsHub.tsx
+  418:15   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\ToolsHub.tsx:418:15
+  416 |  useEffect(()=>{
+  417 |   let alive=true
+> 418 |   if(invalid){setSvg('');setError('Complete the content fields to generate your QR code.');return}
+      |               ^^^^^^ Avoid calling setState() directly within an effect
+  419 |   QRCode.toString(payload,{type:'svg',width:size,margin,color:{dark:fg,light:bg},errorCorrectionLevel:logo?'H':level}).then(markup=>{
+  420 |    const viewBox=markup.match(/viewBox="0:0 ([\d.]+) ([\d.]+)"/)
+  421 |    const units=viewBox?Number(viewBox[1]):size  react-hooks/set-state-in-effect
+  524:187  error  The value assigned to 'n' is not used in subsequent statements                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-useless-assignment
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\legacy\App.original.tsx
+  129:14  error    'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+  141:10  error    'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+  149:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\EMMANUEL CHERIAN\Documents\Codex\2026-11-13\https-chatgpt-com-s-cx-6af74101702c81919bf106acc274ef1a\work\portfolio-live\src\legacy\App.original.tsx:149:5
+  147 |   useEffect(()=>{
+  148 |     const controller=new AbortController()
+> 149 |     setFailed(false)
+      |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  150 |     getInspirationImage(item,controller.signal).then(url=>{if(!controller.signal.aborted)setImage(url)})
+  151 |     return ()=>controller.abort()
+  152 |   },[item.title])  react-hooks/set-state-in-effect
+  152:5   warning  React Hook useEffect has a missing dependency: 'item'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        react-hooks/exhaustive-deps
+
+✖ 12 problems (11 errors, 1 warning)
+

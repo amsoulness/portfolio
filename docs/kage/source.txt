@@ -1,0 +1,4 @@
+Source: https://threeui.com/landing-pages/kage.html
+SHA256: da0df3a0f9245e369d1c25e452fbc959aaaee21cb98b08115027c4a040c9531c
+Original preserved byte-for-byte. Downloaded 2026-11-28. User confirms ThreeUI license.
+Runtime, fonts, and 14 images downloaded from original dependencies. No scene reconstruction.

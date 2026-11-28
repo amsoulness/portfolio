@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://threeui.com/landing-pages/secret-pathways-assets/fonts.css",
+    "path": "public\\kage\\secret-pathways-assets\\fonts.css"
+  },
+  {
+    "url": "https://threeui.com/landing-pages/secret-pathways-assets/three.min.js",
+    "path": "public\\kage\\secret-pathways-assets\\three.min.js"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/basalt-stones.webp",
+    "path": "public\\kage\\assets\\basalt-stones.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/garden-bush.webp",
+    "path": "public\\kage\\assets\\garden-bush.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/hill.webp",
+    "path": "public\\kage\\assets\\hill.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/maple-leaves.webp",
+    "path": "public\\kage\\assets\\maple-leaves.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/pine-tree.webp",
+    "path": "public\\kage\\assets\\pine-tree.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/sakura-branch.webp",
+    "path": "public\\kage\\assets\\sakura-branch.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/shrine-ruins.webp",
+    "path": "public\\kage\\assets\\shrine-ruins.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/stone-lantern.webp",
+    "path": "public\\kage\\assets\\stone-lantern.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/tall-grass.webp",
+    "path": "public\\kage\\assets\\tall-grass.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/35388445965f970fa28af333/temple-wall.webp",
+    "path": "public\\kage\\assets\\temple-wall.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/6884c5281949d2c3530ad4cf/kage-approach.webp",
+    "path": "public\\kage\\assets\\kage-approach.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/6884c5281949d2c3530ad4cf/kage-lantern-court.webp",
+    "path": "public\\kage\\assets\\kage-lantern-court.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/6884c5281949d2c3530ad4cf/kage-moonwater.webp",
+    "path": "public\\kage\\assets\\kage-moonwater.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/6884c5281949d2c3530ad4cf/kage-sanmon-preview.webp",
+    "path": "public\\kage\\assets\\kage-sanmon-preview.webp"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/256fa8037be67fd4a857a660c328a09e4696a0fb5de166f1357534a81f738556.woff2",
+    "path": "public\\kage\\secret-pathways-assets\\256fa8037be67fd4a857a660c328a09e4696a0fb5de166f1357534a81f738556.woff2"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/cbc780c47e7975372debee1cad74f54bc38a3d366840a74b0af33bdd9ce5e8cf.woff2",
+    "path": "public\\kage\\secret-pathways-assets\\cbc780c47e7975372debee1cad74f54bc38a3d366840a74b0af33bdd9ce5e8cf.woff2"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/87832ba80d7ac0927a4c4c32588e0f92d368eca9ae70a99e720769ed7153bc3d.woff2",
+    "path": "public\\kage\\secret-pathways-assets\\87832ba80d7ac0927a4c4c32588e0f92d368eca9ae70a99e720769ed7153bc3d.woff2"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/919f3ce938b0deabdf894554f466747c789806daddc1e3ab2a01d4cff4464382.woff2",
+    "path": "public\\kage\\secret-pathways-assets\\919f3ce938b0deabdf894554f466747c789806daddc1e3ab2a01d4cff4464382.woff2"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/6a93626eb17466bfd9239cec66b2c371bb20381999776a5d16e2c22a92f00349.woff2",
+    "path": "public\\kage\\secret-pathways-assets\\6a93626eb17466bfd9239cec66b2c371bb20381999776a5d16e2c22a92f00349.woff2"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/98e3406af6c57c1b730a1f043cf087689fb16d2dc0bc37feb7d5f1860f55d01e.woff2",
+    "path": "public\\kage\\secret-pathways-assets\\98e3406af6c57c1b730a1f043cf087689fb16d2dc0bc37feb7d5f1860f55d01e.woff2"
+  },
+  {
+    "url": "https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/21150b504f3aa78ba6dd04a6d11dd938fdc7c354f7e93ee2312fa18046d3aabd.woff2",
+    "path": "public\\kage\\secret-pathways-assets\\21150b504f3aa78ba6dd04a6d11dd938fdc7c354f7e93ee2312fa18046d3aabd.woff2"
+  }
+]

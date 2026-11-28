@@ -1,0 +1,14 @@
+/* Typography selectors and scale ratios from supplied KAGE_TYPOGRAPHY recipe.
+   Palette override requested after the original-preservation instruction. */
+:root{--vermilion:#2ba89b;--ember:#65d5bd;--bone:#eee9de;--bone-dim:#bebfb6;--ink:#050a0b;--ink-2:#0a1112}
+body{font-family:'Geist',system-ui,sans-serif}
+body,.body,.body-lg,.num{font-weight:300}
+h1:not(.jp),h2:not(.jp),h3:not(.jp),.display:not(.jp){font-family:'Newsreader',Georgia,serif;font-weight:400}
+.display{letter-spacing:-.012em}
+.h-hero{font-size:clamp(26px,3.05vw,62px)}
+.h-sec{font-size:clamp(30px,4vw,80.87px)}
+.body-lg{font-size:clamp(14px,1.02vw,20px)}
+.body{font-size:17px}
+/* Authored renderer remains unchanged; tint only its visual output. */
+#world{filter:hue-rotate(165deg)}
+.cards .card-fr{background-image:url('assets/favicon.svg');background-size:contain;background-color:#0a1112}

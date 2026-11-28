@@ -1,0 +1,3 @@
+Supplied kage.html matches official download after stripping boundary whitespace.
+Official original preserved at public/kage/kage.original.html.
+Latest user preference overrides vermilion: jade, ivory, charcoal.

@@ -69,6 +69,15 @@
           "value": "SAMEORIGIN"
         }
       ]
+    },
+    {
+      "source": "/kage/index.html",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
     }
   ],
   "rewrites": [
