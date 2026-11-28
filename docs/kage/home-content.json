@@ -1,0 +1,267 @@
+{
+  "GITHUB": "https://github.com/amsoulness",
+  "LINKEDIN": "https://linkedin.com/in/aslns/",
+  "INSTAGRAM": "https://www.instagram.com/ft.aslns/",
+  "EMAIL": "mailto:godblessyou20061@gmail.com",
+  "WHATSAPP_NUMBER": "918848060663",
+  "skills": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "C",
+    "CSS",
+    "Node.js",
+    "Problem Solving",
+    "Cybersecurity",
+    "AI Fundamentals",
+    "Creative Development"
+  ],
+  "skillDetails": {
+    "Python": {
+      "category": "LANGUAGE",
+      "description": "Automation & scripting",
+      "accent": "#ffd34e",
+      "mark": "01"
+    },
+    "Java": {
+      "category": "LANGUAGE",
+      "description": "Object-oriented systems",
+      "accent": "#f16e60",
+      "mark": "02"
+    },
+    "JavaScript": {
+      "category": "WEB ENGINE",
+      "description": "Interactive experiences",
+      "accent": "#f7df1e",
+      "mark": "03"
+    },
+    "C": {
+      "category": "LANGUAGE",
+      "description": "Core programming",
+      "accent": "#79b9ff",
+      "mark": "04"
+    },
+    "CSS": {
+      "category": "WEB DESIGN",
+      "description": "Visual styling & layouts",
+      "accent": "#5cc8ff",
+      "mark": "05"
+    },
+    "Node.js": {
+      "category": "RUNTIME",
+      "description": "Backend development",
+      "accent": "#7bd46b",
+      "mark": "06"
+    },
+    "Problem Solving": {
+      "category": "MINDSET",
+      "description": "Logic & critical thinking",
+      "accent": "#c2a1ff",
+      "mark": "07"
+    },
+    "Cybersecurity": {
+      "category": "SECURITY",
+      "description": "Digital protection",
+      "accent": "#72e5d1",
+      "mark": "08"
+    },
+    "AI Fundamentals": {
+      "category": "ARTIFICIAL INTELLIGENCE",
+      "description": "Models & emerging tools",
+      "accent": "#f09de9",
+      "mark": "09"
+    },
+    "Creative Development": {
+      "category": "CREATIVE TECH",
+      "description": "Code meets design",
+      "accent": "#ffb67a",
+      "mark": "10"
+    }
+  },
+  "creativeProjects": [
+    {
+      "title": "Cinematic Edits",
+      "category": "CREATIVE / CINEMATIC",
+      "description": "Movie, web-series and anime edits with deliberate pacing, sound design, transitions and cinematic visual effects.",
+      "tags": [
+        "After Effects",
+        "Storytelling",
+        "VFX"
+      ]
+    },
+    {
+      "title": "Reels & Short-Form",
+      "category": "CREATIVE / SOCIAL",
+      "description": "Fast-paced social edits combining kinetic typography, rhythmic cuts and engaging visual storytelling.",
+      "tags": [
+        "Reels",
+        "Motion",
+        "Editing"
+      ]
+    },
+    {
+      "title": "Independent Client Work",
+      "category": "CREATIVE / CLIENTS",
+      "description": "Independent video editing assignments, including creative work connected with Dubai.",
+      "tags": [
+        "Post-production",
+        "Clients",
+        "Creative"
+      ]
+    }
+  ],
+  "editingTools": [
+    {
+      "name": "Adobe After Effects",
+      "level": "Intermediate to advanced",
+      "progress": 82
+    },
+    {
+      "name": "Adobe Premiere Pro",
+      "level": "Basic",
+      "progress": 42
+    },
+    {
+      "name": "DaVinci Resolve",
+      "level": "Beginner",
+      "progress": 25
+    }
+  ],
+  "experiences": [
+    {
+      "date": "30 MAR — 20 MAY 2026",
+      "title": "Cyber Security Internship",
+      "company": "Adzink Studio",
+      "description": "Participated in cybersecurity internship activities and practical assignments."
+    },
+    {
+      "date": "19 — 23 OCT 2024",
+      "title": "AI Project Development",
+      "company": "AccelerateX",
+      "description": "Completed a five-day program focused on AI modelling, data processing and implementation."
+    },
+    {
+      "date": "INDEPENDENT CREATIVE PRACTICE",
+      "title": "Self-Taught Video Editor",
+      "company": "AMSOULNESS / ASLNS",
+      "description": "Approximately five years of creative exploration in movie, web-series, anime, social and independent client edits."
+    },
+    {
+      "date": "2024 — 2027 (EXPECTED)",
+      "title": "Bachelor of Computer Applications",
+      "company": "Al Azhar College of Arts and Science",
+      "description": "Mahatma Gandhi University, Kerala."
+    }
+  ],
+  "resourceLinks": {
+    "Python": "https://www.python.org/",
+    "Java": "https://www.java.com/",
+    "JavaScript": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "C": "https://en.cppreference.com/w/c",
+    "CSS": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "Node.js": "https://nodejs.org/",
+    "Problem Solving": "https://en.wikipedia.org/wiki/Problem_solving",
+    "Cybersecurity": "https://www.cisa.gov/",
+    "AI Fundamentals": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+    "Creative Development": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    "Adobe After Effects": "https://www.adobe.com/products/aftereffects.html",
+    "Adobe Premiere Pro": "https://www.adobe.com/products/premiere.html",
+    "DaVinci Resolve": "https://www.blackmagicdesign.com/products/davinciresolve",
+    "After Effects": "https://www.adobe.com/products/aftereffects.html",
+    "VFX": "https://en.wikipedia.org/wiki/Visual_effects",
+    "Storytelling": "https://en.wikipedia.org/wiki/Storytelling",
+    "Reels": "https://www.instagram.com/",
+    "Motion": "https://en.wikipedia.org/wiki/Motion_graphics",
+    "Editing": "https://en.wikipedia.org/wiki/Video_editing",
+    "Post-production": "https://en.wikipedia.org/wiki/Post-production",
+    "Clients": "https://en.wikipedia.org/wiki/Freelancer",
+    "Creative": "https://en.wikipedia.org/wiki/Creativity",
+    "Automation": "https://en.wikipedia.org/wiki/Automation"
+  },
+  "inspirations": [
+    {
+      "category": "WEB SERIES",
+      "title": "Game of Thrones",
+      "subtitle": "HBO · Fantasy series",
+      "url": "https://en.wikipedia.org/wiki/Game_of_Thrones",
+      "wiki": "Game of Thrones",
+      "image": "/game-of-thrones-art.jpg",
+      "monogram": "G"
+    },
+    {
+      "category": "ANIME",
+      "title": "Attack on Titan",
+      "subtitle": "Anime · Dark fantasy",
+      "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "wiki": "Attack on Titan (TV series)",
+      "image": "/attack-on-titan-art.jpg",
+      "monogram": "進"
+    },
+    {
+      "category": "ANIME",
+      "title": "Solo Leveling",
+      "subtitle": "Anime · Action fantasy",
+      "url": "https://en.wikipedia.org/wiki/Solo_Leveling",
+      "wiki": "Solo Leveling",
+      "image": "/solo-leveling-art.jpg",
+      "monogram": "S"
+    },
+    {
+      "category": "K-DRAMA",
+      "title": "Guardian: The Lonely and Great God",
+      "subtitle": "Goblin · Korean drama",
+      "url": "https://en.wikipedia.org/wiki/Guardian:_The_Lonely_and_Great_God",
+      "wiki": "Guardian: The Lonely and Great God",
+      "monogram": "G"
+    },
+    {
+      "category": "MUSIC",
+      "title": "Angel",
+      "subtitle": "Massive Attack · Mezzanine",
+      "url": "https://en.wikipedia.org/wiki/Mezzanine_(album)",
+      "wiki": "Mezzanine (album)",
+      "monogram": "♫"
+    },
+    {
+      "category": "MUSIC",
+      "title": "Lilith",
+      "subtitle": "Saint Avangeline · Music",
+      "url": "https://www.youtube.com/results?search_query=Saint+Avangeline+Lilith",
+      "monogram": "♪"
+    },
+    {
+      "category": "BOOKS",
+      "title": "The Culture Code",
+      "subtitle": "Daniel Coyle · Book",
+      "url": "https://en.wikipedia.org/wiki/Daniel_Coyle_(author)",
+      "wiki": "Daniel Coyle (author)",
+      "monogram": "C"
+    },
+    {
+      "category": "TECHNOLOGY",
+      "title": "ChatGPT",
+      "subtitle": "OpenAI · AI assistant",
+      "url": "https://chatgpt.com/",
+      "wiki": "ChatGPT",
+      "image": "/chatgpt-art.png",
+      "monogram": "✳"
+    },
+    {
+      "category": "TECHNOLOGY",
+      "title": "Gemini",
+      "subtitle": "Google · AI assistant",
+      "url": "https://gemini.google.com/",
+      "wiki": "Gemini (chatbot)",
+      "image": "/gemini-art.webp",
+      "monogram": "✦"
+    },
+    {
+      "category": "VIDEO EDITING",
+      "title": "Adobe After Effects",
+      "subtitle": "Motion graphics · VFX",
+      "url": "https://www.adobe.com/products/aftereffects.html",
+      "image": "/after-effects-art.webp",
+      "monogram": "Ae"
+    }
+  ]
+}
