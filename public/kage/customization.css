@@ -14,3 +14,8 @@ h1:not(.jp),h2:not(.jp),h3:not(.jp),.display:not(.jp){font-family:'Newsreader',G
 .cards .card-fr{background-image:url('assets/favicon.svg');background-size:contain;background-color:#0a1112}
 
 .pre svg circle,.brand svg circle,.foot-brand svg circle{fill:#2ba89b}
+
+/* Keep the non-WebGL presentation and small preview in the same palette. */
+.peek-fr{filter:hue-rotate(165deg)}
+.no-webgl body{background:radial-gradient(11vw 11vw at 73% 17%,#2ba89b,rgba(43,168,155,.45) 44%,transparent 72%),radial-gradient(38vw 32vw at 50% 46%,rgba(101,213,189,.22),transparent 74%),#050a0b;background-attachment:fixed}
+.no-webgl .card-fr{background:linear-gradient(150deg,#101d1b,#0a1112 62%,#10221e)}

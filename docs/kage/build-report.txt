@@ -40,4 +40,4 @@ dist/assets/SessionPage-BLUYtNq_.js         133.47 kB │ gzip: 34.45 kB
 dist/assets/main-CIx23z4Q.js                214.89 kB │ gzip: 67.66 kB
 dist/assets/App.original-BqrAUPtf.js        246.61 kB │ gzip: 76.78 kB
 
-✓ built in 848ms
+✓ built in 789ms

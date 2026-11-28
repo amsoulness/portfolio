@@ -1,0 +1,17 @@
+{
+  "missing_local_assets": [],
+  "external_asset_references": [],
+  "route_links_missing_top_target": [],
+  "chapter_ids": [
+    "hero",
+    "gate",
+    "pathways",
+    "lessons",
+    "eternity",
+    null
+  ],
+  "notes": [
+    "Canonical https://aslns.online/ is metadata, not a downloaded asset.",
+    "Canvas toDataURL expression is generated at runtime, not a file reference."
+  ]
+}

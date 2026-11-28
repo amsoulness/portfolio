@@ -23,3 +23,6 @@ The three creative projects retain exact descriptions and explicit DRAFT imagery
 
 ## Release status
 Local kage-rebuild branch only. Main and production have not been changed.
+
+## Follow-up audit
+All six authored camera anchors remain present. Internal route links use target=_top. Static HTML asset audit found no missing local dependencies or external downloaded assets (canonical metadata excluded). Added matching jade fallback backgrounds and tinted the preview image. Local fault harness scripts/verify-kage-server.py serves forced-WebGL-failure and reduced-motion variants without modifying the production document. Browser access became unavailable when attempting these variants, so they remain unverified visually.
