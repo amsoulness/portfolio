@@ -17,3 +17,5 @@ document.querySelectorAll('[data-chip]').forEach((chip,index)=>{
  const go=()=>document.getElementById(ids[index])?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  chip.addEventListener('click',go);chip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
 });
+
+import('./top-dock.js').catch(error => console.warn('Dock unavailable; original navigation retained.', error));
