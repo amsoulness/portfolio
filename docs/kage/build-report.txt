@@ -52,4 +52,4 @@ dist/assets/getCountryCallingCode-D-e3jmN-.js  120.97 kB │ gzip: 30.19 kB
 dist/assets/main-QPHiLj7e.js                   219.18 kB │ gzip: 69.34 kB
 dist/assets/PrivateEntry-D4ZmTvum.js           246.89 kB │ gzip: 76.94 kB
 
-✓ built in 661ms
+✓ built in 731ms

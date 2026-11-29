@@ -2253,7 +2253,8 @@ function tx(canvasEl, o) {
   const t = new THREE.CanvasTexture(canvasEl);
   t.wrapS = t.wrapT = o.wrap || THREE.ClampToEdgeWrapping;
   if (o.repeat) t.repeat.set(o.repeat[0], o.repeat[1]);
-  t.anisotropy = Math.min(o.aniso || 8, maxAniso);
+  t.anisotropy = Math.min(o.aniso || (LOW ? 4 : 8), maxAniso);
+  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
   if (o.srgb !== false) t.encoding = THREE.sRGBEncoding;
   t.needsUpdate = true;
   return t;
@@ -2490,7 +2491,7 @@ function buildShell() {
   const platMat = new THREE.MeshStandardMaterial({
     map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], aniso: 16 }),
     normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], srgb: false, aniso: 16 }),
-    normalScale: new THREE.Vector2(.18, .18), roughness: .93, metalness: .02, color: 0x58636a
+    normalScale: new THREE.Vector2(.18, .18), roughness: .93, metalness: .02, color: 0x68716b
   });
   /* the podium the hall stands on */
   const plat = new THREE.Mesh(new THREE.BoxGeometry(42, PODIUM, 24), platMat);
@@ -2525,7 +2526,7 @@ function buildTemple() {
   const g = new THREE.Group();
   /* One board library, sampled at two scales: the hall's flanks want the grain
      long and lying down, the columns want it running their own length. */
-  const timber = surface(wallWood(), [4, 1.6], { color: 0x565150, normal: 1.5 });
+  const timber = surface(wallWood(), [4, 1.6], { color: 0x70665b, normal: 1.5 });
   const post   = surface(postWood(), [1.1, 1.0], { color: 0x8a746d, normal: 1.05, metalness: .03 });
   const gold   = new THREE.MeshStandardMaterial({ color: 0x8f6f2e, roughness: .38, metalness: .78 });
   const rf = lib('roof', () => texRoof());
@@ -3821,9 +3822,9 @@ function buildCardCloth() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight(0x53838f, 0x060a08, .13));
+  scene.add(new THREE.HemisphereLight(0x78958e, 0x100d09, .22));
 
-  const key = new THREE.DirectionalLight(0xb6dbe4, 1.22);
+  const key = new THREE.DirectionalLight(0xc5d7d1, 1.22);
   key.position.set(2.6, 21, 2.5);
   key.target.position.set(0, 2.2, -12.5); scene.add(key.target);
   if (WANT_SHADOW) {
@@ -4515,8 +4516,13 @@ const INTRO = { t0: 0 };
 
 function resize() {
   const w = vpW(), h = vpH();
+  if (!w || !h || !renderer) return;
   document.documentElement.style.setProperty('--vw', w + 'px');
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP) * PERF.scale);
+  const deviceScale = Math.min(devicePixelRatio || 1, DPR_CAP) * PERF.scale;
+  const maxSide = renderer.capabilities.maxTextureSize;
+  const pixelBudget = LOW ? 2200000 : 6500000;
+  const safeScale = Math.min(deviceScale, maxSide / w, maxSide / h, Math.sqrt(pixelBudget / (w * h)));
+  renderer.setPixelRatio(safeScale);
   renderer.setSize(w, h, true);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   const pw = renderer.domElement.width, ph = renderer.domElement.height;
@@ -4621,7 +4627,7 @@ function frame(now) {
 
   if (!PERF.locked && clock > 2.2) {
     PERF.acc += raw; PERF.n++;      /* … but the governor reads the truth */
-    if (PERF.n >= 40 || PERF.acc > .9) {
+    if (PERF.n >= 120 || PERF.acc > 2.5) {
       const avg = PERF.acc / PERF.n; PERF.acc = 0; PERF.n = 0;
       if (avg > .0230 && PERF.scale > .55) { PERF.scale = Math.max(.55, PERF.scale * (avg > .05 ? .64 : .85)); resize(); }
       else if (avg < .0138 && PERF.scale < 1) { PERF.scale = Math.min(1, PERF.scale + .08); resize(); }
