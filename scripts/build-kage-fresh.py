@@ -80,6 +80,10 @@ out=re.sub(r'const CAM = \[.*?\];', """const CAM = [
  {p:[9,5,-8],t:[-4,6,-30],fov:48},
  {p:[10,9,-15],t:[-4,5,-30],fov:50},
  {p:[1,15,-10],t:[0,2,-30],fov:52}];""",out,flags=re.S)
+out=out.replace('const geo = new THREE.IcosahedronGeometry(s[2], 2);','const geo = new THREE.IcosahedronGeometry(s[2], LOW ? 2 : 4);')
+out=out.replace('const mat = new THREE.MeshStandardMaterial({ color: 0x141a1c, roughness: .46, metalness: .10 });','const mat = surface(texStone(404),[2,2],{color:0x89938a,normal:1.2,roughness:.52});')
+out=out.replace('uGrain: { value: .006 }','uGrain: { value: .002 }')
+out=out.replace('  updateLeaves(dt);', '  if(!REDUCE && WORLD.gardenWater) {WORLD.gardenWater.material.normalMap.offset.set(clock*.008,clock*.004); }\n  updateLeaves(dt);')
 out=out.replace('</head>','<link rel="stylesheet" href="garden-layout.css"></head>')
 
 out=out.replace('</body>', '<script src="navigation.js"></script></body>')

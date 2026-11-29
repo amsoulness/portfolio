@@ -2494,10 +2494,14 @@ function buildShell() {
 function buildAslnsGarden() {
  const garden=new THREE.Group();garden.name='ASLNS moon garden';
  const wood=surface(wallWood(),[2,1],{color:0x796d55,normal:.7,roughness:.72});
- const stone=new THREE.MeshStandardMaterial({color:0x46594e,roughness:.95});
+ const loader=new THREE.TextureLoader();
+ for(const [slot,file,srgb] of [['map','Diffuse',true],['normalMap','nor_gl',false],['roughnessMap','Rough',false]]){
+  loader.load('assets/pbr/wood-'+file+'.jpg',texture=>{texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(1,2);texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(srgb)texture.encoding=THREE.sRGBEncoding;wood[slot]?.dispose();wood[slot]=texture;wood.color.setHex(0xa6a08c);wood.needsUpdate=true;});
+ }
+ const stone=surface(texStone(82,{base:[95,102,91]}),[1.5,1.5],{color:0x9aab99,normal:1.1,roughness:.62});
  const brass=new THREE.MeshStandardMaterial({color:0xbdaa70,metalness:.65,roughness:.36});
  const paper=new THREE.MeshStandardMaterial({color:0xf0d8a1,emissive:0xffb85d,emissiveIntensity:1.1,roughness:.8});
- function mesh(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);garden.add(m);return m;}
+ function mesh(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;garden.add(m);return m;}
  // A low arched timber bridge spans the pond horizontally, a new silhouette.
  const bz=-25;
  for(let i=0;i<49;i++){
@@ -2514,7 +2518,8 @@ function buildAslnsGarden() {
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),48,.09,6,false),wood,0,0,0);
  }
  // Quiet water with physical roughness and thin moving concentric ripples.
- mesh(new THREE.CylinderGeometry(90,90,.14,64),new THREE.MeshStandardMaterial({color:0x102d29,metalness:.68,roughness:.24}),0,.04,-29);
+ const waterMaterial=new THREE.MeshPhysicalMaterial({color:0x0a1918,metalness:.45,roughness:.12,clearcoat:1,clearcoatRoughness:.07,normalMap:tx(texFloor().normal,{srgb:false,wrap:THREE.RepeatWrapping,repeat:[18,18]}),normalScale:new THREE.Vector2(.12,.12)});
+ const water=mesh(new THREE.CylinderGeometry(90,90,.14,96),waterMaterial,0,.04,-29);water.castShadow=false;WORLD.gardenWater=water;
  WORLD.gardenRipples=[];
  for(let i=0;i<(LOW?5:10);i++){
   const material=new THREE.MeshBasicMaterial({color:0xa4c9b5,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});
@@ -2533,8 +2538,12 @@ function buildAslnsGarden() {
  for(let i=0;i<(LOW?10:18);i++){
   const x=Math.sin(i*2.4)*(9+i*.45),y=5+(i%6)*2.0,z=-18-(i%7)*4.5;
   const lamp=new THREE.Group();lamp.position.set(x,y,z);lamp.userData.baseY=y;lamp.userData.phase=i*1.7;
-  const shade=new THREE.Mesh(new THREE.SphereGeometry(.44,12,8),paper);shade.scale.set(1,1.35,1);lamp.add(shade);
+  const shade=new THREE.Mesh(new THREE.SphereGeometry(.44,24,16),paper);shade.scale.set(1,1.35,1);lamp.add(shade);
   for(const h of [-.56,.56]){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.1,12),wood);cap.position.y=h;lamp.add(cap)}
+  for(let r=0;r<8;r++){
+   const rib=new THREE.Mesh(new THREE.TorusGeometry(.445,.009,4,32),brass);rib.rotation.y=r*Math.PI/8;rib.scale.y=1.35;lamp.add(rib);
+  }
+  if(i<4){const light=new THREE.PointLight(0xffcb88,1.8,12,2);lamp.add(light)}
   garden.add(lamp);WORLD.gardenLanterns.push(lamp);
   const gleam=mesh(new THREE.PlaneGeometry(.20,2.2),new THREE.MeshBasicMaterial({color:0xe9b76e,transparent:true,opacity:.12,depthWrite:false}),x,.14,z);gleam.rotation.x=-Math.PI/2;
  }
@@ -2547,6 +2556,15 @@ function buildAslnsGarden() {
  }
  mesh(mergeGeos(foliage),new THREE.MeshStandardMaterial({color:0x65896b,roughness:.9}),0,0,0);
  scene.add(garden);WORLD.temple=garden;WORLD.templeTop=18;
+ const rim=new THREE.DirectionalLight(0xb4d4ed,.85);rim.position.set(-18,16,-35);rim.target.position.set(0,3,-25);scene.add(rim,rim.target);
+ const warm=new THREE.PointLight(0xffbb71,4,32,2);warm.position.set(2,5,-22);scene.add(warm);
+ // One static environment capture provides real surrounding geometry in specular highlights.
+ const env=new THREE.WebGLCubeRenderTarget(LOW?128:256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+ const probe=new THREE.CubeCamera(.1,160,env);probe.position.set(0,1,-25);scene.add(probe);
+ water.visible=false;probe.update(renderer,scene);water.visible=true;
+ waterMaterial.envMap=env.texture;waterMaterial.envMapIntensity=1.2;waterMaterial.needsUpdate=true;
+ wood.envMap=env.texture;wood.envMapIntensity=.2;wood.needsUpdate=true;
+
 }
 
 function buildTemple() {
@@ -2908,12 +2926,12 @@ function buildMaple(seed, x, z, scale) {
 }
 
 function buildRocks() {
-  const mat = new THREE.MeshStandardMaterial({ color: 0x141a1c, roughness: .46, metalness: .10 });
+  const mat = surface(texStone(404),[2,2],{color:0x89938a,normal:1.2,roughness:.52});
   const rnd = mulberry32(404), n = noise2D(88);
   const spots = [[-6.2, -5.4, .95], [-7.4, -2.1, .7], [6.6, -7.2, .8], [8.0, -4.0, 1.05],
                  [-9.0, -8.4, 1.15], [9.6, -9.2, .9], [3.4, -7.8, .55], [-3.2, -8.6, .6]];
   spots.forEach((s, i) => {
-    const geo = new THREE.IcosahedronGeometry(s[2], 2);
+    const geo = new THREE.IcosahedronGeometry(s[2], LOW ? 2 : 4);
     const p = geo.attributes.position;
     for (let v = 0; v < p.count; v++) {
       const vx = p.getX(v), vy = p.getY(v), vz = p.getZ(v);
@@ -3944,7 +3962,7 @@ function initPost() {
   POST.comp = new THREE.ShaderMaterial({
     uniforms: {
       tS: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) },
-      uT: { value: 0 }, uBloom: { value: .34 }, uCA: { value: 1 }, uGrain: { value: .006 },
+      uT: { value: 0 }, uBloom: { value: .34 }, uCA: { value: 1 }, uGrain: { value: .002 },
       uVig: { value: 1 }, uExp: { value: .62 }, uFade: { value: 1 }, uSat: { value: 1.05 }
     },
     vertexShader: QUAD_VS,
@@ -4626,6 +4644,7 @@ function updateWorld(dt) {
   });
   if(!REDUCE && WORLD.gardenLanterns) WORLD.gardenLanterns.forEach(l=>{l.position.y=l.userData.baseY+Math.sin(clock*.42+l.userData.phase)*.28; l.rotation.z=Math.sin(clock*.3+l.userData.phase)*.055;});
   if(!REDUCE && WORLD.gardenRipples) WORLD.gardenRipples.forEach(r=>{const k=(clock*.16+r.userData.phase)%1;r.scale.setScalar(1+k*4);r.material.opacity=Math.sin(k*Math.PI)*.11;});
+  if(!REDUCE && WORLD.gardenWater) {WORLD.gardenWater.material.normalMap.offset.set(clock*.008,clock*.004); }
   updateLeaves(dt);
   updateWisps(dt);
   if (CARDS.length) CARDS.forEach(C => { const u = C.cam.userData; u.push = damp(u.push, u.want, 3.4, dt); });
