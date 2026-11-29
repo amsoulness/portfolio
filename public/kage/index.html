@@ -2242,7 +2242,7 @@ function initGL() {
      moved the hall by 0.18 of a luminance unit, the fog colour moves it
      properly. And it reaches by distance, so the foreground does not
      follow it down. */
-  scene.fog = new THREE.FogExp2(0x050a0e, 0.0168);
+  scene.fog = new THREE.FogExp2(0x07100e, 0.009);
   scene.background = new THREE.Color(0x060a0d);
   camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 220);
   scene.add(camera);
@@ -2523,7 +2523,7 @@ function buildShell() {
    ground floor lit from inside so the lattice reads as the only warm thing
    for two hundred metres.                                                 */
 /* ASLNS original garden geometry. Uses existing Three.js runtime and material library. */
-function buildAslnsGarden() {
+async function buildAslnsGarden() {
  const garden=new THREE.Group();garden.name='ASLNS moon garden';
  const wood=surface(wallWood(),[2,1],{color:0x796d55,normal:.7,roughness:.72});
  const loader=new THREE.TextureLoader();
@@ -2590,6 +2590,31 @@ function buildAslnsGarden() {
  scene.add(garden);WORLD.temple=garden;WORLD.templeTop=18;
  const rim=new THREE.DirectionalLight(0xb4d4ed,.85);rim.position.set(-18,16,-35);rim.target.position.set(0,3,-25);scene.add(rim,rim.target);
  const warm=new THREE.PointLight(0xffbb71,4,32,2);warm.position.set(2,5,-22);scene.add(warm);
+ // Detailed CC0 geometry shares buffers/materials through instancing.
+ try {
+  const {GLTFLoader}=await import('./vendor/GLTFLoader.js');
+  const assetLoader=new GLTFLoader();
+  const results=await Promise.allSettled(['fern_02','rock_moss_set_01'].map(id=>assetLoader.loadAsync('assets/models/'+id+'/'+id+'.gltf')));
+  results.forEach((result,assetIndex)=>{
+   if(result.status!=='fulfilled'){console.warn('Garden detail unavailable',result.reason);return;}
+   const meshes=[];result.value.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
+   meshes.forEach((template,variant)=>{
+    const count=assetIndex===0?(LOW?5:11):(LOW?2:4);
+    const instances=new THREE.InstancedMesh(template.geometry,template.material,count);
+    const dummy=new THREE.Object3D();
+    for(let i=0;i<count;i++){
+     const n=i*meshes.length+variant,side=n%2?1:-1;
+     const z=assetIndex===0?-4-(n%23)*1.7:-8-(n%13)*2.5;
+     const x=side*(assetIndex===0?9+(n%5)*1.5:7+(n%4)*2.8);
+     const scale=assetIndex===0?2.8+(n%4)*.3:.65+(n%3)*.18;
+     dummy.position.set(x,assetIndex===0?.2:.15,z);dummy.rotation.set(0,n*2.399,0);dummy.scale.setScalar(scale);dummy.updateMatrix();instances.setMatrixAt(i,dummy.matrix);
+    }
+    instances.castShadow=!LOW;instances.receiveShadow=true;instances.frustumCulled=false;
+    instances.material.envMapIntensity=.3;
+    garden.add(instances);
+   });
+  });
+ }catch(error){console.warn('Optional garden models failed',error)}
  // One static environment capture provides real surrounding geometry in specular highlights.
  const env=new THREE.WebGLCubeRenderTarget(LOW?128:256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
  const probe=new THREE.CubeCamera(.1,160,env);probe.position.set(0,1,-25);scene.add(probe);
@@ -4739,7 +4764,7 @@ const JOBS = [
   ['Hanging the moon', () => buildMoon()],
   ['Following the water', () => {}],
   ['Placing the stones', () => {
-    buildRocks();
+    // Detailed moss rock instances are placed by the garden builder.
     buildLantern(7.4, -7.0, 1.15); buildLantern(-7.6, -5.2, 1.0);
     /* The pairs flanking the flight were given flat heights — 2 and PODIUM —
        and the flight does not reach either at those depths, so both pairs hung
@@ -4755,11 +4780,7 @@ const JOBS = [
       buildLantern(-cheekX(z), z, sc, cheekTop(z));
     });
   }],
-  ['Growing the maples', () => {
-    buildMaple(71, 12.6, -13.0, 1.05); buildMaple(72, -11.8, -9.4, .95);
-    buildMaple(73, 9.2, -19.0, .82);   buildMaple(74, -14.5, -17.5, 1.0);
-    buildMaple(75, 16.5, -6.0, .88);
-  }],
+  ['Shaping the grove', () => {}],
   ['Clearing the view', () => { WORLD.fg=[]; }],
   ['Signing the garden', () => { WORD.glyphs=[]; }],
   ['Raising the mist', () => { buildAtmosphere(); buildLeafFall(); buildWisps(); }],

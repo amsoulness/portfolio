@@ -1,5 +1,5 @@
 /* ASLNS original garden geometry. Uses existing Three.js runtime and material library. */
-function buildAslnsGarden() {
+async function buildAslnsGarden() {
  const garden=new THREE.Group();garden.name='ASLNS moon garden';
  const wood=surface(wallWood(),[2,1],{color:0x796d55,normal:.7,roughness:.72});
  const loader=new THREE.TextureLoader();
@@ -66,6 +66,31 @@ function buildAslnsGarden() {
  scene.add(garden);WORLD.temple=garden;WORLD.templeTop=18;
  const rim=new THREE.DirectionalLight(0xb4d4ed,.85);rim.position.set(-18,16,-35);rim.target.position.set(0,3,-25);scene.add(rim,rim.target);
  const warm=new THREE.PointLight(0xffbb71,4,32,2);warm.position.set(2,5,-22);scene.add(warm);
+ // Detailed CC0 geometry shares buffers/materials through instancing.
+ try {
+  const {GLTFLoader}=await import('./vendor/GLTFLoader.js');
+  const assetLoader=new GLTFLoader();
+  const results=await Promise.allSettled(['fern_02','rock_moss_set_01'].map(id=>assetLoader.loadAsync('assets/models/'+id+'/'+id+'.gltf')));
+  results.forEach((result,assetIndex)=>{
+   if(result.status!=='fulfilled'){console.warn('Garden detail unavailable',result.reason);return;}
+   const meshes=[];result.value.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
+   meshes.forEach((template,variant)=>{
+    const count=assetIndex===0?(LOW?5:11):(LOW?2:4);
+    const instances=new THREE.InstancedMesh(template.geometry,template.material,count);
+    const dummy=new THREE.Object3D();
+    for(let i=0;i<count;i++){
+     const n=i*meshes.length+variant,side=n%2?1:-1;
+     const z=assetIndex===0?-4-(n%23)*1.7:-8-(n%13)*2.5;
+     const x=side*(assetIndex===0?9+(n%5)*1.5:7+(n%4)*2.8);
+     const scale=assetIndex===0?2.8+(n%4)*.3:.65+(n%3)*.18;
+     dummy.position.set(x,assetIndex===0?.2:.15,z);dummy.rotation.set(0,n*2.399,0);dummy.scale.setScalar(scale);dummy.updateMatrix();instances.setMatrixAt(i,dummy.matrix);
+    }
+    instances.castShadow=!LOW;instances.receiveShadow=true;instances.frustumCulled=false;
+    instances.material.envMapIntensity=.3;
+    garden.add(instances);
+   });
+  });
+ }catch(error){console.warn('Optional garden models failed',error)}
  // One static environment capture provides real surrounding geometry in specular highlights.
  const env=new THREE.WebGLCubeRenderTarget(LOW?128:256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
  const probe=new THREE.CubeCamera(.1,160,env);probe.position.set(0,1,-25);scene.add(probe);

@@ -84,6 +84,9 @@ out=out.replace('const geo = new THREE.IcosahedronGeometry(s[2], 2);','const geo
 out=out.replace('const mat = new THREE.MeshStandardMaterial({ color: 0x141a1c, roughness: .46, metalness: .10 });','const mat = surface(texStone(404),[2,2],{color:0x89938a,normal:1.2,roughness:.52});')
 out=out.replace('uGrain: { value: .006 }','uGrain: { value: .002 }')
 out=out.replace('  updateLeaves(dt);', '  if(!REDUCE && WORLD.gardenWater) {WORLD.gardenWater.material.normalMap.offset.set(clock*.008,clock*.004); }\n  updateLeaves(dt);')
+out=re.sub(r"\['Growing the maples', \(\) => \{.*?\}\],", "['Shaping the grove', () => {}],",out,flags=re.S)
+out=out.replace('    buildRocks();','    // Detailed moss rock instances are placed by the garden builder.')
+out=out.replace('new THREE.FogExp2(0x050a0e, 0.0168)','new THREE.FogExp2(0x07100e, 0.009)')
 out=out.replace('</head>','<link rel="stylesheet" href="garden-layout.css"></head>')
 
 out=out.replace('</body>', '<script src="navigation.js"></script></body>')
