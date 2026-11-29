@@ -63,5 +63,24 @@ out=out.replace('if (PERF.n >= 40 || PERF.acc > .9)', 'if (PERF.n >= 120 || PERF
 out=out.replace('color: 0x58636a', 'color: 0x68716b').replace('color: 0x565150', 'color: 0x70665b')
 out=out.replace('0x53838f, 0x060a08, .13', '0x78958e, 0x100d09, .22')
 out=out.replace('0xb6dbe4, 1.22', '0xc5d7d1, 1.22')
+# Original ASLNS moon-garden composition, explicitly requested as a departure from Kage.
+garden=Path('scripts/aslns-garden.js').read_text(encoding='utf-8-sig')
+out=out.replace('function buildTemple() {',garden+'\nfunction buildTemple() {')
+out=out.replace("['Raising the hall', () => buildTemple()]", "['Lighting the garden', () => buildAslnsGarden()]")
+out=out.replace("['Cutting the approach', () => buildShell()]", "['Opening the landscape', () => { const before=new Set(scene.children); buildShell(); scene.children.filter(o=>!before.has(o)&&o!==WORLD.sky&&o.position.z>-60).forEach(o=>{o.visible=false;}); }]")
+out=out.replace("['Setting the gate', () => buildTorii()]", "['Following the water', () => {}]")
+out=out.replace("['Painting the near grass', () => buildForeground()]", "['Clearing the view', () => { WORLD.fg=[]; }]")
+out=out.replace("['Cutting the word', () => buildWordmark()]", "['Signing the garden', () => { WORD.glyphs=[]; }]")
+out=out.replace('Raising the mountain temple','Lighting the moon garden')
+out=out.replace('  updateLeaves(dt);', "  if(!REDUCE && WORLD.gardenLanterns) WORLD.gardenLanterns.forEach(l=>{l.position.y=l.userData.baseY+Math.sin(clock*.42+l.userData.phase)*.28; l.rotation.z=Math.sin(clock*.3+l.userData.phase)*.055;});\n  if(!REDUCE && WORLD.gardenRipples) WORLD.gardenRipples.forEach(r=>{const k=(clock*.16+r.userData.phase)%1;r.scale.setScalar(1+k*4);r.material.opacity=Math.sin(k*Math.PI)*.11;});\n  updateLeaves(dt);")
+out=re.sub(r'const CAM = \[.*?\];', """const CAM = [
+ {p:[-3,5,18],t:[1,6,-26],fov:44},
+ {p:[-10,4,6],t:[2,4,-25],fov:48},
+ {p:[-7,6,-5],t:[3,5,-28],fov:48},
+ {p:[9,5,-8],t:[-4,6,-30],fov:48},
+ {p:[10,9,-15],t:[-4,5,-30],fov:50},
+ {p:[1,15,-10],t:[0,2,-30],fov:52}];""",out,flags=re.S)
+out=out.replace('</head>','<link rel="stylesheet" href="garden-layout.css"></head>')
+
 out=out.replace('</body>', '<script src="navigation.js"></script></body>')
 (root/'index.html').write_text(out,encoding='utf-8')

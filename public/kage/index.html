@@ -884,7 +884,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   .mask-line > span,.word{ opacity:1 !important; transform:none !important; }
 }
 </style>
-<link href="assets/favicon.svg" rel="icon"/><link href="custom-fonts.css" rel="stylesheet"/><link href="customization.css" rel="stylesheet"/><link href="https://www.aslns.online/" rel="canonical"/><meta content="AMSOULNESS | Emmanuel Cherian" property="og:title"/><meta content="I’m Emmanuel, a BCA student who builds web projects and edits videos. This is where I share what I’m learning, the things I make, and a few tools I wanted for myself." property="og:description"/><meta content="website" property="og:type"/><meta content="https://www.aslns.online/" property="og:url"/></head>
+<link href="assets/favicon.svg" rel="icon"/><link href="custom-fonts.css" rel="stylesheet"/><link href="customization.css" rel="stylesheet"/><link href="https://www.aslns.online/" rel="canonical"/><meta content="AMSOULNESS | Emmanuel Cherian" property="og:title"/><meta content="I’m Emmanuel, a BCA student who builds web projects and edits videos. This is where I share what I’m learning, the things I make, and a few tools I wanted for myself." property="og:description"/><meta content="website" property="og:type"/><meta content="https://www.aslns.online/" property="og:url"/><link rel="stylesheet" href="garden-layout.css"></head>
 <body data-layout-closing="b" data-layout-curriculum="b" data-layout-footer="b" data-layout-gallery="b" data-layout-hero="b" data-layout-story="b">
 <canvas aria-hidden="true" id="gl"></canvas>
 <div id="vignette"></div>
@@ -902,7 +902,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <div class="pre-jp jp">ASLNS</div>
 <div class="pre-bar"><i id="pre-fill"></i></div>
 <div class="pre-meta">
-<span>Raising the mountain temple</span><b><span id="pre-pct">0</span>%</b>
+<span>Lighting the moon garden</span><b><span id="pre-pct">0</span>%</b>
 </div>
 </div>
 </div>
@@ -2522,6 +2522,65 @@ function buildShell() {
    timber, two flaring tiled roofs, a bracket band under each eave, and a
    ground floor lit from inside so the lattice reads as the only warm thing
    for two hundred metres.                                                 */
+/* ASLNS original garden geometry. Uses existing Three.js runtime and material library. */
+function buildAslnsGarden() {
+ const garden=new THREE.Group();garden.name='ASLNS moon garden';
+ const wood=surface(wallWood(),[2,1],{color:0x796d55,normal:.7,roughness:.72});
+ const stone=new THREE.MeshStandardMaterial({color:0x46594e,roughness:.95});
+ const brass=new THREE.MeshStandardMaterial({color:0xbdaa70,metalness:.65,roughness:.36});
+ const paper=new THREE.MeshStandardMaterial({color:0xf0d8a1,emissive:0xffb85d,emissiveIntensity:1.1,roughness:.8});
+ function mesh(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);garden.add(m);return m;}
+ // A low arched timber bridge spans the pond horizontally, a new silhouette.
+ const bz=-25;
+ for(let i=0;i<49;i++){
+  const x=-13+i*26/48,y=1.4+3.3*(1-(x/13)**2);
+  const plank=mesh(new THREE.BoxGeometry(.52,.22,5.2),wood,x,y,bz);
+  plank.rotation.z=Math.atan(-6.6*x/169);
+  if(i%4===0)for(const side of [-1,1]){
+   mesh(new THREE.CylinderGeometry(.09,.12,1.9,8),wood,x,y+1,bz+side*2.45);
+   mesh(new THREE.SphereGeometry(.15,8,6),brass,x,y+1.98,bz+side*2.45);
+  }
+ }
+ for(const side of [-1,1])for(const h of [.65,1.65]){
+  const points=Array.from({length:33},(_,i)=>{const x=-13+i*26/32;return new THREE.Vector3(x,1.4+3.3*(1-(x/13)**2)+h,bz+side*2.45)});
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),48,.09,6,false),wood,0,0,0);
+ }
+ // Quiet water with physical roughness and thin moving concentric ripples.
+ mesh(new THREE.CylinderGeometry(90,90,.14,64),new THREE.MeshStandardMaterial({color:0x102d29,metalness:.68,roughness:.24}),0,.04,-29);
+ WORLD.gardenRipples=[];
+ for(let i=0;i<(LOW?5:10);i++){
+  const material=new THREE.MeshBasicMaterial({color:0xa4c9b5,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});
+  const ring=mesh(new THREE.RingGeometry(.97,1,48),material,Math.sin(i*4.1)*18,.13,-15-i*3.4);ring.rotation.x=-Math.PI/2;ring.userData.phase=i*.73;WORLD.gardenRipples.push(ring);
+ }
+ // Slender bamboo grove; grouped rods keep draw calls modest on phones.
+ const bamboo=[];
+ for(let i=0;i<(LOW?28:48);i++){
+  const side=i%2?1:-1,x=side*(12+(i%9)*1.5),z=-35-Math.floor(i/9)*4,y=9+(i%7);
+  bamboo.push(new THREE.CylinderGeometry(.12,.20,y,6).translate(x,y/2,z));
+  for(let k=1;k<5;k++)bamboo.push(new THREE.CylinderGeometry(.22,.22,.10,6).translate(x,y*k/5,z));
+ }
+ mesh(mergeGeos(bamboo),new THREE.MeshStandardMaterial({color:0x52765b,roughness:.86}),0,0,0);
+ // Asymmetric floating paper lanterns and their reflected warm glints.
+ WORLD.gardenLanterns=[];
+ for(let i=0;i<(LOW?10:18);i++){
+  const x=Math.sin(i*2.4)*(9+i*.45),y=5+(i%6)*2.0,z=-18-(i%7)*4.5;
+  const lamp=new THREE.Group();lamp.position.set(x,y,z);lamp.userData.baseY=y;lamp.userData.phase=i*1.7;
+  const shade=new THREE.Mesh(new THREE.SphereGeometry(.44,12,8),paper);shade.scale.set(1,1.35,1);lamp.add(shade);
+  for(const h of [-.56,.56]){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.1,12),wood);cap.position.y=h;lamp.add(cap)}
+  garden.add(lamp);WORLD.gardenLanterns.push(lamp);
+  const gleam=mesh(new THREE.PlaneGeometry(.20,2.2),new THREE.MeshBasicMaterial({color:0xe9b76e,transparent:true,opacity:.12,depthWrite:false}),x,.14,z);gleam.rotation.x=-Math.PI/2;
+ }
+ // Stepping stones lead around the near edge instead of the old temple stairs.
+ for(let i=0;i<13;i++){const a=i*.18;mesh(new THREE.CylinderGeometry(1.1,1.3,.32,7),stone,Math.sin(a)*10-8,.22,-5-i*1.3)}
+ const foliage=[];
+ for(let i=0;i<(LOW?65:120);i++){
+  const x=(i%2?1:-1)*(12+(i%9)*1.5),y=7+(i%7),z=-35-Math.floor((i%48)/9)*4;
+  const leaf=new THREE.SphereGeometry(.45,5,3);leaf.scale(2.4,.12,.45);leaf.rotateZ(Math.sin(i)*.6);leaf.translate(x+Math.sin(i)*1.2,y,z);foliage.push(leaf);
+ }
+ mesh(mergeGeos(foliage),new THREE.MeshStandardMaterial({color:0x65896b,roughness:.9}),0,0,0);
+ scene.add(garden);WORLD.temple=garden;WORLD.templeTop=18;
+}
+
 function buildTemple() {
   const g = new THREE.Group();
   /* One board library, sampled at two scales: the hall's flanks want the grain
@@ -3979,13 +4038,12 @@ function renderPost() {
 
 /* ================================================= 8 · the camera rig */
 const CAM = [
-  { p: [  0.0, 4.05, 13.6 ], t: [  0.0, 6.60, -18.0 ], fov: 36 },  /* 0 hero        */
-  { p: [ -5.6, 2.35, 11.6 ], t: [  1.2, 5.60, -14.0 ], fov: 48 },  /* 1 the sanmon  */
-  { p: [  1.2, 3.60,  2.2 ], t: [ -0.6, 7.50, -22.0 ], fov: 40 },  /* 2 gardens     */
-  { p: [  5.2, 2.10, -3.4 ], t: [ -2.6, 7.00, -20.0 ], fov: 46 },  /* 3 craft       */
-  { p: [  0.0, 7.60, -16.0 ], t: [  0.0, 13.0, -40.0 ], fov: 42 }, /* 4 afterlight  */
-  { p: [  0.0, 10.5, -20.0 ], t: [  0.0, 3.00, -34.0 ], fov: 46 }  /* 5 footer      */
-];
+ {p:[-3,5,18],t:[1,6,-26],fov:44},
+ {p:[-10,4,6],t:[2,4,-25],fov:48},
+ {p:[-7,6,-5],t:[3,5,-28],fov:48},
+ {p:[9,5,-8],t:[-4,6,-30],fov:48},
+ {p:[10,9,-15],t:[-4,5,-30],fov:50},
+ {p:[1,15,-10],t:[0,2,-30],fov:52}];
 const RIG = { prog: 0, smooth: 0, mx: 0, my: 0, tmx: 0, tmy: 0, intro: 0, focus: -1, focusAmt: 0 };
 let curveP, curveT, tmpCam;
 
@@ -4598,6 +4656,8 @@ function updateWorld(dt) {
     m.material.opacity = a;
     m.visible = a > .006;
   });
+  if(!REDUCE && WORLD.gardenLanterns) WORLD.gardenLanterns.forEach(l=>{l.position.y=l.userData.baseY+Math.sin(clock*.42+l.userData.phase)*.28; l.rotation.z=Math.sin(clock*.3+l.userData.phase)*.055;});
+  if(!REDUCE && WORLD.gardenRipples) WORLD.gardenRipples.forEach(r=>{const k=(clock*.16+r.userData.phase)%1;r.scale.setScalar(1+k*4);r.material.opacity=Math.sin(k*Math.PI)*.11;});
   updateLeaves(dt);
   updateWisps(dt);
   if (CARDS.length) CARDS.forEach(C => { const u = C.cam.userData; u.push = damp(u.push, u.want, 3.4, dt); });
@@ -4655,10 +4715,10 @@ function queue() { TIMER ? setTimeout(() => frame(performance.now()), 16) : requ
 const JOBS = [
   ['Reading the type', () => document.fonts && document.fonts.load('600 320px Wordmark')],
   ['Pouring the ground', () => { initGL(); WORLD.uT = { value: 0 }; buildRig(); buildLights(); }],
-  ['Cutting the approach', () => buildShell()],
-  ['Raising the hall', () => buildTemple()],
+  ['Opening the landscape', () => { const before=new Set(scene.children); buildShell(); scene.children.filter(o=>!before.has(o)&&o!==WORLD.sky&&o.position.z>-60).forEach(o=>{o.visible=false;}); }],
+  ['Lighting the garden', () => buildAslnsGarden()],
   ['Hanging the moon', () => buildMoon()],
-  ['Setting the gate', () => buildTorii()],
+  ['Following the water', () => {}],
   ['Placing the stones', () => {
     buildRocks();
     buildLantern(7.4, -7.0, 1.15); buildLantern(-7.6, -5.2, 1.0);
@@ -4681,8 +4741,8 @@ const JOBS = [
     buildMaple(73, 9.2, -19.0, .82);   buildMaple(74, -14.5, -17.5, 1.0);
     buildMaple(75, 16.5, -6.0, .88);
   }],
-  ['Painting the near grass', () => buildForeground()],
-  ['Cutting the word', () => buildWordmark()],
+  ['Clearing the view', () => { WORLD.fg=[]; }],
+  ['Signing the garden', () => { WORD.glyphs=[]; }],
   ['Raising the mist', () => { buildAtmosphere(); buildLeafFall(); buildWisps(); }],
   ['Polishing the water', () => {
     initPost(); buildCards(); buildCardCloth();

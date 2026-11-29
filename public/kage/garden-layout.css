@@ -1,0 +1,21 @@
+/* ASLNS moon garden: asymmetric editorial composition, spacious readable copy. */
+.hero-side,.hero-peek,.word-fb{display:none!important}
+.hero-top{max-width:780px!important;padding:clamp(18px,3vw,48px);border-left:1px solid #a9c3ad55;background:linear-gradient(90deg,#071a15b8,transparent)}
+.h-hero{font-size:clamp(48px,7vw,104px)!important;letter-spacing:-.045em!important;line-height:.96!important;text-transform:none!important}
+.hero-sub{max-width:470px!important;font-size:clamp(16px,1.3vw,21px)!important;line-height:1.65!important}
+.chapters{gap:clamp(12px,3vw,48px)!important}.chip{border-top:1px solid #b2d0bd66;padding-top:14px!important}
+.sec-head .k,.eyebrow{color:#c5d9c6!important}
+#gate,#lessons{background:linear-gradient(90deg,#061710b8,transparent 90%)}
+.sec h2,#eternity h2{letter-spacing:-.035em!important}
+.cards{gap:clamp(20px,4vw,60px)!important}.card{border-radius:2px 40px 2px 2px;overflow:hidden;border:1px solid #b9c9b52e;background:#081a14aa;padding:16px;transition:box-shadow .35s}
+.card:hover{box-shadow:0 18px 70px #0006,0 0 0 1px #b2d9bc55}
+.les{border-color:#b7c6b838!important;padding-top:26px!important;padding-bottom:26px!important}
+#eternity{background:radial-gradient(ellipse at center,#183227a6,transparent 70%)}
+.foot{background:#06120fe8!important;border-top:1px solid #b6cdb54d}
+@media(min-width:900px){.cards .card:nth-child(2){margin-top:80px}.cards .card:nth-child(3){margin-top:160px}.hero-top{margin-left:3vw}.hero-foot{padding-left:6vw!important}}
+@media(max-width:700px){.hero-top{padding:14px!important;max-width:100%!important}.h-hero{font-size:clamp(42px,11vw,62px)!important}.hero-sub{font-size:16px!important}.cards .card{margin-top:0}.card{border-radius:2px 24px 2px 2px}#gate,#lessons{background:#0617108c}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.peek{display:none!important}
+@media(min-width:701px){.hero-top{margin-top:110px!important;max-width:min(620px,58vw)!important}.h-hero{font-size:clamp(48px,6.1vw,92px)!important}.hero{min-height:110svh!important}}
+.no-webgl .hero{background:radial-gradient(ellipse at 75% 25%,#54726255,transparent 35%),linear-gradient(150deg,#102e25,#070f12)!important}
+.fg-wall{display:none!important}
