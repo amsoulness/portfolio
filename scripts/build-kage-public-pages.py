@@ -44,7 +44,7 @@ for key,title,desc in routes:
  d.select_one('meta[property="og:url"]')['content']='https://www.aslns.online'+route
  d.select_one('meta[property="og:title"]')['content']=title+' | ASLNS'
  d.select_one('meta[property="og:description"]')['content']=desc
- d.head.append(BeautifulSoup('<link rel="stylesheet" href="workbench.css">','html.parser'))
+ d.head.append(BeautifulSoup('<link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="photoreal-layout.css">','html.parser'))
  # Mount target becomes ready after the authored document has loaded.
  output=str(d).replace("const names = ['Emmanuel Cherian', 'Projects', 'Cinematic Edits', 'Skills', 'Experience', 'Contact'];","const names = ['Introduction', 'Workspace', 'Tools Lab', 'Next steps', 'Connect', 'Contact'];")
  Path('public/kage/'+key+'.html').write_text(output,encoding='utf-8')

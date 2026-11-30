@@ -1,0 +1,15 @@
+/* Photoreal pass: restrained surfaces and uncropped typography. */
+.hero-top{box-sizing:border-box;max-width:min(720px,65vw)!important;margin-top:clamp(84px,11vh,128px)!important;padding:20px 24px!important;background:transparent!important}
+.h-hero{font-size:clamp(42px,5.4vw,88px)!important;line-height:1.14!important;letter-spacing:-.035em!important;overflow:visible!important;text-shadow:0 2px 8px #0009}
+.h-hero .mask-line{overflow:visible;padding-block:.06em;margin-block:-.06em}
+.hero-sub{background:#09130fc2!important;padding:14px 18px!important;border:1px solid #e8eddd22;border-radius:4px;max-width:44ch!important;color:#f4f2e8!important;text-shadow:none!important}
+#gate,#lessons,#eternity{background:transparent!important}
+.les,.card{background:#0a1711a6!important;border:1px solid #e8eddd33;box-shadow:none!important}
+.les p,.card p{color:#f4f2e8!important}
+.kage-workspace{background:#08130fb8!important;max-width:1000px;margin-inline:auto;box-shadow:none!important;border:1px solid #e8eddd33;color:#f4f2e8}
+#pre{background:rgba(4,10,8,.20)!important}
+#pre .pre-in{padding:28px;background:#08130fc9;border:1px solid #e8eddd33;border-radius:4px}
+#pre .pre-line,#pre .pre-count{color:#f4f2e8}
+:focus-visible{outline:2px solid #fff1ba!important;outline-offset:5px}
+@media(max-width:700px){.hero-top{max-width:100%!important;width:100%;margin-top:76px!important;padding:12px!important}.h-hero{font-size:clamp(36px,10.5vw,62px)!important;line-height:1.16!important}.hero-sub{font-size:16px!important}.kage-workspace{padding:24px 16px!important}.les,.card{background:#08130fc9!important}}
+@media(prefers-reduced-motion:reduce){.h-hero .mask-line>span{transform:none!important;transition:none!important}}

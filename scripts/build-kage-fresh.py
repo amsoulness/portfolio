@@ -87,7 +87,7 @@ out=out.replace('  updateLeaves(dt);', '  if(!REDUCE && WORLD.gardenWater) {WORL
 out=re.sub(r"\['Growing the maples', \(\) => \{.*?\}\],", "['Shaping the grove', () => {}],",out,flags=re.S)
 out=out.replace('    buildRocks();','    // Detailed moss rock instances are placed by the garden builder.')
 out=out.replace('new THREE.FogExp2(0x050a0e, 0.0168)','new THREE.FogExp2(0x07100e, 0.009)')
-out=out.replace('</head>','<link rel="stylesheet" href="garden-layout.css"></head>')
+out=out.replace('</head>','<link rel="stylesheet" href="garden-layout.css"><link rel="stylesheet" href="photoreal-layout.css"></head>')
 
 # Grounded forest composition replaces the synthetic sky and floating set dressing.
 out=re.sub(r"\['Opening the landscape'.*?\],\n", "['Opening the landscape', () => {}],\n",out)
