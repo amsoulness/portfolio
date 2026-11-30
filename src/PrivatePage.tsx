@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, Heart, KeyRound, LockKeyhole, Music2, Play, RotateCcw, Sparkles } from 'lucide-react'
 import type { SiteTheme } from './ThemeToggle'
 import PrivateAsciiMotif from './PrivateAsciiMotif'
-import './PrivatePage.css'
+import './PrivateCinematic.css'
 
 type PrivateContent = { firstDate: string; callDate: string; videoDate: string; secondDate: string; thirdDate: string; openingMemory: string; callMemory: string; videoMemory: string; firstMemory: string; secondMemory: string; note: string; ending: string }
 type PrivateDetails = {
@@ -12,6 +12,7 @@ type PrivateDetails = {
 }
 
 export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; smoothMode: boolean }) {
+  const sceneryRef = useRef<HTMLIFrameElement>(null)
   const [password, setPassword] = useState('')
   const [unlocked, setUnlocked] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -65,6 +66,20 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
     return () => audio.pause()
   }, [unlocked])
 
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const distance = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      sceneryRef.current?.contentWindow?.postMessage({ type: 'aslns-camera', motion: smoothMode, progress: unlocked && smoothMode ? window.scrollY / distance * 5 : 0 }, window.location.origin)
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    update()
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
+  }, [unlocked, smoothMode])
+
   async function unlock(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!password || busy) return
@@ -104,6 +119,7 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
   }
 
   return <main className={`private-page ${unlocked ? 'private-page-unlocked' : ''} ${theme === 'light' ? 'private-page-light' : ''} ${smoothMode ? '' : 'private-page-still'}`}>
+    <iframe ref={sceneryRef} className="private-forest" src="/kage/forest.html" title="Forest atmosphere" tabIndex={-1} aria-hidden="true"/>
     <div className="private-sky" aria-hidden="true"><span/><span/><span/><span/><span/><span/><i/><i/><i/></div>
     <div className="private-lock-fx" aria-hidden="true"><span>♡</span><span>✦</span><span>✧</span><span>♥</span></div>
     {unlocked && <div className="private-romance-particles" aria-hidden="true"><span>🌹</span><span>✦</span><span>🌼</span><span>♡</span><span>✧</span><span>🌹</span><span>🦋</span><span>♥</span><span>🌼</span><span>✦</span><span>🌹</span><span>♡</span><span>🌼</span><span>✧</span><span>♥</span><span>🌹</span><span>🦋</span><span>🌼</span></div>}
