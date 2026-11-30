@@ -106,6 +106,9 @@ out=re.sub(r'const CAM = \[.*?\];', """const CAM = [
 
 out=out.replace('  updateLeaves(dt);','  updateForestWind(clock);\n  updateLeaves(dt);')
 
+# Draw the completed environment while the remaining loader jobs finish.
+out=out.replace("      i++;\n      const p = i / JOBS.length;", "      if (j[0] === 'Lighting the garden' && renderer && camera) { resize(); applyCamera(); renderer.setRenderTarget(null); renderer.render(scene, camera); }\n      i++;\n      const p = i / JOBS.length;")
+
 out=out.replace('</body>', '<script src="navigation.js"></script></body>')
 (root/'index.html').write_text(out,encoding='utf-8')
 

@@ -4828,6 +4828,7 @@ function boot() {
   const step = () => {
     const j = JOBS[i];
     const done = () => {
+      if (j[0] === 'Lighting the garden' && renderer && camera) { resize(); applyCamera(); renderer.setRenderTarget(null); renderer.render(scene, camera); }
       i++;
       const p = i / JOBS.length;
       preFill.style.right = ((1 - p) * 100).toFixed(1) + '%';

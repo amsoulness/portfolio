@@ -1,0 +1,58 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local secrets and runtime caches
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+
+# WhatsApp DP Studio private data
+whatsapp-backend/.wwebjs_auth/
+whatsapp-backend/.wwebjs_cache/
+whatsapp-backend/uploads/
+whatsapp-backend/audit-report.json
+whatsapp-backend/.env
+
+# Local backend checkpoints
+whatsapp-backend/backups/
+
+# ASLNS backend recovery and local checkpoints
+whatsapp-backend/.aslns-instance-lock*/
+whatsapp-backend/*.backup*
+whatsapp-backend/*.bak
+whatsapp-backend/**/*.backup*
+whatsapp-backend/**/*.bak
+
+# Frontend local checkpoints
+*.backup-fasttrack-*
+
+# Temporary WhatsApp browser ownership and credentials
+whatsapp-backend/.runtime/
+
+# Browser test artifacts
+test-results/
+playwright-report/

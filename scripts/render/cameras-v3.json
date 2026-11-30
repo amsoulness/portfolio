@@ -1,0 +1,107 @@
+{
+  "hero": {
+    "position": [
+      1,
+      -15,
+      2.6
+    ],
+    "target": [
+      0,
+      8,
+      2.8
+    ],
+    "lens": 32,
+    "frames": 144,
+    "fps": 24
+  },
+  "projects": {
+    "position": [
+      -2,
+      -6,
+      2.2
+    ],
+    "target": [
+      1,
+      8,
+      2.1
+    ],
+    "lens": 35,
+    "frames": 144,
+    "fps": 24
+  },
+  "skills": {
+    "position": [
+      3,
+      0,
+      2.5
+    ],
+    "target": [
+      -2,
+      9,
+      2
+    ],
+    "lens": 38,
+    "frames": 144,
+    "fps": 24
+  },
+  "edits": {
+    "position": [
+      -3,
+      3,
+      2.8
+    ],
+    "target": [
+      2,
+      10,
+      2
+    ],
+    "lens": 40,
+    "frames": 144,
+    "fps": 24
+  },
+  "tools": {
+    "position": [
+      2,
+      12,
+      3.2
+    ],
+    "target": [
+      -1,
+      6,
+      1.8
+    ],
+    "lens": 35,
+    "frames": 144,
+    "fps": 24
+  },
+  "contact": {
+    "position": [
+      0,
+      18,
+      3.5
+    ],
+    "target": [
+      0,
+      7,
+      2
+    ],
+    "lens": 32,
+    "frames": 144,
+    "fps": 24
+  },
+  "session": {
+    "position": [
+      4,
+      -9,
+      2.3
+    ],
+    "target": [
+      0,
+      8,
+      2.5
+    ],
+    "lens": 35,
+    "frames": 144,
+    "fps": 24
+  }
+}

@@ -56,3 +56,11 @@ whatsapp-backend/.runtime/
 # Browser test artifacts
 test-results/
 playwright-report/
+
+# Reproducible offline render sources and intermediate output
+scripts/render/assets/
+scripts/render/forest-garden-v3.blend*
+renders/forest/*-files.json
+renders/forest/previews-v3/*.png
+scripts/render/forest-garden-v4.blend*
+renders/forest/previews-v4/*.png

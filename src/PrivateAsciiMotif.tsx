@@ -62,7 +62,6 @@ function makePoints(motif: Motif): Point[] {
     }
   }
 
-  if (privateArtwork[motif]) return <img className={`private-artwork private-artwork-${motif}`} src={privateArtwork[motif]} alt={label} loading="lazy" decoding="async"/>
   if (motif === 'butterfly') {
     for (const side of [-1, 1]) for (let t = .04; t <= 1; t += .035) for (let a = 0; a < Math.PI * 2; a += .09) {
       const upper = .49 * Math.sin(a)

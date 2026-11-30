@@ -12,3 +12,15 @@ Verified 2026-11-30 against https://polyhaven.com/license . Poly Haven asset dow
 | Bridge, lantern construction, terrain, water, lights, sky, cameras | scripts/render/render_chapters.py | Original project geometry/material setup | Authored for ASLNS; no film/game meshes or real people |
 
 All imported texture images are packed into scripts/render/forest-garden-v2.blend. This file documents the new offline prototype, not a retrospective rights audit of all existing site content. Blender is GPL software; that does not impose GPL on rendered output. No audio or third-party render plates used.
+
+## Phase 2 offline sources (1 December 2026)
+
+Additional CC0 Poly Haven assets: [fir_tree_01](https://polyhaven.com/a/fir_tree_01), [tree_small_02](https://polyhaven.com/a/tree_small_02), [pine_roots](https://polyhaven.com/a/pine_roots), [grass_medium_01](https://polyhaven.com/a/grass_medium_01), [moss_01](https://polyhaven.com/a/moss_01), [dry_branches_medium_01](https://polyhaven.com/a/dry_branches_medium_01), and [moonless_golf](https://polyhaven.com/a/moonless_golf). 2K material maps; complete source sets are offline only. Selected specimens are instanced in Blender, origins normalized. Ground displacement and AO and wood AO/displacement sources are also 2K downloads of the existing CC0 assets.
+
+Moon color map: [NASA Scientific Visualization Studio CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/), NASA/GSFC/Arizona State University, LROC. Public-domain NASA SVS media unless individually noted; usage reference https://svs.gsfc.nasa.gov/help/ . The linked kit offers this map for 3D rendering; no logos, people or endorsements used.
+
+The bonsai trunk, branches and individual needle geometry are original authored geometry in render_previews_v3.py. This is a stylized horticultural structure pending visual approval, not a scan.
+
+Every offline download URL, byte size and MD5 is recorded in scripts/render/asset-manifest.json. Run fetch_assets.py to reproduce and validate downloads; it does not modify website runtime files. No audio used.
+
+Revised sky: https://polyhaven.com/a/qwantani_night_puresky (CC0, 2K HDR). The moonless_golf source remains archived but is no longer used in v4.
