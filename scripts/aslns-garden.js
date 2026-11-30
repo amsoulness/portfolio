@@ -124,7 +124,32 @@ async function buildAslnsGarden() {
  });
  await Promise.allSettled(textureJobs);
  // A handful of grounded stone lanterns, rather than bright floating props.
- for(const [x,z] of [[11,-10],[-11,-17],[13,-28],[-13,-30]])buildLantern(x,z,.8,height(x,z));
+ for(const [x,z] of [[11,-10],[-11,-17],[13,-28],[-13,-30]]){
+  const lantern=buildLantern(x,z,.8,height(x,z));
+  const originalStone=lantern.children[0].material;const stone=originalStone.clone();stone.roughness=.91;stone.color.setHex(0x747c69);
+  const remove=[];
+  lantern.traverse(part=>{
+   if(part.isPointLight){part.color.setHex(0xffc38b);part.intensity=.85;part.distance=5;}
+   if(!part.isMesh)return;
+   part.receiveShadow=true;part.castShadow=!LOW;
+   if(part.userData.billboard){remove.push(part);return;}
+   if(part.geometry.parameters.radialSegments===4){remove.push(part);return;}
+   if(part.material.isMeshBasicMaterial){part.material=new THREE.MeshStandardMaterial({color:0xd9b77f,emissive:0xffb86b,emissiveIntensity:.65,roughness:.82});}
+   else if(part.material===originalStone)part.material=stone;
+  });
+  remove.forEach(part=>lantern.remove(part));
+  // Curved stone eaves and an edge lip give the cap real thickness and silhouette.
+  const profile=[[.03,.36],[.13,.29],[.26,.19],[.42,.10],[.59,.045],[.70,.025],[.70,-.025],[.60,-.045],[.32,-.06],[.03,-.06]].map(([r,y])=>new THREE.Vector2(r,y));
+  const cap=new THREE.Mesh(new THREE.LatheGeometry(profile,LOW?16:32),stone);cap.position.y=1.94;cap.castShadow=!LOW;cap.receiveShadow=true;lantern.add(cap);
+ }
+ // These lamps have steady, physical illumination instead of animated glow cards.
+ WORLD.lanternLights=[];WORLD.lanternGlows=[];
+ for(const x of [-9,9])for(const side of [-1,1]){
+  const ground=height(x,bz+side*1.6),top=arch(x)-.2;
+  const pier=mesh(timberGeometry(.27,Math.max(.2,top-ground),.27),wood,x,(top+ground)/2,bz+side*1.6);
+  pier.rotation.z=side*.025;
+ }
+
 }
 
 // Root-anchored motion keeps trunks and needle primitives moving together.
