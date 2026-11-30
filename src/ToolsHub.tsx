@@ -407,15 +407,17 @@ function QRTool(){
  const [logo,setLogo]=useState<string|null>(null)
  const [caption,setCaption]=useState('SCAN TO EXPLORE')
  const [showCaption,setShowCaption]=useState(true)
- const [svg,setSvg]=useState('')
- const [error,setError]=useState('')
+ const [generatedSvg,setSvg]=useState('')
+ const [generatedError,setError]=useState('')
  const [notice,setNotice]=useState('')
  const [busy,setBusy]=useState(false)
  const payload=kind==='wifi'?`WIFI:T:${wifiSecurity};S:${qrEscapeWifi(wifiName)};P:${qrEscapeWifi(wifiPassword)};H:${wifiHidden?'true':'false'};;`:kind==='email'?`mailto:${email.trim()}${subject?'?subject='+encodeURIComponent(subject):''}`:value
  const invalid=kind==='wifi'?!wifiName.trim():kind==='email'?!email.trim()||!/^\S+@\S+\.\S+$/.test(email.trim()):!value.trim()
+ const svg=invalid?'':generatedSvg
+ const error=invalid?'Complete the content fields to generate your QR code.':generatedError
  useEffect(()=>{
   let alive=true
-  if(invalid){setSvg('');setError('Complete the content fields to generate your QR code.');return}
+  if(invalid)return
   QRCode.toString(payload,{type:'svg',width:size,margin,color:{dark:fg,light:bg},errorCorrectionLevel:logo?'H':level}).then(markup=>{
    const viewBox=markup.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
    const units=viewBox?Number(viewBox[1]):size
@@ -521,7 +523,7 @@ function ColorTool(){
 
 type PasswordMode='random'|'passphrase'|'bulk'
 const passwordWords=['amber','anchor','apple','arrow','atlas','autumn','bamboo','beacon','berry','blossom','breeze','brook','canyon','cedar','cherry','cinder','cobalt','comet','coral','cosmos','crystal','dawn','delta','desert','drift','eagle','echo','ember','falcon','fern','flame','forest','frost','galaxy','garden','glacier','golden','harbor','hazel','horizon','island','ivory','jasmine','jewel','juniper','lagoon','lantern','lemon','lilac','lunar','maple','marble','meadow','meteor','midnight','misty','moon','moss','mountain','nebula','oasis','ocean','olive','onyx','opal','orbit','orchid','otter','pearl','pebble','pine','planet','plum','prairie','prism','quartz','raven','river','rose','saffron','sage','shadow','silver','skyline','solar','sparrow','spruce','star','stone','summit','sunrise','sunset','thunder','tiger','timber','topaz','valley','velvet','violet','wave','willow','winter','zephyr']
-const secureIndex=(max:number)=>{if(!Number.isSafeInteger(max)||max<1)throw Error('Invalid random range');const limit=Math.floor(0x100000000/max)*max;const buffer=new Uint32Array(1);let n=0;do{crypto.getRandomValues(buffer);n=buffer[0]}while(n>=limit);return n%max}
+const secureIndex=(max:number)=>{if(!Number.isSafeInteger(max)||max<1)throw Error('Invalid random range');const limit=Math.floor(0x100000000/max)*max;const buffer=new Uint32Array(1);let n:number;do{crypto.getRandomValues(buffer);n=buffer[0]}while(n>=limit);return n%max}
 const secureShuffle=(items:string[])=>{for(let i=items.length-1;i>0;i--){const j=secureIndex(i+1);[items[i],items[j]]=[items[j],items[i]]}return items}
 function PasswordTool(){
  const [mode,setMode]=useState<PasswordMode>('random')

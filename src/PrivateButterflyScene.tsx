@@ -22,7 +22,7 @@ function inside(x: number, y: number, polygon: [number, number][]) {
 function makeWingPoints() {
   const out: { x: number; y: number; core: number }[] = []
   for (let i = 0; i < 300; i++) {
-    let x = 0, y = 0, tries = 0
+    let x: number, y: number, tries = 0
     do { x = hash(i * 7 + tries * 13 + 2) * 1.05; y = hash(i * 11 + tries * 19 + 5) * 1.32 - .68; tries++ }
     while (!inside(x, y, FORE) && !inside(x, y, HIND) && tries < 60)
     if (tries < 60) out.push({ x, y, core: Math.exp(-((x - .1) ** 2 + y ** 2) * 3) })
@@ -135,7 +135,7 @@ export default function PrivateButterflyScene({ label }: { label: string }) {
         if (!progress) continue
         const a = TAU * k / 10 + (hash(k + 51) - .5) * .15, len = Math.min(width * .26, width * (.12 + hash(k + 80) * .15)) * progress
         ctx.beginPath(); ctx.moveTo(Math.cos(a) * 10, Math.sin(a) * 8)
-        let x = Math.cos(a) * 10, y = Math.sin(a) * 8
+        let x: number, y: number
         for (let s = 1; s <= 8; s++) { const bend = (hash(k * 10 + s) - .5) * height * .035; x = Math.cos(a) * (10 + len * s / 8) - Math.sin(a) * bend; y = Math.sin(a) * (8 + len * s / 8) + Math.cos(a) * bend; ctx.lineTo(x, y) }
         ctx.strokeStyle = `rgba(198,229,255,${.5 + .1 * impact})`; ctx.stroke()
       }

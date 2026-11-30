@@ -18,7 +18,7 @@ export default function RenderDeploy({ theme, themePreference, onToggleTheme }: 
   const [session, setSession] = useState(''), [sudo, setSudo] = useState(''), [region, setRegion] = useState('singapore')
   const [useExisting, setUseExisting] = useState(false), [databaseUrl, setDatabaseUrl] = useState('')
   const [showSession, setShowSession] = useState(false), [confirmed, setConfirmed] = useState(false), [permission, setPermission] = useState(false)
-  const [step, setStep] = useState(0), [busy, setBusy] = useState(''), [error, setError] = useState(''), [job, setJob] = useState<Job | null>(null)
+  const [step, setStep] = useState(0), [busy, setBusy] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.hash.slice(1)).get('ticket') ? 'github' : ''), [error, setError] = useState(''), [job, setJob] = useState<Job | null>(null)
   const connection = useRef<string | null>(null), pollTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined), mounted = useRef(true)
 
   async function request(path: string, method = 'GET', data?: unknown) {
@@ -34,7 +34,6 @@ export default function RenderDeploy({ theme, themePreference, onToggleTheme }: 
     const ticket = new URLSearchParams(window.location.hash.slice(1)).get('ticket')
     if (ticket) {
       window.history.replaceState({}, '', window.location.pathname)
-      setBusy('github')
       void request('/api/render/ticket', 'POST', { ticket }).then(d => { if (!mounted.current) return; connection.current = d.id; setLogin(d.login); setStep(1) }).catch(e => { if (mounted.current) setError(e.message) }).finally(() => { if (mounted.current) setBusy('') })
     }
     return () => { mounted.current = false; clearTimeout(pollTimer.current); document.title = title }

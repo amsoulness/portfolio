@@ -8,6 +8,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores([
     'dist/**',
+    'src/legacy/**', // Retained historical source; excluded from the running app.
     'aslns-upgrade/**',
     'whatsapp-backend/**',
   ]),
