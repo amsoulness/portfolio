@@ -89,5 +89,29 @@ out=out.replace('    buildRocks();','    // Detailed moss rock instances are pla
 out=out.replace('new THREE.FogExp2(0x050a0e, 0.0168)','new THREE.FogExp2(0x07100e, 0.009)')
 out=out.replace('</head>','<link rel="stylesheet" href="garden-layout.css"></head>')
 
+# Grounded forest composition replaces the synthetic sky and floating set dressing.
+out=re.sub(r"\['Opening the landscape'.*?\],\n", "['Opening the landscape', () => {}],\n",out)
+out=out.replace("['Hanging the moon', () => buildMoon()]", "['Balancing daylight', () => {}]")
+out=re.sub(r"\['Placing the stones', \(\) => \{.*?\}\],", "['Grounding the landscape', () => {}],",out,flags=re.S)
+out=out.replace('buildAtmosphere(); buildLeafFall(); buildWisps();','')
+out=out.replace('WORLD.gardenWater.material.normalMap.offset.set(clock*.008,clock*.004);','WORLD.gardenWater.material.uniforms.time.value=clock*.22;')
+out=out.replace('uBloom: { value: .34 }','uBloom: { value: .10 }').replace('uCA: { value: 1 }','uCA: { value: 0 }').replace('uVig: { value: 1 }','uVig: { value: .45 }').replace('uExp: { value: .62 }','uExp: { value: .65 }').replace('uSat: { value: 1.05 }','uSat: { value: .88 }')
+out=re.sub(r'const CAM = \[.*?\];', """const CAM = [
+ {p:[-3,3.5,7],t:[3,3,-25],fov:48},
+ {p:[-5,2.8,-4],t:[3,2.6,-25],fov:48},
+ {p:[-4,3,-12],t:[3,3,-28],fov:50},
+ {p:[4,4,-16],t:[-4,3,-28],fov:50},
+ {p:[5,5,-21],t:[-5,2,-34],fov:50},
+ {p:[0,6,-20],t:[0,2,-42],fov:50}];""",out,flags=re.S)
+
 out=out.replace('</body>', '<script src="navigation.js"></script></body>')
 (root/'index.html').write_text(out,encoding='utf-8')
+
+# A scenery-only document for the private invitation. Contains no personal content.
+forest=out.replace('<script src="navigation.js"></script>','')
+forest=forest.replace('initPost(); buildCards(); buildCardCloth();','initPost();')
+forest=forest.replace('const CAM = [','let externalProgress=0;let externalMotion=true;\nwindow.addEventListener("message",e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==="aslns-camera"){externalProgress=Math.max(0,Math.min(5,Number(e.data.progress)||0));externalMotion=e.data.motion!==false;}});\nconst CAM = [')
+forest=forest.replace('RIG.prog = progressFor(scrollY);','RIG.prog = externalProgress;')
+forest=forest.replace('if(!REDUCE && WORLD.gardenWater)', 'if(externalMotion && !REDUCE && WORLD.gardenWater)')
+forest=forest.replace('</head>','<style>html,body{overflow:hidden!important}body>*:not(#gl):not(script){display:none!important}#gl{opacity:1!important;visibility:visible!important}</style></head>')
+(root/'forest.html').write_text(forest,encoding='utf-8')

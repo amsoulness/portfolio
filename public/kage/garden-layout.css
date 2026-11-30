@@ -19,3 +19,7 @@
 @media(min-width:701px){.hero-top{margin-top:110px!important;max-width:min(620px,58vw)!important}.h-hero{font-size:clamp(48px,6.1vw,92px)!important}.hero{min-height:110svh!important}}
 .no-webgl .hero{background:radial-gradient(ellipse at 75% 25%,#54726255,transparent 35%),linear-gradient(150deg,#102e25,#070f12)!important}
 .fg-wall{display:none!important}
+/* Forest palette across every public chapter and functional workspace. */
+:root{--vermilion:#8c9b79;--ember:#c7c2a2;--bone:#f0eddf;--bone-dim:#c0c7b6;--ink:#0c1711;--ink-2:#132017}
+#cursor{display:none!important}body,a,button{cursor:auto}.hero-top{border-left:0;background:linear-gradient(90deg,#08140dd9,transparent)}.card{border-radius:0;background:#102017e8}.les{background:linear-gradient(90deg,#0d1b13de,#0d1b1355)}.pre{background:#0c1711}
+@media(max-width:700px){.hero-top{margin-top:30px!important}.hero-sub{color:#eeeede!important;background:#101b16d9!important}.sec h2{overflow-wrap:break-word}}

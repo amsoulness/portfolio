@@ -39,3 +39,8 @@
  .kage-workspace button{white-space:normal;overflow-wrap:anywhere}
  .kage-workspace pre{max-width:100%;overflow:auto}
 }
+/* Shared natural material palette for the tool and session controls. */
+.kage-workspace{background:linear-gradient(135deg,#132218f5,#09150ff5);border-color:#c5c3a64d;box-shadow:0 30px 90px #0004}
+.kage-workspace input:not([type=color]),.kage-workspace select,.kage-workspace textarea{background-color:#0b1710!important;border-color:#b8c19d55!important}
+.kage-workspace button:hover,.kage-workspace button[aria-selected=true]{background:#b6be9e;color:#111d14;border-color:#d4d4b4}
+.kage-workspace input[type=checkbox],.kage-workspace input[type=radio]{accent-color:#b6be9e}.kage-workspace :focus-visible{outline-color:#d0c5a2}

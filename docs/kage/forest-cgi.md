@@ -1,0 +1,13 @@
+# Forest CGI update — 30 November 2026
+
+The original garden is preserved in scripts/legacy/aslns-garden-v1.js. The old private host is preserved in src/legacy/PrivateEntry.original.tsx; its old CSS remains available but is no longer imported.
+
+Assets: Poly Haven forest_grove (HDR 2K desktop / 1K mobile), forest_ground_04 (1K PBR), pine_sapling_small (simplified to 15 percent, 1K desktop / 512px mobile), fern_02, rock_moss_set_01, wood_floor_deck. CC0: https://polyhaven.com/license . Asset source API: https://api.polyhaven.com/files/{asset_id}. All runtime assets are self-hosted.
+
+Water.js and RGBELoader.js: official Three.js r149, MIT license in public/kage/vendor/THREE-LICENSE.txt. Import wiring adapted to existing global r149 runtime. Water parameters and shader constants calibrated for a calm pond.
+
+All 13 public documents share the generated forest scene. Private invitation and content use forest.html, a scenery-only iframe with no authentication access or personal data. Same-origin messages carry only camera progress and motion preference. Authentication handlers and protected asset endpoints unchanged.
+
+Verification: production build passed; targeted PrivatePage/PrivateEntry ESLint passed. Full lint has existing 11 errors and 1 warning in unrelated/legacy files. Desktop scene, real water reflection, fresh private invitation observed in Brave. Mobile lock layout observed at 400px through DevTools but full screenshots were obstructed by the user's active app. Authenticated private interior, physical-device performance, and complete cross-browser checks were not verified. Local Vite has no serverless private API, so local auth requests cannot succeed.
+
+Performance: instanced scan geometry; reduced mobile assets, no old temple renderer on private route, 256px mobile planar reflection updated every third frame; 512px desktop; adaptive DPR remains. This is real-time browser CGI, not offline movie rendering.
