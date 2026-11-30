@@ -104,6 +104,8 @@ out=re.sub(r'const CAM = \[.*?\];', """const CAM = [
  {p:[5,5,-21],t:[-5,2,-34],fov:50},
  {p:[0,6,-20],t:[0,2,-42],fov:50}];""",out,flags=re.S)
 
+out=out.replace('  updateLeaves(dt);','  updateForestWind(clock);\n  updateLeaves(dt);')
+
 out=out.replace('</body>', '<script src="navigation.js"></script></body>')
 (root/'index.html').write_text(out,encoding='utf-8')
 
@@ -111,6 +113,7 @@ out=out.replace('</body>', '<script src="navigation.js"></script></body>')
 forest=out.replace('<script src="navigation.js"></script>','')
 forest=forest.replace('initPost(); buildCards(); buildCardCloth();','initPost();')
 forest=forest.replace('const CAM = [','let externalProgress=0;let externalMotion=true;\nwindow.addEventListener("message",e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==="aslns-camera"){externalProgress=Math.max(0,Math.min(5,Number(e.data.progress)||0));externalMotion=e.data.motion!==false;}});\nconst CAM = [')
+forest=forest.replace('  updateForestWind(clock);','  if(externalMotion) updateForestWind(clock);')
 forest=forest.replace('RIG.prog = progressFor(scrollY);','RIG.prog = externalProgress;')
 forest=forest.replace('if(!REDUCE && WORLD.gardenWater)', 'if(externalMotion && !REDUCE && WORLD.gardenWater)')
 forest=forest.replace('</head>','<style>html,body{overflow:hidden!important}body>*:not(#gl):not(script){display:none!important}#gl{opacity:1!important;visibility:visible!important}</style></head>')

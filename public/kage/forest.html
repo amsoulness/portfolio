@@ -2525,11 +2525,12 @@ function buildShell() {
 /* ASLNS forest garden. Photographic lighting, scanned vegetation and real planar reflections. */
 async function buildAslnsGarden() {
  const garden=new THREE.Group();garden.name='ASLNS forest garden';scene.add(garden);
- WORLD.temple=garden;WORLD.templeTop=18;WORLD.fg=[];WORLD.ripples=[];WORLD.gardenLanterns=[];WORLD.gardenRipples=[];
+ WORLD.temple=garden;WORLD.templeTop=18;WORLD.fg=[];WORLD.ripples=[];WORLD.gardenLanterns=[];WORLD.gardenRipples=[];WORLD.forestWind=[];
  const loader=new THREE.TextureLoader();
+ const textureJobs=[];
  function pbr(prefix,repeat,color){
   const mat=new THREE.MeshStandardMaterial({color,roughness:.88});
-  for(const [slot,file,srgb] of [['map','Diffuse',true],['normalMap','nor_gl',false],['roughnessMap','Rough',false]]) loader.load('assets/pbr/'+prefix+'-'+file+'.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...repeat);t.anisotropy=Math.min(LOW?4:8,renderer.capabilities.getMaxAnisotropy());if(srgb)t.encoding=THREE.sRGBEncoding;mat[slot]=t;mat.needsUpdate=true;});
+  for(const [slot,file,srgb] of [['map','Diffuse',true],['normalMap','nor_gl',false],['roughnessMap','Rough',false],...(prefix==='ground'?[['aoMap','AO',false]]:[])]) textureJobs.push(loader.loadAsync('assets/pbr/'+prefix+'-'+file+'.jpg').then(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...repeat);t.anisotropy=Math.min(LOW?4:8,renderer.capabilities.getMaxAnisotropy());if(srgb)t.encoding=THREE.sRGBEncoding;mat[slot]=t;mat.needsUpdate=true;}).catch(error=>console.warn('Material map unavailable',prefix,slot,error)));
   mat.normalScale.set(.65,.65);return mat;
  }
  const wood=pbr('wood',[1,2],0x8c8574),earth=pbr('ground',[32,32],0x414b32);
@@ -2537,8 +2538,8 @@ async function buildAslnsGarden() {
  scene.children.filter(o=>o.isPointLight).forEach(o=>scene.remove(o));
  function mesh(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=!LOW;m.receiveShadow=true;garden.add(m);return m;}
  // Continuous banks descend below the waterline: no floating vegetation or scenery.
- function height(x,z){const bend=Math.sin(z*.065)*1.7;const edge=Math.abs(x-bend);const shore=THREE.MathUtils.smoothstep(edge,7,14);return -1.65+shore*(3.2+Math.sin(x*.17+z*.08)*.5+Math.sin(z*.23)*.24);}
- const terrain=new THREE.PlaneGeometry(180,180,LOW?70:120,LOW?70:120);terrain.rotateX(-Math.PI/2);terrain.translate(0,0,-35);
+ function height(x,z){const bend=Math.sin(z*.065)*1.7;const edge=Math.abs(x-bend);const shore=THREE.MathUtils.smoothstep(edge,7,14);return -1.65+shore*(3.2+Math.sin(x*.17+z*.08)*.5+Math.sin(z*.23)*.24)+shore*(Math.sin(x*1.7+z*.7)*.055+Math.cos(x*.8-z*1.3)*.035);}
+ const terrain=new THREE.PlaneGeometry(180,180,LOW?90:180,LOW?90:180);terrain.rotateX(-Math.PI/2);terrain.translate(0,0,-35);
  const positions=terrain.attributes.position;
  for(let i=0;i<positions.count;i++)positions.setY(i,height(positions.getX(i),positions.getZ(i)));
  const colors=[];
@@ -2548,14 +2549,31 @@ async function buildAslnsGarden() {
   c.multiplyScalar(.42+wet*.58+(Math.sin(x*.6)*Math.sin(z*.3))*.12);colors.push(c.r,c.g,c.b);
  }
  terrain.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));earth.vertexColors=true;
+ terrain.setAttribute('uv2',terrain.attributes.uv.clone());earth.aoMapIntensity=.85;
  terrain.computeVertexNormals();const land=mesh(terrain,earth,0,0,0);land.castShadow=false;
  // Weathered timber, restrained proportions, proper supporting ribs.
  const bz=-25,arch=x=>1.6+1.65*(1-(x/13)**2);
- for(let i=0;i<65;i++){
-  const x=-13+i*26/64,y=arch(x);
-  const plank=mesh(new THREE.BoxGeometry(.39,.18,3.8),wood,x,y,bz);plank.rotation.z=Math.atan(-3.3*x/169);
-  if(i%8===0)for(const side of [-1,1])mesh(new THREE.BoxGeometry(.15,1.35,.15),wood,x,y+.68,bz+side*1.78);
+ // Bevels catch narrow highlights rather than leaving razor-sharp box silhouettes.
+ function timberGeometry(w,h,d){
+  const shape=new THREE.Shape();shape.moveTo(-w/2,-d/2);shape.lineTo(w/2,-d/2);shape.lineTo(w/2,d/2);shape.lineTo(-w/2,d/2);shape.closePath();
+  const g=new THREE.ExtrudeGeometry(shape,{depth:h-.035,bevelEnabled:true,bevelThickness:.0175,bevelSize:.0175,bevelSegments:2,steps:1});g.rotateX(-Math.PI/2);g.center();
+  const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/w,uv.getY(i)/d);return g;
  }
+ const planks=new THREE.InstancedMesh(timberGeometry(.365,.18,3.8),wood,65);
+ const posts=new THREE.InstancedMesh(timberGeometry(.15,1.35,.15),wood,18);
+ const metal=new THREE.MeshStandardMaterial({color:0x494738,metalness:.78,roughness:.48});
+ const bolts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.026,.026,.015,8),metal,130);
+ const placement=new THREE.Object3D();let postIndex=0;
+ for(let i=0;i<65;i++){
+  const x=-13+i*26/64,y=arch(x)+Math.sin(i*2.7)*.008;
+  placement.position.set(x,y,bz);placement.rotation.set(0,0,Math.atan(-3.3*x/169));placement.updateMatrix();planks.setMatrixAt(i,placement.matrix);
+  planks.setColorAt(i,new THREE.Color().setScalar(.8+.18*(.5+.5*Math.sin(i*7.13))));
+  for(const side of [-1,1]){
+   placement.position.set(x,y+.105,bz+side*1.4);placement.rotation.set(0,0,Math.atan(-3.3*x/169));placement.updateMatrix();bolts.setMatrixAt(i*2+(side===1?1:0),placement.matrix);
+   if(i%8===0){placement.position.set(x,y+.68,bz+side*1.78);placement.rotation.set(0,0,0);placement.updateMatrix();posts.setMatrixAt(postIndex++,placement.matrix);}
+  }
+ }
+ for(const part of [planks,posts,bolts]){part.castShadow=!LOW;part.receiveShadow=true;garden.add(part);}
  for(const side of [-1,1])for(const h of [-.35,.60,1.3]){
   const points=Array.from({length:49},(_,i)=>{const x=-13+i*26/48;return new THREE.Vector3(x,arch(x)+h,bz+side*1.78)});
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),64,h<0?.16:.065,8,false),wood,0,0,0);
@@ -2596,7 +2614,7 @@ async function buildAslnsGarden() {
    const count=kind===2?(LOW?10:22):kind===0?(LOW?18:32):(LOW?5:9);
    const material=template.material;material.envMapIntensity=kind===2?.65:.8;
    if(material.map)material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-   const instances=new THREE.InstancedMesh(template.geometry,material,count);const dummy=new THREE.Object3D();
+   const instances=new THREE.InstancedMesh(template.geometry,material,count);const dummy=new THREE.Object3D();const roots=[];
    for(let i=0;i<count;i++){
     // Each tree has a bark/needle pair: both share identical placement.
     const v=kind===2?Math.floor(variant/2):variant,n=i*(kind===2?3:templates.length)+v,side=n%2?1:-1;
@@ -2604,12 +2622,41 @@ async function buildAslnsGarden() {
     const x=side*(kind===2?14+(n%6)*3:kind===0?10+(n%6)*1.3:8+(n%5)*1.2)+Math.sin(z*.065)*1.7;
     const scale=kind===2?8+(n%5)*1.2:kind===0?2.7+(n%4)*.28:1.05+(n%4)*.2;
     dummy.position.set(x,height(x,z)-(kind===1?.15:0),z);dummy.rotation.set(0,n*2.399,0);dummy.scale.setScalar(scale);dummy.updateMatrix();instances.setMatrixAt(i,dummy.matrix);
+    if(kind!==1)roots.push({x:dummy.position.x,y:dummy.position.y,z,scale,angle:n*2.399,phase:n*.73});
    }
    instances.castShadow=!LOW;instances.receiveShadow=true;instances.frustumCulled=false;garden.add(instances);
+   if(kind!==1){instances.instanceMatrix.setUsage(THREE.DynamicDrawUsage);WORLD.forestWind.push({instances,roots,strength:kind===2?.006:.018});}
+   if(kind===1){
+    // Smaller pieces from the same scans break up the edge and seat the large rocks.
+    const gravelMaterial=material.clone();gravelMaterial.roughness=.48;gravelMaterial.envMapIntensity=.8;
+    const stones=new THREE.InstancedMesh(template.geometry,gravelMaterial,LOW?14:28);
+    for(let j=0;j<stones.count;j++){
+     const n=j*templates.length+variant,side=n%2?1:-1,z=-1-(n%61)*.95;
+     const x=side*(9.1+(n%4)*.33)+Math.sin(z*.065)*1.7;
+     dummy.position.set(x,height(x,z)-.035,z);dummy.scale.set(.13+(n%5)*.045,.12+(n%3)*.03,.17+(n%4)*.05);dummy.rotation.set(.08*Math.sin(n),n*2.399,.05*Math.cos(n));dummy.updateMatrix();stones.setMatrixAt(j,dummy.matrix);
+     stones.setColorAt(j,new THREE.Color().setScalar(.38+(n%5)*.07));
+    }
+    stones.castShadow=!LOW;stones.receiveShadow=true;stones.frustumCulled=false;garden.add(stones);
+   }
   });
  });
+ await Promise.allSettled(textureJobs);
  // A handful of grounded stone lanterns, rather than bright floating props.
  for(const [x,z] of [[11,-10],[-11,-17],[13,-28],[-13,-30]])buildLantern(x,z,.8,height(x,z));
+}
+
+// Root-anchored motion keeps trunks and needle primitives moving together.
+let forestDummy=null;let forestFrame=0;
+function updateForestWind(time){
+ if(REDUCE||!WORLD.forestWind||forestFrame++%(LOW?4:2)!==0)return;
+ if(!forestDummy)forestDummy=new THREE.Object3D();
+ for(const batch of WORLD.forestWind){
+  batch.roots.forEach((r,i)=>{
+   forestDummy.position.set(r.x,r.y,r.z);forestDummy.scale.setScalar(r.scale);
+   forestDummy.rotation.set(Math.sin(time*.38+r.phase)*batch.strength,r.angle,Math.sin(time*.31+r.phase*.4)*batch.strength*.65);
+   forestDummy.updateMatrix();batch.instances.setMatrixAt(i,forestDummy.matrix);
+  });batch.instances.instanceMatrix.needsUpdate=true;
+ }
 }
 
 function buildTemple() {
@@ -4692,6 +4739,7 @@ function updateWorld(dt) {
   if(!REDUCE && WORLD.gardenLanterns) WORLD.gardenLanterns.forEach(l=>{l.position.y=l.userData.baseY+Math.sin(clock*.42+l.userData.phase)*.28; l.rotation.z=Math.sin(clock*.3+l.userData.phase)*.055;});
   if(!REDUCE && WORLD.gardenRipples) WORLD.gardenRipples.forEach(r=>{const k=(clock*.16+r.userData.phase)%1;r.scale.setScalar(1+k*4);r.material.opacity=Math.sin(k*Math.PI)*.11;});
   if(externalMotion && !REDUCE && WORLD.gardenWater) {WORLD.gardenWater.material.uniforms.time.value=clock*.22; }
+  if(externalMotion) updateForestWind(clock);
   updateLeaves(dt);
   updateWisps(dt);
   if (CARDS.length) CARDS.forEach(C => { const u = C.cam.userData; u.push = damp(u.push, u.want, 3.4, dt); });
