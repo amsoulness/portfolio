@@ -2556,10 +2556,12 @@ async function buildAslnsGarden() {
   // Keep the illumination HDR, while exposing the distant photographic plate separately.
   const background=hdr.clone();background.image={...hdr.image,data:hdr.image.data.slice()};
   for(let i=0;i<background.image.data.length;i+=4)for(let c=0;c<3;c++)background.image.data[i+c]=THREE.DataUtils.toHalfFloat(THREE.DataUtils.fromHalfFloat(background.image.data[i+c])*.42);
-  background.needsUpdate=true;scene.background=background;scene.backgroundBlurriness=.08;pmrem.dispose();
+  background.needsUpdate=true;scene.background=background;scene.backgroundBlurriness=.025;pmrem.dispose();
  }catch(error){console.warn('Forest lighting unavailable',error);scene.background=new THREE.Color(0x26382e);}
  scene.fog=new THREE.FogExp2(0x17291f,.012);
  if(WORLD.key){WORLD.key.intensity=1.15;WORLD.key.color.setHex(0xffead0);WORLD.key.position.set(-18,28,-18);WORLD.key.target.position.set(0,0,-25);}
+ const bounce=new THREE.HemisphereLight(0xc4d1b7,0x433523,.14);garden.add(bounce);
+ if(WORLD.key?.shadow){const c=WORLD.key.shadow.camera;c.left=-34;c.right=34;c.top=38;c.bottom=-24;c.far=100;c.updateProjectionMatrix();WORLD.key.shadow.normalBias=.055;}
  // Official Three.js water shader, not a painted reflection or a flat mirror decal.
  const {Water}=await import('./vendor/Water.js');
  const normals=await loader.loadAsync('assets/pbr/water-normal.jpg');normals.wrapS=normals.wrapT=THREE.RepeatWrapping;
@@ -2580,16 +2582,20 @@ async function buildAslnsGarden() {
   const templates=[];result.value.scene.traverse(o=>{if(o.isMesh)templates.push(o)});
   templates.forEach((template,variant)=>{
    const count=kind===2?(LOW?10:22):kind===0?(LOW?18:32):(LOW?5:9);
-   const material=template.material;material.envMapIntensity=kind===2?.65:.8;
+   const material=template.material.clone();material.envMapIntensity=kind===2?.65:.8;
+   if(kind===1){material.roughness=.72;material.normalScale?.set(.85,.85);}
    if(material.map)material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
    const instances=new THREE.InstancedMesh(template.geometry,material,count);const dummy=new THREE.Object3D();const roots=[];
    for(let i=0;i<count;i++){
     // Each tree has a bark/needle pair: both share identical placement.
     const v=kind===2?Math.floor(variant/2):variant,n=i*(kind===2?3:templates.length)+v,side=n%2?1:-1;
-    const z=kind===2?-10-(n%15)*4.2:-2-(n%29)*1.9;
-    const x=side*(kind===2?14+(n%6)*3:kind===0?10+(n%6)*1.3:8+(n%5)*1.2)+Math.sin(z*.065)*1.7;
+    const z=(kind===2?-10-(n%15)*4.2:-2-(n%29)*1.9)+Math.sin(n*7.31)*.65;
+    const x=side*(kind===2?14+(n%6)*3:kind===0?10+(n%6)*1.3:8+(n%5)*1.2)+Math.sin(z*.065)*1.7+Math.sin(n*4.17)*.45;
     const scale=kind===2?8+(n%5)*1.2:kind===0?2.7+(n%4)*.28:1.05+(n%4)*.2;
     dummy.position.set(x,height(x,z)-(kind===1?.15:0),z);dummy.rotation.set(0,n*2.399,0);dummy.scale.setScalar(scale);dummy.updateMatrix();instances.setMatrixAt(i,dummy.matrix);
+    // Shared bark/needle placement and subtle seasonal tint avoid repeated clones.
+    const tint=new THREE.Color().setRGB(.82+.14*(.5+.5*Math.sin(n*1.73)),.86+.12*(.5+.5*Math.cos(n*2.17)),.76+.16*(.5+.5*Math.sin(n*.91)));
+    instances.setColorAt(i,tint);
     if(kind!==1)roots.push({x:dummy.position.x,y:dummy.position.y,z,scale,angle:n*2.399,phase:n*.73});
    }
    instances.castShadow=!LOW;instances.receiveShadow=true;instances.frustumCulled=false;garden.add(instances);
@@ -2618,6 +2624,8 @@ let forestDummy=null;let forestFrame=0;
 function updateForestWind(time){
  if(REDUCE||!WORLD.forestWind||forestFrame++%(LOW?4:2)!==0)return;
  if(!forestDummy)forestDummy=new THREE.Object3D();
+ // Refresh moving canopy shadows sparingly; mobile keeps its shadow-free path.
+ if(!LOW&&WANT_SHADOW&&WORLD.key&&forestFrame%12===1)WORLD.key.shadow.needsUpdate=true;
  for(const batch of WORLD.forestWind){
   batch.roots.forEach((r,i)=>{
    forestDummy.position.set(r.x,r.y,r.z);forestDummy.scale.setScalar(r.scale);
