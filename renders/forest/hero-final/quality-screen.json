@@ -1,0 +1,10 @@
+{
+  "frames_checked": 97,
+  "mean_luminance_range": [
+    0.08734882595013313,
+    0.08757165335269909
+  ],
+  "largest_adjacent_mean_change": 9.707092713628906e-05,
+  "largest_adjacent_pixel_difference": 0.002132897603485839,
+  "note": "Numerical gross-pop screen only; not a substitute for motion review."
+}

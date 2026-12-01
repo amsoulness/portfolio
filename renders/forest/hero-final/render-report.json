@@ -1,0 +1,12 @@
+{
+  "frames": 144,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "seconds": 6,
+  "maximum_adaptive_samples": 128,
+  "render_seconds": 4526.95,
+  "first_batch_limit_seconds": 3600,
+  "second_batch_wall_seconds": 981.2,
+  "second_batch_peak_vram_mib": 3920
+}

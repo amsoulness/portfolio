@@ -1,0 +1,26 @@
+{
+  "hero.mp4": {
+    "frames": 144,
+    "bytes": 4373979,
+    "decode": "passed"
+  },
+  "hero-av1.webm": {
+    "frames": 144,
+    "bytes": 1932361,
+    "decode": "passed"
+  },
+  "hero-mobile.mp4": {
+    "frames": 144,
+    "bytes": 1284190,
+    "decode": "passed"
+  },
+  "poster.webp": {
+    "bytes": 211764
+  },
+  "poster.avif": {
+    "bytes": 242467
+  },
+  "poster-mobile.webp": {
+    "bytes": 55564
+  }
+}
