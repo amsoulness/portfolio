@@ -1,0 +1,16 @@
+#film-world{position:fixed;inset:0;z-index:0;overflow:hidden;background:#08100d;pointer-events:none}
+#film-world>img,#film-world>video,#film-world>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+#film-world>video{visibility:hidden}#film-world>video.film-current{visibility:visible}#film-world:not(.film-has-video)>video{visibility:hidden!important}
+#film-world>canvas{z-index:2}#film-world>img{z-index:0}
+#gl,#vignette,#grain,#cursor,.fg{display:none!important}body{cursor:auto!important}.jp{font-family:'Geist',system-ui,sans-serif!important}
+.film-toggle{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;z-index:110;border:1px solid #e4e7d569;border-radius:50%;background:#132019e6;color:#f1ead7;font-size:21px;cursor:pointer;box-shadow:inset 0 1px #ffffff1a,0 4px 18px #0004}
+.film-toggle:disabled{opacity:.65;cursor:default}.film-toggle:focus-visible{outline:2px solid #fff4ca;outline-offset:4px}
+.film-card-image{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;pointer-events:none}.card-fr{background:#101b16!important;overflow:hidden!important;isolation:isolate}.card-lab,.card-ar{z-index:2}.glow{display:none!important}.peek-fr{background:url('/kage/film/v6/hero-poster.webp') center/cover!important}
+.card-fr::after{z-index:1}.card{transform:translateZ(0)}.card:hover{border-color:#d4d4ab99!important}.card-fr img{transition:transform .7s ease}.card:hover .card-fr img{transform:scale(1.025)}
+#pre{pointer-events:none;animation:film-loader-escape .01s 3s forwards}#pre.done{visibility:hidden;opacity:0}#pre .pre-in{background:#0b1712bd!important;max-width:calc(100vw - 32px)}
+@keyframes film-loader-escape{to{visibility:hidden;opacity:0}}
+.hero-top,.sec,.foot{position:relative}.body,.body-lg{line-height:1.65}.h-hero,.h-sec,.display{overflow-wrap:anywhere;max-width:100%}.hero-sub{max-width:min(44ch,100%)!important}
+.card,.les,.kage-workspace{min-width:0}.kage-workspace input,.kage-workspace select,.kage-workspace textarea{max-width:100%}.page{max-width:100%;overflow:clip}.les h3,.card-lab b{overflow-wrap:anywhere}
+html{scrollbar-gutter:stable}body[data-film-scene="private"]{background:transparent;overflow:hidden!important}body[data-film-scene="private"]>*:not(#film-world):not(script){display:none!important}
+@media(max-width:700px){#film-world>img,#film-world>video{object-position:50% center}.hero-top{margin-top:0!important}.h-hero{font-size:clamp(34px,9.5vw,60px)!important}.hero .chapters{width:100%;min-width:0}.hero-sub{width:100%;box-sizing:border-box}.card-lab{left:16px;right:16px}.kage-workspace{width:100%;box-sizing:border-box}.film-toggle{bottom:calc(16px + env(safe-area-inset-bottom));left:16px}#rail{display:none}.card-fr img{transition:none}}
+@media(prefers-reduced-motion:reduce){.card-fr img{transform:none!important;transition:none!important}[data-rv],.mask-line>span{opacity:1!important;transform:none!important}.film-toggle{display:none}}

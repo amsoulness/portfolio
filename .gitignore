@@ -71,3 +71,11 @@ renders/forest/hero-v5/*.png
 renders/forest/hero-motion-proof/*.png
 
 renders/forest/hero-final/*.png
+
+scripts/render/*-v6.blend*
+renders/forest/chapter-previews-v6/**/*.png
+renders/forest/chapter-finals-v6/**/*.png
+
+# Local film staging; published delivery is added only after verification.
+public/kage/film-preview/
+renders/forest/final-queue.log

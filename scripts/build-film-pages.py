@@ -1,0 +1,38 @@
+"""Build isolated film previews; --activate requires all final media."""
+from pathlib import Path
+import argparse,json
+from bs4 import BeautifulSoup
+ROOT=Path(__file__).resolve().parents[1];base=ROOT/'public/kage'
+p=argparse.ArgumentParser();p.add_argument('--activate',action='store_true');o=p.parse_args()
+media=json.loads((base/'film-media.json').read_text())
+if o.activate:
+ for name,item in media.items():
+  if not all(k in item for k in ['h264','av1','mobile']):raise SystemExit(f'Cannot activate: {name} final media missing')
+output=base if o.activate else base/'film-preview';output.mkdir(exist_ok=True)
+for file in base.glob('*.html'):
+ if file.name=='kage.original.html':continue
+ soup=BeautifulSoup(file.read_text(encoding='utf-8'),'html.parser')
+ scene='private' if file.stem=='forest' else 'home' if file.stem=='index' else 'tools' if file.stem in ['tools','color','image','password','qr','whatsapp'] else 'session'
+ soup.body['data-film-scene']=scene
+ for script in list(soup.find_all('script')):
+  if 'buildAslnsGarden' in script.get_text() or 'const RIG' in script.get_text() or 'three.min.js' in script.get('src',''):script.decompose()
+ for node in list(soup.select('.fg,#fg-sky,#gl,#grain,#vignette,#cursor')):node.decompose()
+ for link in list(soup.find_all('link')):
+  if 'secret-pathways-assets/fonts.css' in link.get('href',''):link.decompose()
+ for style in list(soup.find_all('style')):
+  if 'body>*:not(#gl)' in style.get_text():style.decompose()
+ world=soup.new_tag('div',id='film-world');world['aria-hidden']='true'
+ key='hero' if scene in ['home','private'] else scene
+ img=soup.new_tag('img',src=media[key]['poster'],alt='');img['fetchpriority']='high';world.append(img);soup.body.insert(0,world)
+ css=soup.new_tag('link',rel='stylesheet',href='/kage/film-player.css');soup.head.append(css)
+ script=soup.new_tag('script',type='module',src='/kage/film-player.js');soup.body.append(script)
+ if scene!='private':
+  button=soup.new_tag('button',type='button');button['data-film-toggle']='';button['class']='film-toggle';button['aria-label']='Pause scene motion';button.string='✦';soup.body.append(button)
+ if not o.activate:
+  tag=soup.new_tag('base',href='/kage/');soup.head.insert(0,tag)
+ if o.activate:
+  archive=ROOT/'src/legacy/photoreal-film';archive.mkdir(parents=True,exist_ok=True)
+  snapshot=archive/(file.name+'.original.txt')
+  if not snapshot.exists():snapshot.write_text(file.read_text(encoding='utf-8'),encoding='utf-8')
+ (output/file.name).write_text(str(soup),encoding='utf-8')
+print('Built film pages at',output)
