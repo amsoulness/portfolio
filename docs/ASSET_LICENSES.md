@@ -24,3 +24,5 @@ The bonsai trunk, branches and individual needle geometry are original authored 
 Every offline download URL, byte size and MD5 is recorded in scripts/render/asset-manifest.json. Run fetch_assets.py to reproduce and validate downloads; it does not modify website runtime files. No audio used.
 
 Revised sky: https://polyhaven.com/a/qwantani_night_puresky (CC0, 2K HDR). The moonless_golf source remains archived but is no longer used in v4.
+
+2026-12-01 v5 refinement: authored distant terrain, lantern lattice/finials and water animation. Distant canopy reuses the existing logged Poly Haven tree instances; no new external assets.

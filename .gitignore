@@ -64,3 +64,10 @@ renders/forest/*-files.json
 renders/forest/previews-v3/*.png
 scripts/render/forest-garden-v4.blend*
 renders/forest/previews-v4/*.png
+
+scripts/render/forest-garden-v5.blend*
+renders/forest/hero-v5/*.png
+
+renders/forest/hero-motion-proof/*.png
+
+renders/forest/hero-final/*.png

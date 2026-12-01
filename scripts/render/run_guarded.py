@@ -12,7 +12,8 @@ def gpu():
 if not ac():raise SystemExit('STOP: AC power required')
 chapter=sys.argv[1] if len(sys.argv)>1 else 'hero'
 log=ROOT/f'renders/forest/preview-{chapter}.log';telemetry=ROOT/f'renders/forest/gpu-{chapter}.jsonl'
-cmd=[r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe','-b','--python',str(ROOT/'scripts/render/render_previews_v4.py'),'--','--samples','48','--chapter',chapter]
+script={'v5':'refine_garden_v5.py','motion':'render_hero_motion.py','final':'render_hero_final.py'}.get(sys.argv[2] if len(sys.argv)>2 else '', 'render_previews_v4.py')
+cmd=[r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe','-b','--python',str(ROOT/'scripts/render'/script),'--','--samples','48','--chapter',chapter]
 with log.open('w') as out,telemetry.open('a') as data:
  p=subprocess.Popen(cmd,stdout=out,stderr=subprocess.STDOUT,cwd=ROOT);start=time.monotonic();hot=None;peak=0;reason=None
  while p.poll() is None:
