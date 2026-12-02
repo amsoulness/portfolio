@@ -37,3 +37,13 @@ test('private invitation remains locked and scenery loads',async({page})=>{
  await expect(page.frameLocator('iframe').first().locator('#film-world img')).toBeVisible();
  await page.reload();await expect(page.locator('input[type=password]')).toBeVisible();
 });
+test('pointer moves scenery and particles; pause stops both',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/kage/index.html');
+ await page.evaluate(()=>localStorage.setItem('aslns-film-motion','on'));await page.reload();
+ await page.mouse.move(1100,500);await expect(page.locator('#film-world canvas')).toBeVisible();
+ await expect.poll(()=>page.locator('#film-world').evaluate(e=>e.style.transform)).toContain('translate3d');
+ const before=await page.locator('#film-world').evaluate(e=>e.style.transform);
+ await page.mouse.move(100,100);await expect.poll(()=>page.locator('#film-world').evaluate(e=>e.style.transform)).not.toBe(before);
+ await page.locator('[data-film-toggle]').click();await expect(page.locator('#film-world canvas')).toBeHidden();
+ expect(await page.locator('#film-world').evaluate(e=>e.style.transform)).toBe('');
+});

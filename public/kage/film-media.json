@@ -5,7 +5,9 @@
     "posterMobile": "/kage/film/v6/hero-poster-mobile.webp",
     "h264": "/kage/film/v6/hero.mp4",
     "av1": "/kage/film/v6/hero-av1.webm",
-    "mobile": "/kage/film/v6/hero-mobile.mp4"
+    "mobile": "/kage/film/v6/hero-mobile.mp4",
+    "scrub": "/kage/film/v7/hero-scrub.mp4",
+    "scrubMobile": "/kage/film/v7/hero-scrubMobile.mp4"
   },
   "projects": {
     "duration": 5,
@@ -13,7 +15,9 @@
     "posterMobile": "/kage/film/v6/projects-poster-mobile.webp",
     "h264": "/kage/film/v6/projects.mp4",
     "av1": "/kage/film/v6/projects-av1.webm",
-    "mobile": "/kage/film/v6/projects-mobile.mp4"
+    "mobile": "/kage/film/v6/projects-mobile.mp4",
+    "scrub": "/kage/film/v7/projects-scrub.mp4",
+    "scrubMobile": "/kage/film/v7/projects-scrubMobile.mp4"
   },
   "edits": {
     "duration": 5,
@@ -21,7 +25,9 @@
     "posterMobile": "/kage/film/v6/edits-poster-mobile.webp",
     "h264": "/kage/film/v6/edits.mp4",
     "av1": "/kage/film/v6/edits-av1.webm",
-    "mobile": "/kage/film/v6/edits-mobile.mp4"
+    "mobile": "/kage/film/v6/edits-mobile.mp4",
+    "scrub": "/kage/film/v7/edits-scrub.mp4",
+    "scrubMobile": "/kage/film/v7/edits-scrubMobile.mp4"
   },
   "skills": {
     "duration": 5,
@@ -29,7 +35,9 @@
     "posterMobile": "/kage/film/v6/skills-poster-mobile.webp",
     "h264": "/kage/film/v6/skills.mp4",
     "av1": "/kage/film/v6/skills-av1.webm",
-    "mobile": "/kage/film/v6/skills-mobile.mp4"
+    "mobile": "/kage/film/v6/skills-mobile.mp4",
+    "scrub": "/kage/film/v7/skills-scrub.mp4",
+    "scrubMobile": "/kage/film/v7/skills-scrubMobile.mp4"
   },
   "contact": {
     "duration": 5,
@@ -37,7 +45,9 @@
     "posterMobile": "/kage/film/v6/contact-poster-mobile.webp",
     "h264": "/kage/film/v6/contact.mp4",
     "av1": "/kage/film/v6/contact-av1.webm",
-    "mobile": "/kage/film/v6/contact-mobile.mp4"
+    "mobile": "/kage/film/v6/contact-mobile.mp4",
+    "scrub": "/kage/film/v7/contact-scrub.mp4",
+    "scrubMobile": "/kage/film/v7/contact-scrubMobile.mp4"
   },
   "tools": {
     "duration": 5,
@@ -45,7 +55,9 @@
     "posterMobile": "/kage/film/v6/tools-poster-mobile.webp",
     "h264": "/kage/film/v6/tools.mp4",
     "av1": "/kage/film/v6/tools-av1.webm",
-    "mobile": "/kage/film/v6/tools-mobile.mp4"
+    "mobile": "/kage/film/v6/tools-mobile.mp4",
+    "scrub": "/kage/film/v7/tools-scrub.mp4",
+    "scrubMobile": "/kage/film/v7/tools-scrubMobile.mp4"
   },
   "session": {
     "duration": 5,
@@ -53,6 +65,8 @@
     "posterMobile": "/kage/film/v6/session-poster-mobile.webp",
     "h264": "/kage/film/v6/session.mp4",
     "av1": "/kage/film/v6/session-av1.webm",
-    "mobile": "/kage/film/v6/session-mobile.mp4"
+    "mobile": "/kage/film/v6/session-mobile.mp4",
+    "scrub": "/kage/film/v7/session-scrub.mp4",
+    "scrubMobile": "/kage/film/v7/session-scrubMobile.mp4"
   }
 }

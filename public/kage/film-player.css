@@ -14,3 +14,5 @@
 html{scrollbar-gutter:stable}body[data-film-scene="private"]{background:transparent;overflow:hidden!important}body[data-film-scene="private"]>*:not(#film-world):not(script){display:none!important}
 @media(max-width:700px){#film-world>img,#film-world>video{object-position:50% center}.hero-top{margin-top:0!important}.h-hero{font-size:clamp(34px,9.5vw,60px)!important}.hero .chapters{width:100%;min-width:0}.hero-sub{width:100%;box-sizing:border-box}.card-lab{left:16px;right:16px}.kage-workspace{width:100%;box-sizing:border-box}.film-toggle{bottom:calc(16px + env(safe-area-inset-bottom));left:16px}#rail{display:none}.card-fr img{transition:none}}
 @media(prefers-reduced-motion:reduce){.card-fr img{transform:none!important;transition:none!important}[data-rv],.mask-line>span{opacity:1!important;transform:none!important}.film-toggle{display:none}}
+#film-world{transform-origin:center;will-change:transform}#film-world>canvas{mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){#film-world{transform:none!important;will-change:auto}}

@@ -56,8 +56,7 @@ function entryFor(name) {
   const video = document.createElement('video');
   video.muted = true; video.defaultMuted = true; video.playsInline = true; video.preload = 'auto';
   video.setAttribute('aria-hidden', 'true'); video.tabIndex = -1;
-  const av1 = !mobile.matches && !!video.canPlayType('video/webm; codecs="av01.0.08M.10"');
-  video.src = mobile.matches ? asset.mobile : av1 ? asset.av1 : asset.h264;
+  video.src = mobile.matches ? (asset.scrubMobile || asset.mobile) : (asset.scrub || asset.h264);
   const entry = { name, video, asset, ready: false, fallback: false };
   video.addEventListener('loadeddata', () => { entry.ready = true; request(); });
   video.addEventListener('seeked', () => { revealVideo(entry); request(); });
@@ -83,7 +82,9 @@ function tick(now) {
   const target = Math.max(0, Math.min(desired, (entry.video.duration || entry.asset.duration) - 1 / 24));
   if (Math.abs(entry.video.currentTime - target) > 1 / 30) {
     if (now - previousTime < 33) { request(); return; }
-    previousTime = now; entry.video.currentTime = target;
+    previousTime = now;
+    const delta = target - entry.video.currentTime;
+    entry.video.currentTime += Math.abs(delta) < .075 ? delta : delta * .4;
   } else revealVideo(entry);
 }
 function update() {
@@ -117,7 +118,7 @@ function engage() {
     context.getExtension('WEBGL_lose_context')?.loseContext();
   }
   engaged = true; update();
-  if (!effectsLoading && !mobile.matches && !privateScene) {
+  if (!effectsLoading) {
     effectsLoading = true;
     import('./film-effects.js').then(({ mountEffects }) => {
       if (!quiet && !document.hidden) return mountEffects(root, () => !quiet && externalMotion).then(instance => { effects = instance; });
@@ -140,6 +141,8 @@ if (navigator.getBattery) navigator.getBattery().then(battery => {
 }).catch(() => {});
 addEventListener('scroll', () => { engage(); update(); }, { passive: true });
 addEventListener('pointerdown', engage, { passive: true });
+addEventListener('pointermove', engage, { passive: true, once: true });
+setTimeout(() => { if (!quiet) engage(); }, 1200);
 addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(e.key)) engage(); });
 addEventListener('resize', measure, { passive: true });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; effects?.enabled(false); } else { effects?.enabled(!quiet); update(); } });
