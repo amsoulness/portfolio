@@ -1,0 +1,39 @@
+import {test,expect} from '@playwright/test';
+
+for(const width of [390,1920]) test(`film layout ${width}`,async({page})=>{
+ await page.setViewportSize({width,height:width===390?844:1080});
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/kage/index.html');
+ await expect(page.locator('#film-world img')).toBeVisible();
+ await expect.poll(()=>page.locator('#film-world img').evaluate((e:HTMLImageElement)=>e.naturalWidth)).toBeGreaterThan(0);
+ await expect(page.locator('#pre')).toBeHidden();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ const heading=page.locator('.h-hero');await expect(heading).toBeVisible();
+ const box=await heading.boundingBox();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width);
+ await page.screenshot({path:`test-results/film-${width}.png`});
+ await page.locator('#eternity').scrollIntoViewIfNeeded();
+ await expect(page.locator('#film-world')).toHaveAttribute('data-chapter',/skills|contact/);
+ expect(await page.locator('#film-world video').count()).toBe(0);
+ expect(errors).toEqual([]);
+});
+test('motion scrubs video and WebGL failure stays still',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/kage/index.html');
+ await page.evaluate(()=>localStorage.setItem('aslns-film-motion','on'));await page.reload();
+ await page.mouse.wheel(0,200);
+ await expect.poll(()=>page.locator('#film-world video').count()).toBeGreaterThan(0);
+ await expect.poll(()=>page.locator('#film-world video').first().evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(0);
+ await page.goto('/kage/index.html?webgl=0');await page.mouse.wheel(0,300);
+ expect(await page.locator('#film-world video').count()).toBe(0);
+});
+for(const route of ['/tools','/session','/deploy','/plugins'])test(`route ${route}`,async({page})=>{
+ await page.goto(route);const frame=page.frameLocator('iframe').first();
+ await expect(frame.locator('#kage-workspace')).not.toBeEmpty();
+ await expect(frame.locator('#film-world img')).toBeVisible();
+});
+
+test('private invitation remains locked and scenery loads',async({page})=>{
+ await page.goto('/our-space');await expect(page.locator('input[type=password]')).toBeVisible();
+ await expect(page.frameLocator('iframe').first().locator('#film-world img')).toBeVisible();
+ await page.reload();await expect(page.locator('input[type=password]')).toBeVisible();
+});

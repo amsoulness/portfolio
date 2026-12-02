@@ -12,8 +12,8 @@ def gpu():
 if not ac():raise SystemExit('STOP: AC power required')
 chapter=sys.argv[1] if len(sys.argv)>1 else 'hero'
 stamp=time.strftime('%Y%m%d-%H%M%S');log=ROOT/f'renders/forest/preview-{chapter}-{stamp}.log';telemetry=ROOT/f'renders/forest/gpu-{chapter}.jsonl'
-script={'v5':'refine_garden_v5.py','motion':'render_hero_motion.py','final':'render_hero_final.py','chapters':'render_remaining_chapters.py'}.get(sys.argv[2] if len(sys.argv)>2 else '', 'render_previews_v4.py')
-cmd=[r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe','-b','--python',str(ROOT/'scripts/render'/script),'--','--samples','128' if script=='render_remaining_chapters.py' else '48','--chapter',chapter]+sys.argv[3:]
+script={'v5':'refine_garden_v5.py','motion':'render_hero_motion.py','final':'render_hero_final.py','chapters':'render_remaining_chapters.py','visible':'render_chapters_visible.py'}.get(sys.argv[2] if len(sys.argv)>2 else '', 'render_previews_v4.py')
+cmd=[r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe',*([] if script=='render_chapters_visible.py' else ['-b']),'--python',str(ROOT/'scripts/render'/script),'--','--samples','128' if script in ('render_remaining_chapters.py','render_chapters_visible.py') else '48','--chapter',chapter]+sys.argv[3:]
 with log.open('w') as out,telemetry.open('a') as data:
  p=subprocess.Popen(cmd,stdout=out,stderr=subprocess.STDOUT,cwd=ROOT);start=time.monotonic();hot=None;peak=0;reason=None
  while p.poll() is None:

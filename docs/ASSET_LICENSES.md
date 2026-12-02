@@ -26,3 +26,6 @@ Every offline download URL, byte size and MD5 is recorded in scripts/render/asse
 Revised sky: https://polyhaven.com/a/qwantani_night_puresky (CC0, 2K HDR). The moonless_golf source remains archived but is no longer used in v4.
 
 2026-12-01 v5 refinement: authored distant terrain, lantern lattice/finials and water animation. Distant canopy reuses the existing logged Poly Haven tree instances; no new external assets.
+
+## 3 December 2026 film delivery
+Seven original camera clips and their posters were rendered locally from the v5 scene and the assets logged above. Runtime MP4/WebM/WebP exports under public/kage/film/v6 contain no new third-party media. Film overlay code draws small fireflies without external textures. No audio added.

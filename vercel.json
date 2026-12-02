@@ -78,6 +78,24 @@
           "value": "SAMEORIGIN"
         }
       ]
+    },
+    {
+      "source": "/kage/film/v6/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/kage/film-media.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ],
   "rewrites": [

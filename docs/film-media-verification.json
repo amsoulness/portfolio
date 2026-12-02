@@ -1,0 +1,128 @@
+[
+  {
+    "chapter": "hero",
+    "format": "h264",
+    "bytes": 4373979,
+    "decode": "passed"
+  },
+  {
+    "chapter": "hero",
+    "format": "av1",
+    "bytes": 1932361,
+    "decode": "passed"
+  },
+  {
+    "chapter": "hero",
+    "format": "mobile",
+    "bytes": 1284190,
+    "decode": "passed"
+  },
+  {
+    "chapter": "projects",
+    "format": "h264",
+    "bytes": 3840834,
+    "decode": "passed"
+  },
+  {
+    "chapter": "projects",
+    "format": "av1",
+    "bytes": 1840821,
+    "decode": "passed"
+  },
+  {
+    "chapter": "projects",
+    "format": "mobile",
+    "bytes": 1448649,
+    "decode": "passed"
+  },
+  {
+    "chapter": "edits",
+    "format": "h264",
+    "bytes": 3802026,
+    "decode": "passed"
+  },
+  {
+    "chapter": "edits",
+    "format": "av1",
+    "bytes": 1638579,
+    "decode": "passed"
+  },
+  {
+    "chapter": "edits",
+    "format": "mobile",
+    "bytes": 1264988,
+    "decode": "passed"
+  },
+  {
+    "chapter": "skills",
+    "format": "h264",
+    "bytes": 3967728,
+    "decode": "passed"
+  },
+  {
+    "chapter": "skills",
+    "format": "av1",
+    "bytes": 1439650,
+    "decode": "passed"
+  },
+  {
+    "chapter": "skills",
+    "format": "mobile",
+    "bytes": 1148087,
+    "decode": "passed"
+  },
+  {
+    "chapter": "contact",
+    "format": "h264",
+    "bytes": 3953575,
+    "decode": "passed"
+  },
+  {
+    "chapter": "contact",
+    "format": "av1",
+    "bytes": 969271,
+    "decode": "passed"
+  },
+  {
+    "chapter": "contact",
+    "format": "mobile",
+    "bytes": 1090851,
+    "decode": "passed"
+  },
+  {
+    "chapter": "tools",
+    "format": "h264",
+    "bytes": 2335897,
+    "decode": "passed"
+  },
+  {
+    "chapter": "tools",
+    "format": "av1",
+    "bytes": 560257,
+    "decode": "passed"
+  },
+  {
+    "chapter": "tools",
+    "format": "mobile",
+    "bytes": 593519,
+    "decode": "passed"
+  },
+  {
+    "chapter": "session",
+    "format": "h264",
+    "bytes": 3610934,
+    "decode": "passed"
+  },
+  {
+    "chapter": "session",
+    "format": "av1",
+    "bytes": 1696060,
+    "decode": "passed"
+  },
+  {
+    "chapter": "session",
+    "format": "mobile",
+    "bytes": 1137296,
+    "decode": "passed"
+  }
+]

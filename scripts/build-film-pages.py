@@ -11,7 +11,9 @@ if o.activate:
 output=base if o.activate else base/'film-preview';output.mkdir(exist_ok=True)
 for file in base.glob('*.html'):
  if file.name=='kage.original.html':continue
- soup=BeautifulSoup(file.read_text(encoding='utf-8'),'html.parser')
+ archived=ROOT/'src/legacy/photoreal-film'/(file.name+'.original.txt')
+ source=archived.read_text(encoding='utf-8') if archived.exists() else file.read_text(encoding='utf-8')
+ soup=BeautifulSoup(source,'html.parser')
  scene='private' if file.stem=='forest' else 'home' if file.stem=='index' else 'tools' if file.stem in ['tools','color','image','password','qr','whatsapp'] else 'session'
  soup.body['data-film-scene']=scene
  for script in list(soup.find_all('script')):
@@ -23,7 +25,10 @@ for file in base.glob('*.html'):
   if 'body>*:not(#gl)' in style.get_text():style.decompose()
  world=soup.new_tag('div',id='film-world');world['aria-hidden']='true'
  key='hero' if scene in ['home','private'] else scene
- img=soup.new_tag('img',src=media[key]['poster'],alt='');img['fetchpriority']='high';world.append(img);soup.body.insert(0,world)
+ img=soup.new_tag('img',src=media[key]['poster'],alt='');img['fetchpriority']='high';img['srcset']=f"{media[key]['posterMobile']} 960w, {media[key]['poster']} 1920w";img['sizes']='100vw';world.append(img);soup.body.insert(0,world)
+ for i,card in enumerate(soup.select('.card-fr')):
+  if not card.find('img'):
+   art=soup.new_tag('img',src=media[['edits','skills','contact'][i%3]]['posterMobile'],alt='');art['class']='film-card-image';art['loading']='lazy';card.insert(0,art)
  css=soup.new_tag('link',rel='stylesheet',href='/kage/film-player.css');soup.head.append(css)
  script=soup.new_tag('script',type='module',src='/kage/film-player.js');soup.body.append(script)
  if scene!='private':

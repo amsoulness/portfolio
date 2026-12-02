@@ -1,0 +1,58 @@
+{
+  "hero": {
+    "duration": 6,
+    "poster": "/kage/film/v6/hero-poster.webp",
+    "posterMobile": "/kage/film/v6/hero-poster-mobile.webp",
+    "h264": "/kage/film/v6/hero.mp4",
+    "av1": "/kage/film/v6/hero-av1.webm",
+    "mobile": "/kage/film/v6/hero-mobile.mp4"
+  },
+  "projects": {
+    "duration": 5,
+    "poster": "/kage/film/v6/projects-poster.webp",
+    "posterMobile": "/kage/film/v6/projects-poster-mobile.webp",
+    "h264": "/kage/film/v6/projects.mp4",
+    "av1": "/kage/film/v6/projects-av1.webm",
+    "mobile": "/kage/film/v6/projects-mobile.mp4"
+  },
+  "edits": {
+    "duration": 5,
+    "poster": "/kage/film/v6/edits-poster.webp",
+    "posterMobile": "/kage/film/v6/edits-poster-mobile.webp",
+    "h264": "/kage/film/v6/edits.mp4",
+    "av1": "/kage/film/v6/edits-av1.webm",
+    "mobile": "/kage/film/v6/edits-mobile.mp4"
+  },
+  "skills": {
+    "duration": 5,
+    "poster": "/kage/film/v6/skills-poster.webp",
+    "posterMobile": "/kage/film/v6/skills-poster-mobile.webp",
+    "h264": "/kage/film/v6/skills.mp4",
+    "av1": "/kage/film/v6/skills-av1.webm",
+    "mobile": "/kage/film/v6/skills-mobile.mp4"
+  },
+  "contact": {
+    "duration": 5,
+    "poster": "/kage/film/v6/contact-poster.webp",
+    "posterMobile": "/kage/film/v6/contact-poster-mobile.webp",
+    "h264": "/kage/film/v6/contact.mp4",
+    "av1": "/kage/film/v6/contact-av1.webm",
+    "mobile": "/kage/film/v6/contact-mobile.mp4"
+  },
+  "tools": {
+    "duration": 5,
+    "poster": "/kage/film/v6/tools-poster.webp",
+    "posterMobile": "/kage/film/v6/tools-poster-mobile.webp",
+    "h264": "/kage/film/v6/tools.mp4",
+    "av1": "/kage/film/v6/tools-av1.webm",
+    "mobile": "/kage/film/v6/tools-mobile.mp4"
+  },
+  "session": {
+    "duration": 5,
+    "poster": "/kage/film/v6/session-poster.webp",
+    "posterMobile": "/kage/film/v6/session-poster-mobile.webp",
+    "h264": "/kage/film/v6/session.mp4",
+    "av1": "/kage/film/v6/session-av1.webm",
+    "mobile": "/kage/film/v6/session-mobile.mp4"
+  }
+}
