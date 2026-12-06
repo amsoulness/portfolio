@@ -28,6 +28,7 @@ export default function SessionPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [copiedCode, setCopiedCode] = useState('')
   const [remaining, setRemaining] = useState(0)
   const [accepted, setAccepted] = useState(false)
   const idRef = useRef<string | null>(null)
@@ -68,7 +69,7 @@ export default function SessionPage() {
     const run = generation.current
     const controller = new AbortController()
     controllerRef.current = controller
-    setBusy(true); setError(''); setCopied(false); setPair({ state: 'starting' })
+    setBusy(true); setError(''); setCopied(false); setCopiedCode(''); setPair({ state: 'starting' })
     const request = async (methodName: string, id?: string) => {
       const response = await fetch(`${API}/api/session`, {
         method: methodName, signal: controller.signal,
@@ -108,7 +109,13 @@ export default function SessionPage() {
       setPair({ state: 'error' }); setBusy(false)
     }
   }
-  function reset() { release(); setPair(null); setBusy(false); setError(''); setCopied(false) }
+  function reset() { release(); setPair(null); setBusy(false); setError(''); setCopied(false); setCopiedCode('') }
+  async function copyPairingCode() {
+    const code = pair?.code
+    if (!code) return
+    try { await navigator.clipboard.writeText(code); setCopiedCode(code); setError('') }
+    catch { setError('Clipboard access was blocked. Select the pairing code and copy it manually.') }
+  }
   async function copySession() {
     try { await navigator.clipboard.writeText(pair?.session || ''); setCopied(true) }
     catch { setError('Clipboard access was blocked. Select the session below and copy it manually.') }
@@ -128,7 +135,7 @@ export default function SessionPage() {
             <label className="as-session-consent"><input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)}/><span>I’m linking my own WhatsApp account and understand this creates a bot session.</span></label>
             <button className="as-session-primary" type="submit" disabled={!accepted || busy || (method === 'code' && !phoneReady)}>{method === 'qr' ? <QrCode size={18}/> : <Link2 size={18}/>} {method === 'qr' ? 'Generate QR code' : 'Get pairing code'}</button>
           </form> : pair.state === 'ready' ? <div className="as-session-result"><CheckCircle2 size={44}/><h3>You’re connected.</h3><p>Copy this private session into your bot’s <code>SESSION</code> setting, then start your bot.</p><label htmlFor="as-session-output">Your Amsoulness session</label><textarea id="as-session-output" readOnly value={pair.session || ''} spellCheck={false}/><button className="as-session-primary" onClick={() => void copySession()}>{copied ? <Check size={18}/> : <Copy size={18}/>} {copied ? 'Session copied' : 'Copy session'}</button><p className="as-session-note">Keep it private. Anyone with this session can access your linked WhatsApp account.</p><button className="as-session-text-button" onClick={reset}>Clear session from this page</button></div> : <div className="as-session-live" aria-live="polite">
-            {pair.qr ? <><img src={pair.qr} width="280" height="280" alt="Scan this WhatsApp linking QR code"/><h3>Scan with WhatsApp</h3><p>Settings › Linked devices › Link a device</p></> : pair.code ? <><span className="as-icon-tile"><Smartphone size={28}/></span><h3>Enter this code on your phone</h3><div className="as-pair-code">{pair.code.match(/.{1,4}/g)?.join(' – ')}</div><p>WhatsApp › Linked devices › Link a device<br/>› Link with phone number instead</p></> : <><LoaderCircle size={38} className="as-session-spinner"/><h3>{pair.state === 'finishing' ? 'Finishing your connection…' : 'Preparing your connection…'}</h3><p>{pair.state === 'finishing' ? 'Your private session will appear here shortly.' : 'Keep this page open. This may take a moment.'}</p></>}
+            {pair.qr ? <><img src={pair.qr} width="280" height="280" alt="Scan this WhatsApp linking QR code"/><h3>Scan with WhatsApp</h3><p>Settings › Linked devices › Link a device</p></> : pair.code ? <><span className="as-icon-tile"><Smartphone size={28}/></span><h3>Enter this code on your phone</h3><div className="as-pair-code" style={{ userSelect: 'text' }}>{pair.code.match(/.{1,4}/g)?.join(' – ')}</div><button type="button" className="as-session-primary" onClick={() => void copyPairingCode()}>{copiedCode === pair.code ? <Check size={18}/> : <Copy size={18}/>} {copiedCode === pair.code ? 'Copied' : 'Copy pairing code'}</button><p>WhatsApp › Linked devices › Link a device<br/>› Link with phone number instead</p></> : <><LoaderCircle size={38} className="as-session-spinner"/><h3>{pair.state === 'finishing' ? 'Finishing your connection…' : 'Preparing your connection…'}</h3><p>{pair.state === 'finishing' ? 'Your private session will appear here shortly.' : 'Keep this page open. This may take a moment.'}</p></>}
             {pair.expiresAt && <span className="as-session-expiry">Connection expires in {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}</span>}<button className="as-session-text-button" onClick={reset}><X size={15}/> Cancel connection</button>
           </div>}
           {error && <p className="as-session-error" role="alert">{error}</p>}
