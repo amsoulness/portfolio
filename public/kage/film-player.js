@@ -3,6 +3,7 @@ const root = document.getElementById('film-world');
 const still = root?.querySelector('img');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 700px)');
+const portrait = matchMedia('(max-aspect-ratio: 4/5)');
 const connection = navigator.connection;
 const privateScene = document.body.dataset.filmScene === 'private';
 const routeScene = document.body.dataset.filmScene || 'home';
@@ -58,7 +59,7 @@ function entryFor(name) {
   const video = document.createElement('video');
   video.muted = true; video.defaultMuted = true; video.playsInline = true; video.preload = 'auto';
   video.setAttribute('aria-hidden', 'true'); video.tabIndex = -1;
-  video.src = mobile.matches ? (asset.scrubMobile || asset.mobile) : (asset.scrub || asset.h264);
+  video.src = mobile.matches && portrait.matches ? (asset.scrubMobile || asset.mobile) : (asset.scrub || asset.h264);
   const entry = { name, video, asset, ready: false, fallback: false };
   video.addEventListener('loadeddata', () => { entry.ready = true; request(); });
   video.addEventListener('seeked', () => { revealVideo(entry); request(); });
@@ -148,6 +149,7 @@ addEventListener('pointermove', engage, { passive: true, once: true });
 setTimeout(() => { if (!quiet) engage(); }, 1200);
 addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(e.key)) engage(); });
 addEventListener('resize', measure, { passive: true });
+for (const query of [mobile, portrait]) query.addEventListener('change', () => { root?.classList.remove('film-has-video'); releaseExcept([]); update(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; effects?.enabled(false); } else { effects?.enabled(!quiet); update(); } });
 addEventListener('message', event => {
   if (!privateScene || event.origin !== location.origin || event.source !== parent || event.data?.type !== 'aslns-camera') return;

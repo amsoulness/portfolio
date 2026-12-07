@@ -40,18 +40,9 @@ export async function mountEffects(root, allowed) {
  function tick(time){
   raf=0;if(disposed||!active||!allowed()||document.hidden)return;
   current.x+=(pointer.x-current.x)*.075;current.y+=(pointer.y-current.y)*.075;
-  if(fine)root.style.transform=`translate3d(${(current.x-.5)*-16}px,${(current.y-.5)*-12}px,0) scale(1.025)`;
+  if(fine)root.style.transform=`translate3d(${Math.round((current.x-.5)*-8)}px,${Math.round((current.y-.5)*-6)}px,0) scale(1.01)`;
   if(time-last>33){
    const dt=Math.min((time-last)/1000,.06);last=time;ctx.clearRect(0,0,w,h);const t=time*.001;
-   // Soft light pools live on the existing canvas, not another full-screen layer.
-   if(g){
-    for(let i=0;i<3;i++){
-     const lx=w*(.18+i*.32)+Math.sin(t*.13+i*2)*35,ly=h*(.25+i*.22)+Math.cos(t*.17+i)*24;
-     const size=Math.min(w,h)*(.32+i*.04);
-     ctx.globalAlpha=.06+.025*Math.sin(t*.45+i);ctx.drawImage(glow,lx-size/2,ly-size/2,size,size);
-    }
-    if(fine&&inside){const size=260;ctx.globalAlpha=.10;ctx.drawImage(glow,current.x*w-size/2,current.y*h-size/2,size,size);}
-   }
    for(const leaf of leaves){
     const x=(leaf.x*w+t*(8+leaf.size)+Math.sin(t*.4+leaf.phase)*30)%(w+40)-20;
     const y=(leaf.y*h+t*(5+leaf.size*.5)+Math.cos(t*.5+leaf.phase)*20)%(h+40)-20;

@@ -62,3 +62,16 @@ test('shared interface highlights and progress respect the motion toggle',async(
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(page.locator('[data-film-toggle]')).toBeHidden();
 });
+
+for(const width of [390,1366])test(`native-height scene and crisp dock ${width}`,async({page})=>{
+ await page.setViewportSize({width,height:width===390?844:768});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/kage/index.html');
+ await page.evaluate(()=>localStorage.setItem('aslns-film-motion','on'));await page.reload();
+ await page.mouse.wheel(0,120);
+ await expect.poll(()=>page.locator('#film-world video').first().evaluate((v:HTMLVideoElement)=>v.videoHeight)).toBe(1080);
+ await expect.poll(()=>page.locator('#film-world video').first().evaluate((v:HTMLVideoElement)=>v.videoWidth)).toBe(width===390?864:1920);
+ await expect(page.locator('.site-dock .atd-modern__bar')).toHaveCSS('backdrop-filter','none');
+ await expect(page.locator('#pre')).toBeHidden();
+ await page.screenshot({path:`test-results/sharp-${width}.png`});
+});
