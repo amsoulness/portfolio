@@ -47,3 +47,18 @@ test('pointer moves scenery and particles; pause stops both',async({page})=>{
  await page.locator('[data-film-toggle]').click();await expect(page.locator('#film-world canvas')).toBeHidden();
  expect(await page.locator('#film-world').evaluate(e=>e.style.transform)).toBe('');
 });
+
+test('shared interface highlights and progress respect the motion toggle',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/kage/index.html');
+ await expect(page.locator('body')).toHaveClass(/film-ui-motion/);
+ const card=page.locator('.card').first();await card.scrollIntoViewIfNeeded();await card.hover();
+ await expect(card).toHaveClass(/film-lit/);
+ await expect.poll(()=>page.locator('.film-reading-progress').evaluate(e=>e.style.transform)).not.toBe('scaleX(0)');
+ await page.screenshot({path:'test-results/film-motion-cards.png'});
+ await page.locator('[data-film-toggle]').click();
+ await expect(page.locator('body')).not.toHaveClass(/film-ui-motion/);
+ await expect(card).not.toHaveClass(/film-lit/);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(page.locator('[data-film-toggle]')).toBeHidden();
+});

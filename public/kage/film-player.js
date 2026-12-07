@@ -1,3 +1,4 @@
+import { mountInterfaceMotion } from './interface-motion.js';
 const root = document.getElementById('film-world');
 const still = root?.querySelector('img');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,6 +16,7 @@ const forcedStill = new URLSearchParams(location.search).get('webgl') === '0';
 quiet ||= forcedStill;
 let externalMotion = true, externalProgress = 0, engaged = false, raf = 0, selected = '', desired = 0, previousTime = 0;
 let effects = null, effectsLoading = false, webglChecked = false;
+const interfaceMotion = privateScene ? null : mountInterfaceMotion(() => !quiet && externalMotion);
 const entries = new Map();
 const manifestPromise = fetch('/kage/film-media.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('Media manifest unavailable'); return r.json(); });
 let media;
@@ -131,6 +133,7 @@ function reflectMode() {
   toggle?.setAttribute('aria-label', quiet ? 'Enable scene motion' : 'Pause scene motion');
   if (toggle) { toggle.disabled = reduced.matches || forcedStill; toggle.textContent = quiet ? '◇' : '✦'; }
   effects?.enabled(!quiet && externalMotion);
+  interfaceMotion?.enabled(!quiet && externalMotion);
 }
 toggle?.addEventListener('click', () => { quiet = !quiet; saved = quiet ? 'off' : 'on'; try { localStorage.setItem('aslns-film-motion', saved); } catch {} reflectMode(); if (!quiet) engage(); update(); });
 reduced.addEventListener('change', () => { quiet = forcedStill || reduced.matches || connection?.saveData || saved === 'off'; reflectMode(); update(); });
@@ -152,7 +155,7 @@ addEventListener('message', event => {
   externalProgress = Math.max(0, Math.min(5, value)); externalMotion = event.data.motion !== false;
   if (externalMotion && externalProgress > 0) engage(); update();
 });
-addEventListener('pagehide', () => { cancelAnimationFrame(raf); raf = 0; effects?.dispose(); effects = null; releaseExcept([]); });
+addEventListener('pagehide', event => { cancelAnimationFrame(raf); raf = 0; effects?.dispose(); effects = null; if (!event.persisted) interfaceMotion?.dispose(); releaseExcept([]); });
 addEventListener('pageshow', event => { if (event.persisted) { effectsLoading = false; update(); } });
 
 const observer = new IntersectionObserver(items => items.forEach(item => {

@@ -10,6 +10,7 @@ export async function mountEffects(root, allowed) {
  if(g){const gradient=g.createRadialGradient(16,16,0,16,16,16);gradient.addColorStop(0,'rgba(255,244,208,1)');gradient.addColorStop(.18,'rgba(245,211,145,.7)');gradient.addColorStop(1,'rgba(245,211,145,0)');g.fillStyle=gradient;g.fillRect(0,0,32,32);}
  let w=innerWidth,h=innerHeight,active=true,disposed=false,raf=0,last=0,emission=0;
  let pointer={x:.5,y:.5},current={x:.5,y:.5},inside=false;
+ const leaves=Array.from({length:fine?14:5},(_,i)=>({x:(i*.618)%1,y:(i*.381)%1,phase:i*2.399,size:3+i%4}));
  const particles=Array.from({length:count},(_,i)=>({x:((i*73.31)%100)/100,y:((i*39.73)%100)/100,r:.6+(i%4)*.35,phase:i*2.399}));
  function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio,1.5);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);}
  function position(e){
@@ -42,6 +43,14 @@ export async function mountEffects(root, allowed) {
   if(fine)root.style.transform=`translate3d(${(current.x-.5)*-16}px,${(current.y-.5)*-12}px,0) scale(1.025)`;
   if(time-last>33){
    const dt=Math.min((time-last)/1000,.06);last=time;ctx.clearRect(0,0,w,h);const t=time*.001;
+   for(const leaf of leaves){
+    const x=(leaf.x*w+t*(8+leaf.size)+Math.sin(t*.4+leaf.phase)*30)%(w+40)-20;
+    const y=(leaf.y*h+t*(5+leaf.size*.5)+Math.cos(t*.5+leaf.phase)*20)%(h+40)-20;
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*.6+leaf.phase)*.8+leaf.phase);
+    ctx.scale(Math.max(.15,Math.abs(Math.cos(t*.65+leaf.phase))),1);
+    ctx.globalAlpha=.20;ctx.fillStyle=leaf.size%2?'#c8b17a':'#a5c6a0';
+    ctx.beginPath();ctx.moveTo(-leaf.size,0);ctx.quadraticCurveTo(0,-leaf.size*.65,leaf.size,0);ctx.quadraticCurveTo(0,leaf.size*.65,-leaf.size,0);ctx.fill();ctx.restore();
+   }
    for(const p of particles){
     let x=(p.x*w+Math.sin(t*.18+p.phase)*22+w)%w;
     let y=(p.y*h-t*(2+p.r)+h*100)%h;

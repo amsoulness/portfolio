@@ -16,3 +16,13 @@ html{scrollbar-gutter:stable}body[data-film-scene="private"]{background:transpar
 @media(prefers-reduced-motion:reduce){.card-fr img{transform:none!important;transition:none!important}[data-rv],.mask-line>span{opacity:1!important;transform:none!important}.film-toggle{display:none}}
 #film-world{transform-origin:center;will-change:transform}#film-world>canvas{mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){#film-world{transform:none!important;will-change:auto}}
+
+/* Scene-lit interface accents. No extra textures or render loops. */
+.film-reading-progress{position:fixed;inset:0 0 auto;height:2px;z-index:200;pointer-events:none;transform-origin:left;background:linear-gradient(90deg,#a5cdb7,#ead6a0);box-shadow:0 0 9px #d8ddaa66}
+.film-ui-motion .card,.film-ui-motion .les,.film-ui-motion #kage-workspace button{transition:border-color .3s ease,box-shadow .3s ease,background-color .3s ease}
+.film-ui-motion .film-lit{background-image:radial-gradient(260px circle at var(--light-x,50%) var(--light-y,50%),#e0e9c211,transparent 75%);border-color:#c7d7b477!important;box-shadow:inset 0 1px #eaf3ce24,0 8px 30px #0002}
+.film-ui-motion .btn,.film-ui-motion .cta,.film-ui-motion .foot a{transition:color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.film-ui-motion .btn:hover,.film-ui-motion .cta:hover{box-shadow:0 0 24px #c8d9a91c,inset 0 1px #fff3}
+.film-ui-motion .foot a:hover{color:#e8d6a6}
+#kage-workspace button:focus-visible,.card:focus-visible,.les:focus-visible{outline:2px solid #e8d6a6;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.film-reading-progress{box-shadow:none}.film-ui-motion *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
