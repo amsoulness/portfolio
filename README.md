@@ -1,5 +1,8 @@
 <div align="center">
 
+[![Support / Tip](https://img.shields.io/badge/Support%20/%20Tip-Buy%20Me%20a%20Coffee-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/amsoulness)
+
+
 <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=30&pause=900&color=C9A7FF&center=true&vCenter=true&width=760&lines=AMSOULNESS+%2F+ASLNS;Portfolio+by+Emmanuel+Cherian;Code%2C+creativity%2C+and+questionable+sleep+hours" alt="Animated AMSOULNESS introduction" />
 
 <p><strong>A personal portfolio with a creative toolkit tucked inside.</strong><br/>
@@ -124,3 +127,8 @@ I’m learning software development and cybersecurity, and I also spend a lot of
 ![Footer wave](https://capsule-render.vercel.app/api?type=waving&height=100&color=0:8a63d2,50:392466,100:171222&section=footer)
 
 </div>
+
+
+## Support Development
+
+If you find this project useful, you can [support its development](https://buymeacoffee.com/amsoulness). Thanks for visiting!
