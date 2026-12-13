@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ASLNS — Emmanuel Cherian | Code × Cinema · WhatsApp Profile Updater</title>
+  <meta name="description" content="ASLNS WhatsApp Profile Updater by Emmanuel Cherian (@ft.aslns) — select a photo, inspect full preview, link your WhatsApp account, and update your profile picture with explicit consent." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.84);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.92);
+      --topbar-bg: rgba(5, 5, 7, 0.88);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --backdrop-bg: rgba(3, 3, 5, 0.88);
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.15);
+      --crimson: #D6B26E;
+      --crimson-soft: rgba(214, 178, 110, 0.14);
+      --ok: #2DD4A0;
+      --ok-soft: rgba(45, 212, 160, 0.14);
+      --err: #FF5263;
+      --err-soft: rgba(255, 82, 99, 0.14);
+
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wa-left-rail {
+      position: fixed;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 6px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .wa-rail-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wa-rail-pip.is-active {
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      transform: scale(1.35);
+    }
+    @media (max-width: 1020px) {
+      .wa-left-rail { display: none; }
+    }
+
+    .wa-step-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .wa-step-chip {
+      padding: 8px 10px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
+    }
+    .wa-step-chip.is-done {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+    .wa-step-chip span:last-child {
+      color: var(--accent);
+    }
+    @media (max-width: 640px) {
+      .wa-step-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .wa-radial-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: #050507;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: opacity 0.42s var(--ease), visibility 0.42s var(--ease);
+    }
+    .wa-radial-loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .wa-ring-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      display: grid;
+      place-items: center;
+    }
+    .wa-ring-arc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(244, 241, 234, 0.14);
+      border-top-color: var(--accent);
+      border-right-color: var(--crimson);
+      animation: waRingSpin 1.1s linear infinite;
+    }
+    @keyframes waRingSpin {
+      to { transform: rotate(360deg); }
+    }
+    .wa-ring-pct {
+      font-family: var(--f-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .wa-ring-label {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wa-ring-arc, .wa-radial-loader { animation: none !important; transition: none !important; }
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.92);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.95);
+      --topbar-bg: rgba(243, 240, 232, 0.92);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+      --crimson-soft: rgba(154, 116, 43, 0.13);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --err: #B91C1C;
+      --err-soft: rgba(185, 28, 28, 0.12);
+    }
+
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.14); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.12);
+    }
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.15); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13); --crimson: #9A742B; --crimson-soft: rgba(154, 116, 43, 0.13);
+    }
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15); --crimson: #F59E0B; --crimson-soft: rgba(245, 158, 11, 0.14);
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13); --crimson: #D97706; --crimson-soft: rgba(217, 119, 6, 0.13);
+    }
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13); --crimson: #A87E32; --crimson-soft: rgba(168, 126, 50, 0.13);
+    }
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-soft), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    button { color: inherit; background: none; border: none; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(96px);
+      opacity: 0.2;
+      transition: background-color 0.35s ease;
+    }
+    .ambient-orb-top {
+      width: 54vw;
+      height: 34vw;
+      min-width: 300px;
+      min-height: 200px;
+      top: -12%;
+      left: 18%;
+      background: var(--accent);
+      animation: waOrbFloat 12s ease-in-out infinite;
+    }
+    .ambient-orb-left {
+      width: 38vw;
+      height: 38vw;
+      min-width: 240px;
+      min-height: 240px;
+      bottom: 6%;
+      left: -8%;
+      background: var(--crimson);
+      opacity: 0.14;
+      animation: waOrbFloatAlt 14s ease-in-out infinite;
+    }
+    @keyframes waOrbFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(20px, -14px, 0) scale(1.05); }
+    }
+    @keyframes waOrbFloatAlt {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 16px, 0) scale(1.04); }
+    }
+
+    .mouse-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, var(--accent-soft) 0%, var(--accent-soft) 28%, transparent 72%);
+      filter: blur(18px);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+    body.aura-active .mouse-aura { opacity: 0.9; }
+
+    .tap-glow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+    .tap-pulse {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 45%, transparent 72%);
+      box-shadow: 0 0 26px var(--accent-soft);
+      transform: scale(0.35);
+      opacity: 0.85;
+      animation: waTapPulse 0.65s var(--ease) forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes waTapPulse {
+      0% { transform: scale(0.35); opacity: 0.85; }
+      100% { transform: scale(6.8); opacity: 0; }
+    }
+    .spark-particle {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      pointer-events: none;
+      z-index: 455;
+      animation: waSpark 0.58s var(--ease) forwards;
+    }
+    @keyframes waSpark {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.95; }
+      100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0); opacity: 0; }
+    }
+
+    #wa-particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .loader-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .loader-leaf {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.4%;
+      background: #050507;
+      transition: transform 0.56s var(--ease), background-color 0.35s ease;
+      z-index: 1;
+    }
+    .loader-leaf-top {
+      top: 0;
+      border-bottom: 1px solid rgba(224, 45, 60, 0.32);
+      transform: translate3d(0, 0, 0);
+    }
+    .loader-leaf-bot {
+      bottom: 0;
+      border-top: 1px solid rgba(224, 45, 60, 0.32);
+      transform: translate3d(0, 0, 0);
+    }
+    .loader-gate.done .loader-leaf-top { transform: translate3d(0, -100%, 0); }
+    .loader-gate.done .loader-leaf-bot { transform: translate3d(0, 100%, 0); }
+    .loader-seam {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 720px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px 0;
+      color: #F4F1EA;
+      transition: opacity 0.24s ease, transform 0.32s var(--ease);
+    }
+    .loader-gate.done .loader-seam { opacity: 0; transform: scale(0.96); }
+    .loader-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--f-mono);
+    }
+    .loader-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+    .loader-pct {
+      font-family: var(--f-display);
+      font-size: clamp(1.4rem, 3.6vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--crimson);
+    }
+    .loader-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(244, 241, 234, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      box-shadow: 0 0 14px var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    .topbar, main, footer {
+      position: relative;
+      z-index: 2;
+    }
+    .topbar { position: fixed; z-index: 200; }
+
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      transition: color 0.25s ease, letter-spacing 0.3s var(--ease), text-shadow 0.25s ease;
+    }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.72;
+      transition: width 0.34s var(--ease), background-color 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after {
+      width: 100%;
+    }
+    .interactive-heading.is-accented {
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      text-shadow: 0 0 24px var(--accent-soft);
+    }
+
+    .h-char {
+      display: inline-block;
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-5px) rotate(-2.5deg) scale(1.07);
+        color: var(--accent);
+        text-shadow: 0 5px 18px var(--accent-soft);
+      }
+    }
+
+    @keyframes waKickerDecode {
+      0%, 100% { transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      30% { transform: translate3d(2px, -1px, 0); letter-spacing: 0.19em; }
+      75% { transform: translate3d(-2px, 1px, 0); letter-spacing: 0.14em; }
+    }
+    .kicker.is-decoding {
+      animation: waKickerDecode 0.36s var(--ease);
+      color: var(--crimson);
+    }
+
+    .wa-pulse-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .wa-pulse-strip strong { color: var(--accent); }
+    .pulse-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 15px;
+    }
+    .pulse-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: waBarBounce 1.1s ease-in-out infinite alternate;
+    }
+    .pulse-bars span:nth-child(2) { height: 100%; animation-delay: 0.16s; background: var(--crimson); }
+    .pulse-bars span:nth-child(3) { height: 65%; animation-delay: 0.32s; }
+    @keyframes waBarBounce {
+      from { height: 28%; }
+      to { height: 100%; }
+    }
+
+    .wa-marquee {
+      margin-bottom: 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .wa-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      padding: 8px 0;
+      animation: waMqScroll 28s linear infinite;
+      will-change: transform;
+    }
+    .wa-marquee-item {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+    .wa-marquee-item strong { color: var(--accent); }
+    .wa-marquee-item em { font-style: normal; color: var(--crimson); }
+    @keyframes waMqScroll {
+      to { transform: translateX(-50%); }
+    }
+
+    .wa-scan-bar {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      margin-bottom: 18px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .wa-scan-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -32%;
+      width: 32%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--crimson), transparent);
+      animation: waScanSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes waScanSweep {
+      0% { left: -32%; }
+      100% { left: 100%; }
+    }
+
+    .quick-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .quick-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .state-pill {
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .prefix-chip {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .prefix-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .panel-card::before,
+    .route-card::before,
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .panel-card,
+    .route-card,
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .panel-card:hover::before,
+    .route-card:hover::before,
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .mouse-aura { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .loader-leaf, .loader-seam, .loader-bar, .mouse-aura, .tap-pulse, .spark-particle,
+      .wa-orb-top, .wa-orb-left, .pulse-bars span, .wa-scan-bar::after, .wa-marquee-track {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-grotesk { font-family: var(--f-grotesk); letter-spacing: -0.02em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .monogram { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: 0.16em; }
+    .route-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    /* Options Overlay */
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover { transform: translateX(10px); color: var(--accent); border-bottom-color: var(--accent); }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side {
+      padding: 26px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      padding-top: calc(104px + env(safe-area-inset-top));
+      padding-bottom: 76px;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 26px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .kicker {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .page-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.0rem, 4.6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .page-sub {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    /* Status & Privacy Banners */
+    .status-box {
+      padding: 14px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .status-box.is-loading {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+    .status-box.is-success {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .status-box.is-error {
+      border-color: var(--err);
+      background: var(--err-soft);
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .status-box.is-loading .status-dot {
+      background: var(--crimson);
+      animation: pulse 1.1s infinite;
+    }
+    .status-box.is-success .status-dot { background: var(--ok); }
+    .status-box.is-error .status-dot { background: var(--err); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .privacy-card {
+      padding: 18px 22px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--crimson);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .privacy-title {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--crimson);
+    }
+    .privacy-copy {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .privacy-copy strong { color: var(--ink); }
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .consent-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Main Two-Column Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .panel-card {
+      padding: 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.22s ease, background-color 0.25s ease;
+    }
+    .panel-card:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .panel-title {
+      font-family: var(--f-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+    }
+    .panel-tag {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .panel-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Photo Selector & Full Preview */
+    .photo-dropzone {
+      margin-top: 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px dashed var(--line-strong);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .photo-preview-frame {
+      width: 100%;
+      max-height: 290px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-preview-frame.has-image { display: flex; }
+    .photo-preview-frame img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+    }
+    .photo-meta {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Account Linking Controls */
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .mode-btn {
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .mode-btn.active, .mode-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .link-box {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qr-frame {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .qr-frame img {
+      width: 176px;
+      height: 176px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 6px;
+    }
+    .field-label {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--accent); }
+
+    .code-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 20px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, filter 0.2s ease;
+    }
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #050507;
+    }
+    [data-theme="light"] .btn-accent { color: #FFFDF9; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.72rem;
+    }
+
+    /* External Route Cards */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .route-card {
+      padding: 20px 22px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .route-card:hover {
+      transform: translateY(-3px);
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .route-path {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .route-name {
+      font-family: var(--f-display);
+      font-size: 1.16rem;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .nav-links, .topbar .swatch-bar { display: none; }
+      .options-shell { grid-template-columns: 1fr; }
+      .routes-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      main { padding-top: calc(92px + env(safe-area-inset-top)); }
+      .panel-card, .route-card { padding: 20px; }
+    }
+  </style>
+  <div id="wa-radial-loader" class="wa-radial-loader" title="Click or tap to skip">
+    <div class="wa-ring-wrap">
+      <div class="wa-ring-arc" aria-hidden="true"></div>
+      <span id="wa-ring-pct" class="wa-ring-pct">00%</span>
+    </div>
+    <span class="wa-ring-label">ASLNS // PROFILE STUDIO</span>
+  </div>
+
+  <aside class="wa-left-rail" aria-hidden="true">
+    <span>DP</span>
+    <span id="rail-pip-photo" class="wa-rail-pip"></span>
+    <span id="rail-pip-link" class="wa-rail-pip"></span>
+    <span id="rail-pip-consent" class="wa-rail-pip"></span>
+    <span id="rail-pip-done" class="wa-rail-pip"></span>
+    <span>LAB</span>
+  </aside>
+
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-left"></div>
+  </div>
+  <canvas id="wa-particle-canvas" aria-hidden="true"></canvas>
+  <div id="mouse-aura" class="mouse-aura" aria-hidden="true"></div>
+  <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="monogram">ASLNS</a>
+        <span class="route-pill">WHATSAPP</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer">Projects</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer">Who</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <button id="options-btn" class="options-btn" aria-label="Open Options Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">Who</span></a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">06</span><span class="opt-label">Connect</span></a>
+      </nav>
+
+      <div class="options-side">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="https://www.aslns.online/our-space" target="_top" rel="noopener noreferrer" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;">Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <div>
+          <div class="kicker" id="wa-kicker" data-base="ASLNS.ONLINE / TOOLS / WHATSAPP" data-alt="ASLNS.ONLINE // PROFILE PICTURE STUDIO">ASLNS.ONLINE / TOOLS / WHATSAPP</div>
+          <h1 id="wa-h1" class="page-h1 interactive-heading" data-kicker="wa-kicker">WhatsApp <span class="f-serif" style="color:var(--accent);">Profile Updater</span>.</h1>
+          <p class="page-sub">Choose an image, preview the full photo, link your own WhatsApp account, and submit a profile picture update with explicit consent.</p>
+        </div>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="btn btn-outline">&larr; Back to Tools</a>
+      </section>
+
+      <div class="wa-step-bar" aria-label="Profile Update Checklist">
+        <div id="step-chip-photo" class="wa-step-chip">
+          <span>01 PHOTO</span>
+          <span id="step-val-photo">PENDING</span>
+        </div>
+        <div id="step-chip-link" class="wa-step-chip">
+          <span>02 LINK</span>
+          <span id="step-val-link">OPTIONAL</span>
+        </div>
+        <div id="step-chip-consent" class="wa-step-chip">
+          <span>03 CONSENT</span>
+          <span id="step-val-consent">REQUIRED</span>
+        </div>
+        <div id="step-chip-update" class="wa-step-chip">
+          <span>04 UPDATE</span>
+          <span id="step-val-update">WAITING</span>
+        </div>
+      </div>
+
+      <div class="wa-pulse-strip" aria-label="WhatsApp Studio Telemetry">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pulse-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>FLOW: <strong id="wa-flow-label">PHOTO + ACCOUNT LINK</strong></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button id="btn-wa-burst" type="button" class="prefix-chip">✦ Pulse FX</button>
+          <span>KL TIME <strong id="wa-kl-clock">--:--</strong></span>
+        </div>
+      </div>
+
+      <div class="wa-marquee" aria-hidden="true">
+        <div class="wa-marquee-track">
+          <span class="wa-marquee-item"><strong>WHATSAPP PROFILE</strong> &bull; FULL PHOTO PREVIEW &bull; <em>QR / PAIRING CODE</em> &bull; EXPLICIT CONSENT &bull; <strong>BACKEND CONFIRMED</strong> &bull;</span>
+          <span class="wa-marquee-item"><strong>WHATSAPP PROFILE</strong> &bull; FULL PHOTO PREVIEW &bull; <em>QR / PAIRING CODE</em> &bull; EXPLICIT CONSENT &bull; <strong>BACKEND CONFIRMED</strong> &bull;</span>
+        </div>
+      </div>
+
+      <div class="wa-scan-bar" aria-hidden="true"></div>
+
+      <div class="quick-action-row" aria-label="Quick Studio Controls">
+        <div class="quick-action-group">
+          <span>STATE:</span>
+          <span id="wa-state-pill" class="state-pill">IDLE</span>
+        </div>
+        <div class="quick-action-group">
+          <button id="btn-reset-wa-flow" type="button" class="prefix-chip">Reset Flow</button>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-box" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-message">Select a photo, link your WhatsApp account, and confirm consent before updating your profile picture.</span>
+      </div>
+
+      <section aria-label="Privacy and Consent" class="privacy-card">
+        <div class="privacy-title">PRIVACY &amp; EXPLICIT CONSENT</div>
+        <p class="privacy-copy">
+          Your selected photo is processed only for the profile picture update request you initiate on your own WhatsApp account. This page does not store your photos or WhatsApp credentials in browser storage, and no update is claimed until the backend confirms the response.
+        </p>
+        <label class="consent-label" for="consent-checkbox">
+          <input id="consent-checkbox" type="checkbox" />
+          <span>I consent to sending my selected photo and account linking/update request to the session/profile backend to update my own WhatsApp profile picture.</span>
+        </label>
+      </section>
+
+      <section aria-label="Image Preview and Account Linking" class="studio-grid">
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 class="panel-title">Photo &amp; Full Preview</h2>
+              <span class="panel-tag">01 // IMAGE</span>
+            </div>
+            <p class="panel-desc">Pick an image file from your device and inspect the full uncropped preview before updating.</p>
+
+            <div class="photo-dropzone">
+              <div id="photo-preview-frame" class="photo-preview-frame">
+                <img id="photo-preview-img" alt="Selected WhatsApp profile picture preview" />
+              </div>
+              <p id="photo-empty-text" class="photo-meta">No image selected yet. Choose a PNG, JPEG, or WebP photo.</p>
+              <p id="photo-file-meta" class="photo-meta" style="display:none;"></p>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+                <label for="photo-file-input" class="btn btn-outline btn-sm">Choose Photo</label>
+                <input id="photo-file-input" type="file" accept="image/*" style="display:none;" />
+                <button id="btn-clear-photo" type="button" class="btn btn-outline btn-sm">Clear Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button id="btn-update-profile" type="button" class="btn btn-accent" style="width:100%;">Update WhatsApp Profile Picture</button>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 class="panel-title">Account Linking</h2>
+              <span class="panel-tag">02 // LINK</span>
+            </div>
+            <p class="panel-desc">Link your WhatsApp account via QR code, phone pairing code, or an existing session ID from the backend.</p>
+
+            <div class="mode-switch" role="tablist" aria-label="Linking method">
+              <button type="button" class="mode-btn active" data-link-mode="qr">QR Code</button>
+              <button type="button" class="mode-btn" data-link-mode="code">Pairing Code</button>
+              <button type="button" class="mode-btn" data-link-mode="session">Session ID</button>
+            </div>
+
+            <div id="link-panel-qr" class="link-box">
+              <div class="qr-frame">
+                <img id="link-qr-img" alt="WhatsApp Linking QR Code" style="display:none;" />
+                <p id="link-qr-placeholder" class="photo-meta">Request a QR code to link your WhatsApp account from Linked Devices.</p>
+              </div>
+              <button id="btn-link-qr" type="button" class="btn btn-outline btn-sm" style="width:100%;">Request QR Code</button>
+            </div>
+
+            <div id="link-panel-code" class="link-box" style="display:none;">
+              <label for="wa-phone-input" class="field-label">PHONE NUMBER (COUNTRY CODE + NUMBER)</label>
+              <input id="wa-phone-input" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g. 918848060663" class="text-input" />
+              <button id="btn-link-code" type="button" class="btn btn-outline btn-sm" style="width:100%;">Request Pairing Code</button>
+              <div class="code-readout">
+                <span id="wa-pair-code">--------</span>
+                <button id="btn-copy-wa-code" type="button" class="btn btn-outline btn-sm" disabled>Copy</button>
+              </div>
+            </div>
+
+            <div id="link-panel-session" class="link-box" style="display:none;">
+              <label for="wa-session-input" class="field-label">EXISTING SESSION ID / TOKEN</label>
+              <input id="wa-session-input" type="text" autocomplete="off" placeholder="Paste existing session ID if already linked" class="text-input" />
+              <p class="photo-meta">Kept in memory for this request only; never written to localStorage.</p>
+            </div>
+          </div>
+
+          <div class="photo-meta">
+            Linked account state: <strong id="linked-state-label" style="color:var(--ink);">Not confirmed yet</strong>
+          </div>
+        </article>
+      </section>
+
+      <section aria-label="Related ASLNS Routes" class="routes-grid">
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/tools</div>
+            <h2 class="route-name">All Tools</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/session</div>
+            <h2 class="route-name">Session Studio</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online</div>
+            <h2 class="route-name">Homepage</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </div>
+      <div class="f-mono" style="font-size:0.72rem;color:var(--muted);">
+        &copy; 2026 Emmanuel Cherian (ASLNS) &middot; Kerala, India
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var radialLoader = document.getElementById('wa-radial-loader');
+      var radialPct = document.getElementById('wa-ring-pct');
+      var radialDone = false;
+      var radialTimer = null;
+
+      function setRadialPct(v) {
+        var c = Math.min(100, Math.max(0, Math.round(v)));
+        if (radialPct) radialPct.textContent = String(c).padStart(2, '0') + '%';
+      }
+
+      function dismissRadialLoader() {
+        if (radialDone) return;
+        radialDone = true;
+        clearTimeout(radialTimer);
+        setRadialPct(100);
+        if (!radialLoader) return;
+        radialLoader.classList.add('done');
+        setTimeout(function () {
+          if (radialLoader && radialLoader.parentNode) radialLoader.style.display = 'none';
+        }, 460);
+      }
+
+      if (radialLoader) {
+        radialLoader.addEventListener('click', dismissRadialLoader);
+        radialLoader.addEventListener('touchstart', dismissRadialLoader, { passive: true });
+      }
+      window.addEventListener('wheel', dismissRadialLoader, { once: true, passive: true });
+      window.addEventListener('keydown', dismissRadialLoader, { once: true });
+      radialTimer = setTimeout(dismissRadialLoader, 950);
+
+      var radialStart = performance.now();
+      (function stepRadial(now) {
+        if (radialDone) return;
+        var p = Math.min(100, ((now - radialStart) / 480) * 100);
+        setRadialPct(p);
+        if (p >= 100) dismissRadialLoader();
+        else requestAnimationFrame(stepRadial);
+      })(radialStart);
+
+      var auraEl = document.getElementById('mouse-aura');
+      var tapLayer = document.getElementById('tap-glow-layer');
+      var targetX = window.innerWidth * 0.5;
+      var targetY = window.innerHeight * 0.25;
+      var curX = targetX;
+      var curY = targetY;
+      var auraRaf = null;
+
+      function stepAura() {
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        if (auraEl) {
+          auraEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+        }
+        if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+          auraRaf = requestAnimationFrame(stepAura);
+        } else {
+          auraRaf = null;
+        }
+      }
+
+      if (isFinePointer && !prefersReduced && auraEl) {
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          document.body.classList.add('aura-active');
+          if (!auraRaf) auraRaf = requestAnimationFrame(stepAura);
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', function () {
+          document.body.classList.remove('aura-active');
+        });
+      }
+
+      function spawnWaTapGlow(px, py) {
+        if (!tapLayer || prefersReduced) return;
+        var pulse = document.createElement('span');
+        pulse.className = 'tap-pulse';
+        pulse.style.left = px + 'px';
+        pulse.style.top = py + 'px';
+        tapLayer.appendChild(pulse);
+        pulse.addEventListener('animationend', function () { pulse.remove(); }, { once: true });
+
+        var sparks = 7;
+        for (var i = 0; i < sparks; i++) {
+          var ang = (Math.PI * 2 * i) / sparks + (Math.random() - 0.5) * 0.3;
+          var dist = 24 + Math.random() * 28;
+          var sp = document.createElement('span');
+          sp.className = 'spark-particle';
+          sp.style.left = px + 'px';
+          sp.style.top = py + 'px';
+          sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+          sp.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+          tapLayer.appendChild(sp);
+          sp.addEventListener('animationend', function () { sp.remove(); }, { once: true });
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          curX = e.clientX;
+          curY = e.clientY;
+          spawnWaTapGlow(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('.panel-card, .route-card, .btn').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          el.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+          el.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+        }, { passive: true });
+      });
+
+      document.querySelectorAll('.interactive-heading').forEach(function (h) {
+        if (isFinePointer && !prefersReduced) {
+          var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+          var textNodes = [];
+          var currentNode;
+          while ((currentNode = walker.nextNode())) {
+            if (currentNode.nodeValue && currentNode.nodeValue.trim().length > 0) {
+              textNodes.push(currentNode);
+            }
+          }
+          textNodes.forEach(function (tn) {
+            var frag = document.createDocumentFragment();
+            var parts = tn.nodeValue.split(/(\s+)/);
+            parts.forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                var wordWrap = document.createElement('span');
+                wordWrap.style.display = 'inline-block';
+                wordWrap.style.whiteSpace = 'nowrap';
+                part.split('').forEach(function (ch) {
+                  var chSpan = document.createElement('span');
+                  chSpan.className = 'h-char';
+                  chSpan.textContent = ch;
+                  wordWrap.appendChild(chSpan);
+                });
+                frag.appendChild(wordWrap);
+              }
+            });
+            if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+          });
+        }
+
+        h.addEventListener('click', function (e) {
+          var on = h.classList.toggle('is-accented');
+          var kid = h.dataset.kicker;
+          if (kid) {
+            var kel = document.getElementById(kid);
+            if (kel) {
+              kel.classList.remove('is-decoding');
+              void kel.offsetWidth;
+              kel.classList.add('is-decoding');
+              kel.textContent = on ? (kel.dataset.alt || kel.textContent) : (kel.dataset.base || kel.textContent);
+              setTimeout(function () { kel.classList.remove('is-decoding'); }, 380);
+            }
+          }
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            spawnWaTapGlow(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      var kickerElAuto = document.getElementById('wa-kicker');
+      var h1Auto = document.getElementById('wa-h1');
+      if (kickerElAuto && !prefersReduced) {
+        setInterval(function () {
+          if (document.hidden || (h1Auto && h1Auto.classList.contains('is-accented'))) return;
+          var isAlt = kickerElAuto.textContent === kickerElAuto.dataset.alt;
+          kickerElAuto.classList.remove('is-decoding');
+          void kickerElAuto.offsetWidth;
+          kickerElAuto.classList.add('is-decoding');
+          kickerElAuto.textContent = isAlt
+            ? (kickerElAuto.dataset.base || 'ASLNS.ONLINE / TOOLS / WHATSAPP')
+            : (kickerElAuto.dataset.alt || 'ASLNS.ONLINE // PROFILE PICTURE STUDIO');
+          setTimeout(function () { kickerElAuto.classList.remove('is-decoding'); }, 380);
+        }, 5400);
+      }
+
+      var waCanvas = document.getElementById('wa-particle-canvas');
+      var waCtx = waCanvas ? waCanvas.getContext('2d') : null;
+      var isCompact = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+      var waW = window.innerWidth;
+      var waH = window.innerHeight;
+      var waLastW = waW;
+      var waLastH = waH;
+      var waMotes = [];
+      var waBurst = [];
+      var waComets = [];
+      var waTime = 0;
+
+      function getWaPalette() {
+        var st = getComputedStyle(document.documentElement);
+        return {
+          accent: st.getPropertyValue('--accent').trim() || '#E02D3C',
+          crimson: st.getPropertyValue('--crimson').trim() || '#D6B26E',
+          ink: st.getPropertyValue('--ink').trim() || '#F4F1EA'
+        };
+      }
+
+      function sizeWaCanvas() {
+        if (!waCanvas || !waCtx) return;
+        waW = window.innerWidth;
+        waH = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.75);
+        waCanvas.width = Math.max(1, Math.floor(waW * dpr));
+        waCanvas.height = Math.max(1, Math.floor(waH * dpr));
+        waCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initWaParticles() {
+        waMotes.length = 0;
+        var moteCount = isCompact ? 26 : 64;
+        for (var i = 0; i < moteCount; i++) {
+          waMotes.push({
+            x: Math.random() * waW,
+            y: Math.random() * waH,
+            vx: (Math.random() - 0.5) * 0.85,
+            vy: (Math.random() - 0.5) * 0.85,
+            r: 1.1 + Math.random() * 1.8,
+            tone: i % 4 === 0 ? 'crimson' : (i % 2 === 0 ? 'accent' : 'ink')
+          });
+        }
+        waComets.length = 0;
+        var cCount = isCompact ? 2 : 4;
+        for (var j = 0; j < cCount; j++) {
+          waComets.push({
+            x: Math.random() * waW,
+            y: Math.random() * waH,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: (Math.random() - 0.5) * 2.2,
+            trail: [],
+            tone: j % 2 === 0 ? 'accent' : 'crimson'
+          });
+        }
+      }
+
+      function addWaBurst(bx, by, amt) {
+        if (prefersReduced) return;
+        var count = amt || 16;
+        var maxCap = isCompact ? 42 : 110;
+        for (var i = 0; i < count; i++) {
+          if (waBurst.length >= maxCap) waBurst.shift();
+          var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          var spd = 2.0 + Math.random() * 4.5;
+          waBurst.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.5 + Math.random() * 1.7,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.015,
+            tone: i % 3 === 0 ? 'crimson' : 'accent'
+          });
+        }
+      }
+
+      if (waCanvas && waCtx) {
+        sizeWaCanvas();
+        initWaParticles();
+
+        document.addEventListener('pointerdown', function (e) {
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            addWaBurst(e.clientX, e.clientY, isCompact ? 12 : 18);
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointermove', function (e) {
+          if (prefersReduced || isCompact) return;
+          if (Math.random() < 0.35 && waBurst.length < 110) {
+            waBurst.push({
+              x: e.clientX + (Math.random() - 0.5) * 8,
+              y: e.clientY + (Math.random() - 0.5) * 8,
+              vx: (Math.random() - 0.5) * 1.3,
+              vy: (Math.random() - 0.5) * 1.3,
+              r: 1.2 + Math.random() * 1.1,
+              life: 0.7,
+              decay: 0.04,
+              tone: Math.random() > 0.35 ? 'accent' : 'crimson'
+            });
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          var dw = Math.abs(window.innerWidth - waLastW);
+          var dh = Math.abs(window.innerHeight - waLastH);
+          if (dw < 2 && dh < 140) return;
+          waLastW = window.innerWidth;
+          waLastH = window.innerHeight;
+          sizeWaCanvas();
+          initWaParticles();
+        });
+
+        (function stepWaParticles() {
+          requestAnimationFrame(stepWaParticles);
+          if (document.hidden) return;
+          waTime += 0.015;
+          var pal = getWaPalette();
+          waCtx.clearRect(0, 0, waW, waH);
+
+          for (var cIdx = 0; cIdx < waComets.length; cIdx++) {
+            var cm = waComets[cIdx];
+            var ang = waTime * 1.3 + cIdx * 1.6;
+            cm.vx = cm.vx * 0.96 + Math.cos(ang) * 0.13;
+            cm.vy = cm.vy * 0.96 + Math.sin(ang) * 0.13;
+            var dxC = curX - cm.x;
+            var dyC = curY - cm.y;
+            var dC = Math.hypot(dxC, dyC);
+            if (dC < 210 && dC > 6) {
+              cm.vx += (-dyC / dC) * 0.22;
+              cm.vy += (dxC / dC) * 0.22;
+            }
+            cm.x += cm.vx;
+            cm.y += cm.vy;
+            if (cm.x < -20) cm.x = waW + 20;
+            if (cm.x > waW + 20) cm.x = -20;
+            if (cm.y < -20) cm.y = waH + 20;
+            if (cm.y > waH + 20) cm.y = -20;
+
+            cm.trail.push({ x: cm.x, y: cm.y });
+            if (cm.trail.length > (isCompact ? 6 : 11)) cm.trail.shift();
+
+            if (cm.trail.length > 1) {
+              waCtx.beginPath();
+              waCtx.moveTo(cm.trail[0].x, cm.trail[0].y);
+              for (var tIdx = 1; tIdx < cm.trail.length; tIdx++) {
+                waCtx.lineTo(cm.trail[tIdx].x, cm.trail[tIdx].y);
+              }
+              waCtx.strokeStyle = cm.tone === 'crimson' ? pal.crimson : pal.accent;
+              waCtx.lineWidth = 1.5;
+              waCtx.globalAlpha = 0.48;
+              waCtx.stroke();
+            }
+            waCtx.fillStyle = pal.ink;
+            waCtx.globalAlpha = 0.82;
+            waCtx.beginPath();
+            waCtx.arc(cm.x, cm.y, 1.9, 0, Math.PI * 2);
+            waCtx.fill();
+          }
+          waCtx.globalAlpha = 1;
+
+          var maxLink = isCompact ? 0 : 92;
+          for (var i = 0; i < waMotes.length; i++) {
+            var m = waMotes[i];
+            var fAng = Math.sin(m.x * 0.003 + waTime) + Math.cos(m.y * 0.003 - waTime * 0.8);
+            m.vx += Math.cos(fAng) * 0.042;
+            m.vy += Math.sin(fAng) * 0.042;
+
+            var dx = m.x - curX;
+            var dy = m.y - curY;
+            var d = Math.hypot(dx, dy);
+            if (d < 160 && d > 1) {
+              var pForce = (160 - d) / 160;
+              m.vx += (-dy / d) * pForce * 0.32 + (dx / d) * pForce * 0.07;
+              m.vy += (dx / d) * pForce * 0.32 + (dy / d) * pForce * 0.07;
+            }
+
+            m.vx *= 0.96;
+            m.vy *= 0.96;
+            m.x += m.vx;
+            m.y += m.vy;
+
+            if (m.x < -12) m.x = waW + 12;
+            if (m.x > waW + 12) m.x = -12;
+            if (m.y < -12) m.y = waH + 12;
+            if (m.y > waH + 12) m.y = -12;
+
+            if (maxLink > 0) {
+              for (var j = i - 1; j >= Math.max(0, i - 9); j--) {
+                var o = waMotes[j];
+                var pd = Math.hypot(m.x - o.x, m.y - o.y);
+                if (pd < maxLink) {
+                  waCtx.beginPath();
+                  waCtx.moveTo(m.x, m.y);
+                  waCtx.lineTo(o.x, o.y);
+                  waCtx.strokeStyle = pal.accent;
+                  waCtx.lineWidth = 0.6;
+                  waCtx.globalAlpha = (1 - pd / maxLink) * 0.16;
+                  waCtx.stroke();
+                }
+              }
+            }
+
+            waCtx.globalAlpha = 0.65;
+            waCtx.fillStyle = m.tone === 'crimson' ? pal.crimson : (m.tone === 'accent' ? pal.accent : pal.ink);
+            waCtx.beginPath();
+            waCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            waCtx.fill();
+          }
+          waCtx.globalAlpha = 1;
+
+          for (var bIdx = waBurst.length - 1; bIdx >= 0; bIdx--) {
+            var bp = waBurst[bIdx];
+            bp.vx *= 0.95;
+            bp.vy *= 0.95;
+            bp.x += bp.vx;
+            bp.y += bp.vy;
+            bp.life -= bp.decay;
+            if (bp.life <= 0) {
+              waBurst.splice(bIdx, 1);
+              continue;
+            }
+            waCtx.globalAlpha = Math.max(0, bp.life * 0.85);
+            waCtx.fillStyle = bp.tone === 'crimson' ? pal.crimson : pal.accent;
+            waCtx.beginPath();
+            waCtx.arc(bp.x, bp.y, bp.r * bp.life, 0, Math.PI * 2);
+            waCtx.fill();
+          }
+          waCtx.globalAlpha = 1;
+        })();
+      }
+
+      var pulseFxBtn = document.getElementById('btn-wa-burst');
+      if (pulseFxBtn) {
+        pulseFxBtn.addEventListener('click', function (e) {
+          var rect = pulseFxBtn.getBoundingClientRect();
+          var cx = (e && typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (rect.left + rect.width * 0.5);
+          var cy = (e && typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (rect.top + rect.height * 0.5);
+          spawnWaTapGlow(cx, cy);
+          addWaBurst(cx, cy, 24);
+          showToast('✦ WhatsApp Studio FX pulse triggered');
+        });
+      }
+
+      var klEl = document.getElementById('wa-kl-clock');
+      function updateWaKl() {
+        if (!klEl) return;
+        try {
+          klEl.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date());
+        } catch (err) {
+          klEl.textContent = new Date().toTimeString().slice(0, 5);
+        }
+      }
+      updateWaKl();
+      setInterval(updateWaKl, 15000);
+
+      var flowLabel = document.getElementById('wa-flow-label');
+      function setWaFlowLabel(txt) {
+        if (flowLabel) flowLabel.textContent = txt;
+      }
+
+      var API_BASE = window.location.origin.indexOf('aslns.online') !== -1
+        ? window.location.origin
+        : 'https://www.aslns.online';
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      var icSun = document.getElementById('ic-sun');
+      var icMoon = document.getElementById('ic-moon');
+      var metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (icSun) icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        if (icMoon) icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+      }
+
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.classList.toggle('active', s.dataset.acc === acc);
+        });
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+      }
+
+      try {
+        var st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        var sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var optThemeBtn = document.getElementById('opt-theme-btn');
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      if (optThemeBtn) optThemeBtn.addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () {
+          applyAccent(s.dataset.acc);
+          showToast('Palette: ' + s.title);
+        });
+      });
+
+      var optionsBtn = document.getElementById('options-btn');
+      var optionsOverlay = document.getElementById('options-overlay');
+
+      function setOptionsOpen(open) {
+        if (!optionsBtn || !optionsOverlay) return;
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('scroll-locked', open);
+      }
+
+      if (optionsBtn) {
+        optionsBtn.addEventListener('click', function () {
+          setOptionsOpen(!optionsOverlay.classList.contains('open'));
+        });
+      }
+      if (optionsOverlay) {
+        optionsOverlay.addEventListener('click', function (e) {
+          if (e.target === optionsOverlay) setOptionsOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOptionsOpen(false);
+      });
+
+      var statusBanner = document.getElementById('status-banner');
+      var statusMessage = document.getElementById('status-message');
+      var statePill = document.getElementById('wa-state-pill');
+      var resetFlowBtn = document.getElementById('btn-reset-wa-flow');
+      var updateConfirmedFlag = false;
+
+      function syncWaChecklist() {
+        var hasPhoto = Boolean(selectedFile);
+        var hasLink = Boolean(
+          activeSessionId ||
+          (waSessionInput && waSessionInput.value.trim().length > 0) ||
+          (waPhoneInput && waPhoneInput.value.replace(/[^0-9]/g, '').length >= 7) ||
+          currentWaCode
+        );
+        var hasConsent = Boolean(consentCheckbox && consentCheckbox.checked);
+
+        var cPhoto = document.getElementById('step-chip-photo');
+        var vPhoto = document.getElementById('step-val-photo');
+        var pPhoto = document.getElementById('rail-pip-photo');
+        if (cPhoto) cPhoto.classList.toggle('is-done', hasPhoto);
+        if (vPhoto) vPhoto.textContent = hasPhoto ? 'READY' : 'PENDING';
+        if (pPhoto) pPhoto.classList.toggle('is-active', hasPhoto);
+
+        var cLink = document.getElementById('step-chip-link');
+        var vLink = document.getElementById('step-val-link');
+        var pLink = document.getElementById('rail-pip-link');
+        if (cLink) cLink.classList.toggle('is-done', hasLink);
+        if (vLink) vLink.textContent = hasLink ? 'PROVIDED' : 'OPTIONAL';
+        if (pLink) pLink.classList.toggle('is-active', hasLink);
+
+        var cConsent = document.getElementById('step-chip-consent');
+        var vConsent = document.getElementById('step-val-consent');
+        var pConsent = document.getElementById('rail-pip-consent');
+        if (cConsent) cConsent.classList.toggle('is-done', hasConsent);
+        if (vConsent) vConsent.textContent = hasConsent ? 'CONFIRMED' : 'REQUIRED';
+        if (pConsent) pConsent.classList.toggle('is-active', hasConsent);
+
+        var cUpd = document.getElementById('step-chip-update');
+        var vUpd = document.getElementById('step-val-update');
+        var pUpd = document.getElementById('rail-pip-done');
+        if (cUpd) cUpd.classList.toggle('is-done', updateConfirmedFlag);
+        if (vUpd) vUpd.textContent = updateConfirmedFlag ? 'CONFIRMED' : 'WAITING';
+        if (pUpd) pUpd.classList.toggle('is-active', updateConfirmedFlag);
+      }
+
+      function setStatus(state, msg) {
+        if (!statusBanner || !statusMessage) return;
+        statusBanner.classList.remove('is-loading', 'is-success', 'is-error');
+        if (state) statusBanner.classList.add('is-' + state);
+        statusMessage.textContent = msg;
+        if (statePill) {
+          if (state === 'loading') statePill.textContent = 'LOADING';
+          else if (state === 'success') statePill.textContent = 'SUCCESS';
+          else if (state === 'error') statePill.textContent = 'ERROR';
+          else statePill.textContent = 'IDLE';
+        }
+        if (state === 'loading') setWaFlowLabel('SYNCING BACKEND');
+        else if (state === 'success') setWaFlowLabel('ACTION READY');
+        else if (state === 'error') setWaFlowLabel('CHECK INPUT');
+      }
+
+      function parseJsonOrThrow(res) {
+        return res.text().then(function (raw) {
+          var parsed = null;
+          try { parsed = raw ? JSON.parse(raw) : null; } catch (e) { parsed = null; }
+          if (!res.ok) {
+            var errMsg = (parsed && (parsed.error || parsed.message)) || ('Request failed (' + res.status + ').');
+            throw new Error(errMsg);
+          }
+          return parsed || {};
+        });
+      }
+
+      var fileInput = document.getElementById('photo-file-input');
+      var clearPhotoBtn = document.getElementById('btn-clear-photo');
+      var previewFrame = document.getElementById('photo-preview-frame');
+      var previewImg = document.getElementById('photo-preview-img');
+      var emptyText = document.getElementById('photo-empty-text');
+      var fileMeta = document.getElementById('photo-file-meta');
+      var selectedFile = null;
+      var selectedDataUrl = '';
+      var objectUrl = '';
+
+      function resetPhoto() {
+        selectedFile = null;
+        selectedDataUrl = '';
+        updateConfirmedFlag = false;
+        if (fileInput) fileInput.value = '';
+        if (objectUrl && window.URL && URL.revokeObjectURL) {
+          URL.revokeObjectURL(objectUrl);
+          objectUrl = '';
+        }
+        if (previewImg) previewImg.removeAttribute('src');
+        if (previewFrame) previewFrame.classList.remove('has-image');
+        if (emptyText) emptyText.style.display = 'block';
+        if (fileMeta) {
+          fileMeta.style.display = 'none';
+          fileMeta.textContent = '';
+        }
+        syncWaChecklist();
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!file.type || file.type.indexOf('image/') !== 0) {
+            setStatus('error', 'Please choose a valid image file.');
+            return;
+          }
+          selectedFile = file;
+          updateConfirmedFlag = false;
+          if (objectUrl && window.URL && URL.revokeObjectURL) {
+            URL.revokeObjectURL(objectUrl);
+          }
+          objectUrl = URL.createObjectURL(file);
+          if (previewImg) previewImg.src = objectUrl;
+          if (previewFrame) previewFrame.classList.add('has-image');
+          if (emptyText) emptyText.style.display = 'none';
+          if (fileMeta) {
+            var kb = (file.size / 1024).toFixed(1);
+            fileMeta.style.display = 'block';
+            fileMeta.textContent = file.name + ' (' + kb + ' KB)';
+          }
+
+          var reader = new FileReader();
+          reader.onload = function () {
+            selectedDataUrl = typeof reader.result === 'string' ? reader.result : '';
+          };
+          reader.readAsDataURL(file);
+          syncWaChecklist();
+          setStatus('', 'Photo ready for full preview. Link your account if needed and check consent to update.');
+        });
+      }
+
+      if (clearPhotoBtn) {
+        clearPhotoBtn.addEventListener('click', function () {
+          resetPhoto();
+          setStatus('', 'Photo cleared.');
+          setWaFlowLabel('PHOTO + ACCOUNT LINK');
+        });
+      }
+
+      if (resetFlowBtn) {
+        resetFlowBtn.addEventListener('click', function () {
+          resetPhoto();
+          activeSessionId = '';
+          currentWaCode = '';
+          updateConfirmedFlag = false;
+          if (waPhoneInput) waPhoneInput.value = '';
+          if (waSessionInput) waSessionInput.value = '';
+          if (waPairCodeEl) waPairCodeEl.textContent = '--------';
+          if (copyWaCodeBtn) copyWaCodeBtn.disabled = true;
+          if (linkQrImg) {
+            linkQrImg.removeAttribute('src');
+            linkQrImg.style.display = 'none';
+          }
+          if (linkQrPlaceholder) {
+            linkQrPlaceholder.style.display = 'block';
+            linkQrPlaceholder.textContent = 'Request a QR code to link your WhatsApp account from Linked Devices.';
+          }
+          if (linkedLabel) linkedLabel.textContent = 'Not confirmed yet';
+          syncWaChecklist();
+          setStatus('', 'Select a photo, link your WhatsApp account, and confirm consent before updating your profile picture.');
+          setWaFlowLabel('PHOTO + ACCOUNT LINK');
+          showToast('WhatsApp updater flow reset');
+        });
+      }
+
+      var linkMode = 'qr';
+      var panelQr = document.getElementById('link-panel-qr');
+      var panelCode = document.getElementById('link-panel-code');
+      var panelSession = document.getElementById('link-panel-session');
+      var linkedLabel = document.getElementById('linked-state-label');
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          linkMode = btn.dataset.linkMode || 'qr';
+          document.querySelectorAll('.mode-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          if (panelQr) panelQr.style.display = linkMode === 'qr' ? 'flex' : 'none';
+          if (panelCode) panelCode.style.display = linkMode === 'code' ? 'flex' : 'none';
+          if (panelSession) panelSession.style.display = linkMode === 'session' ? 'flex' : 'none';
+        });
+      });
+
+      var linkQrBtn = document.getElementById('btn-link-qr');
+      var linkQrImg = document.getElementById('link-qr-img');
+      var linkQrPlaceholder = document.getElementById('link-qr-placeholder');
+      var activeSessionId = '';
+
+      if (linkQrBtn) {
+        linkQrBtn.addEventListener('click', function () {
+          linkQrBtn.disabled = true;
+          setStatus('loading', 'Requesting WhatsApp linking QR code...');
+
+          fetch(API_BASE + '/api/session/qr', {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          })
+            .then(parseJsonOrThrow)
+            .then(function (data) {
+              if (data.sessionId) activeSessionId = String(data.sessionId);
+              syncWaChecklist();
+              var qrUrl = data.qrImage || data.qr || data.image || '';
+              if (typeof qrUrl === 'string' && (qrUrl.indexOf('http://') === 0 || qrUrl.indexOf('https://') === 0 || qrUrl.indexOf('data:image/') === 0)) {
+                if (linkQrImg) {
+                  linkQrImg.src = qrUrl;
+                  linkQrImg.style.display = 'block';
+                }
+                if (linkQrPlaceholder) linkQrPlaceholder.style.display = 'none';
+                if (linkedLabel) linkedLabel.textContent = 'QR code issued — scan in WhatsApp';
+                setStatus('success', data.message || 'QR code ready. Scan it in WhatsApp -> Linked Devices.');
+              } else if (data.message) {
+                if (linkQrPlaceholder) {
+                  linkQrPlaceholder.style.display = 'block';
+                  linkQrPlaceholder.textContent = data.message;
+                }
+                setStatus('success', data.message);
+              } else {
+                throw new Error('Backend did not return a QR code image.');
+              }
+            })
+            .catch(function (err) {
+              setStatus('error', err && err.message ? err.message : 'Unable to request QR code.');
+            })
+            .finally(function () {
+              linkQrBtn.disabled = false;
+            });
+        });
+      }
+
+      var waPhoneInput = document.getElementById('wa-phone-input');
+      var linkCodeBtn = document.getElementById('btn-link-code');
+      var waPairCodeEl = document.getElementById('wa-pair-code');
+      var copyWaCodeBtn = document.getElementById('btn-copy-wa-code');
+      var currentWaCode = '';
+
+      if (waPhoneInput) {
+        waPhoneInput.addEventListener('input', function () {
+          waPhoneInput.value = waPhoneInput.value.replace(/[^0-9]/g, '');
+          syncWaChecklist();
+        });
+      }
+
+      if (linkCodeBtn) {
+        linkCodeBtn.addEventListener('click', function () {
+          var digits = waPhoneInput ? waPhoneInput.value.replace(/[^0-9]/g, '') : '';
+          if (digits.length < 7) {
+            setStatus('error', 'Enter your phone number including country code (at least 7 digits).');
+            if (waPhoneInput) waPhoneInput.focus();
+            return;
+          }
+
+          linkCodeBtn.disabled = true;
+          currentWaCode = '';
+          if (waPairCodeEl) waPairCodeEl.textContent = '--------';
+          if (copyWaCodeBtn) copyWaCodeBtn.disabled = true;
+          setStatus('loading', 'Requesting WhatsApp pairing code for +' + digits + '...');
+
+          fetch(API_BASE + '/api/session/pair', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ phone: digits })
+          })
+            .then(parseJsonOrThrow)
+            .then(function (data) {
+              if (data.sessionId) activeSessionId = String(data.sessionId);
+              var code = data.code || data.pairingCode || '';
+              if (code) {
+                currentWaCode = String(code).trim();
+                if (waPairCodeEl) waPairCodeEl.textContent = currentWaCode;
+                if (copyWaCodeBtn) copyWaCodeBtn.disabled = false;
+                if (linkedLabel) linkedLabel.textContent = 'Pairing code issued for +' + digits;
+                syncWaChecklist();
+                setStatus('success', data.message || 'Pairing code generated. Enter it in WhatsApp -> Linked Devices.');
+              } else {
+                throw new Error(data.message || 'Backend did not return a pairing code.');
+              }
+            })
+            .catch(function (err) {
+              setStatus('error', err && err.message ? err.message : 'Unable to request pairing code.');
+            })
+            .finally(function () {
+              linkCodeBtn.disabled = false;
+            });
+        });
+      }
+
+      if (copyWaCodeBtn) {
+        copyWaCodeBtn.addEventListener('click', function () {
+          if (!currentWaCode) return;
+          var ta = document.createElement('textarea');
+          ta.value = currentWaCode;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Pairing code copied');
+          } catch (e) {
+            showToast('Copy failed — select manually');
+          }
+          document.body.removeChild(ta);
+        });
+      }
+
+      var consentCheckbox = document.getElementById('consent-checkbox');
+      var updateProfileBtn = document.getElementById('btn-update-profile');
+      var waSessionInput = document.getElementById('wa-session-input');
+      if (consentCheckbox) consentCheckbox.addEventListener('change', syncWaChecklist);
+      if (waSessionInput) waSessionInput.addEventListener('input', syncWaChecklist);
+      syncWaChecklist();
+
+      if (updateProfileBtn) {
+        updateProfileBtn.addEventListener('click', function () {
+          if (!selectedFile) {
+            setStatus('error', 'Choose a photo first so you can inspect the full preview before updating.');
+            return;
+          }
+          if (!consentCheckbox || !consentCheckbox.checked) {
+            setStatus('error', 'Please check the consent box first to confirm updating your own WhatsApp profile picture.');
+            if (consentCheckbox) consentCheckbox.focus();
+            return;
+          }
+
+          var manualSession = waSessionInput ? waSessionInput.value.trim() : '';
+          var sessionRef = manualSession || activeSessionId || '';
+          var phoneRef = waPhoneInput ? waPhoneInput.value.replace(/[^0-9]/g, '') : '';
+
+          updateProfileBtn.disabled = true;
+          setStatus('loading', 'Submitting profile picture update request to backend...');
+
+          fetch(API_BASE + '/api/whatsapp/profile-picture', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              consent: true,
+              sessionId: sessionRef || undefined,
+              phone: phoneRef || undefined,
+              fileName: selectedFile.name,
+              mimeType: selectedFile.type,
+              image: selectedDataUrl || undefined
+            })
+          })
+            .then(parseJsonOrThrow)
+            .then(function (data) {
+              var confirmed = Boolean(data && (data.updated === true || data.ok === true || data.success === true));
+              if (!confirmed) {
+                throw new Error((data && data.message) || 'Backend did not confirm that the profile picture was updated.');
+              }
+              updateConfirmedFlag = true;
+              syncWaChecklist();
+              if (linkedLabel) linkedLabel.textContent = 'Update confirmed by backend';
+              setStatus('success', data.message || 'Backend confirmed your WhatsApp profile picture update request.');
+            })
+            .catch(function (err) {
+              setStatus('error', err && err.message ? err.message : 'Unable to confirm WhatsApp profile picture update.');
+            })
+            .finally(function () {
+              updateProfileBtn.disabled = false;
+            });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
