@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ASLNS — Emmanuel Cherian | Code × Cinema · Color Lab</title>
+  <meta name="description" content="ASLNS Color Lab by Emmanuel Cherian (@ft.aslns) — local browser color explorer, harmony generator, WCAG contrast checker, multi-stop CSS gradient studio, and saved palette manager." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ASLNS DESIGN TOKENS & CURATED PALETTES (DEFAULT: DARK + CRIMSON-LAB)
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.86);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.94);
+      --topbar-bg: rgba(5, 5, 7, 0.90);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --backdrop-bg: rgba(3, 3, 5, 0.88);
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.16);
+      --crimson: #D6B26E;
+      --crimson-soft: rgba(214, 178, 110, 0.14);
+      --ok: #2DD4A0;
+      --ok-soft: rgba(45, 212, 160, 0.14);
+      --err: #FF5263;
+      --err-soft: rgba(255, 82, 99, 0.14);
+
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.92);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.95);
+      --topbar-bg: rgba(243, 240, 232, 0.92);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+      --crimson-soft: rgba(154, 116, 43, 0.13);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --err: #B91C1C;
+      --err-soft: rgba(185, 28, 28, 0.12);
+    }
+
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.15); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.12);
+    }
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.16); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13); --crimson: #9A742B; --crimson-soft: rgba(154, 116, 43, 0.13);
+    }
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15); --crimson: #F59E0B; --crimson-soft: rgba(245, 158, 11, 0.14);
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13); --crimson: #D97706; --crimson-soft: rgba(217, 119, 6, 0.13);
+    }
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13); --crimson: #A87E32; --crimson-soft: rgba(168, 126, 50, 0.13);
+    }
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 0%, var(--accent-soft), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { color: inherit; background: none; border: none; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-grotesk { font-family: var(--f-grotesk); letter-spacing: -0.02em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
+
+    /* ==========================================================================
+       DISTINCT PRELOADER: RADIAL SPECTRAL PRISM APERTURE
+       ========================================================================== */
+    .prism-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: #050507;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+    }
+    .prism-loader.opening {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    .prism-loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .prism-wheel-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      display: grid;
+      place-items: center;
+    }
+    .prism-conic-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #E02D3C 0deg,
+        #D6B26E 72deg,
+        #2DD4A0 144deg,
+        #4F8CFF 216deg,
+        #C084FC 288deg,
+        #E02D3C 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+      animation: prismSpin 1.6s linear infinite;
+    }
+    .prism-inner-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(244, 241, 234, 0.24);
+      animation: prismSpinReverse 3.2s linear infinite;
+    }
+    @keyframes prismSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes prismSpinReverse {
+      to { transform: rotate(-360deg); }
+    }
+    .prism-pct {
+      font-family: var(--f-display);
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #F4F1EA;
+      position: relative;
+      z-index: 2;
+    }
+    .prism-hud-label {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       AMBIENT GLOW ORBS, PRISM-RING CURSOR AURA & CHROMATIC CANVAS
+       ========================================================================== */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(96px);
+      opacity: 0.2;
+      transition: background-color 0.35s ease;
+    }
+    .ambient-orb-top {
+      width: 52vw;
+      height: 34vw;
+      min-width: 300px;
+      min-height: 200px;
+      top: -10%;
+      left: 16%;
+      background: var(--accent);
+      animation: colorOrbDrift 12s ease-in-out infinite;
+    }
+    .ambient-orb-bottom {
+      width: 40vw;
+      height: 40vw;
+      min-width: 240px;
+      min-height: 240px;
+      bottom: 4%;
+      right: -6%;
+      background: var(--crimson);
+      opacity: 0.14;
+      animation: colorOrbDriftAlt 15s ease-in-out infinite;
+    }
+    @keyframes colorOrbDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(22px, 16px, 0) scale(1.06); }
+    }
+    @keyframes colorOrbDriftAlt {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, -16px, 0) scale(1.04); }
+    }
+
+    /* Prism-Ring Cursor Aura */
+    .prism-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 68%);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+      display: grid;
+      place-items: center;
+    }
+    .prism-aura::before {
+      content: '';
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 18px var(--accent-soft);
+      opacity: 0.55;
+    }
+    .prism-aura::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px dashed var(--crimson);
+      opacity: 0.65;
+    }
+    body.aura-active .prism-aura { opacity: 0.92; }
+
+    #chromatic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .tap-glow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+    .prism-wave {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 24px var(--accent-soft);
+      transform: scale(0.35);
+      opacity: 0.9;
+      animation: prismWaveOut 0.64s var(--ease) forwards;
+    }
+    @keyframes prismWaveOut {
+      0% { transform: scale(0.35); opacity: 0.9; }
+      100% { transform: scale(5.2); opacity: 0; }
+    }
+    .chroma-spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      margin-top: -3px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 455;
+      animation: chromaSparkFly 0.58s var(--ease) forwards;
+    }
+    @keyframes chromaSparkFly {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.95; }
+      100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       BOTTOM-LEFT VERTICAL SPECTRUM RAIL (WIDE SCREENS)
+       ========================================================================== */
+    .color-bl-rail {
+      position: fixed;
+      left: 14px;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 7px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.54rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .spectrum-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 2px 0;
+    }
+    .spectrum-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    @media (max-width: 1080px) {
+      .color-bl-rail { display: none; }
+    }
+
+    /* ==========================================================================
+       TOPBAR & OPTIONS OVERLAY
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .monogram { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: 0.16em; }
+    .route-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover { transform: translateX(10px); color: var(--accent); border-bottom-color: var(--accent); }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side {
+      padding: 26px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       MAIN HEADER, WORKFLOW BAR, MARQUEE, SCAN-SWEEP & TELEMETRY
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding-top: calc(104px + env(safe-area-inset-top));
+      padding-bottom: 76px;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .kicker {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    @keyframes colorKickerDecode {
+      0%, 100% { transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      35% { transform: translate3d(2px, -1px, 0); letter-spacing: 0.19em; }
+      75% { transform: translate3d(-2px, 1px, 0); letter-spacing: 0.14em; }
+    }
+    .kicker.is-decoding {
+      animation: colorKickerDecode 0.36s var(--ease);
+      color: var(--crimson);
+    }
+
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      transition: color 0.25s ease, letter-spacing 0.3s var(--ease), text-shadow 0.25s ease;
+    }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.72;
+      transition: width 0.34s var(--ease), background-color 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after {
+      width: 100%;
+    }
+    .interactive-heading.is-accented {
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      text-shadow: 0 0 24px var(--accent-soft);
+    }
+    .page-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.0rem, 4.6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .h-char {
+      display: inline-block;
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-5px) rotate(-2.5deg) scale(1.07);
+        color: var(--accent);
+        text-shadow: 0 5px 18px var(--accent-soft);
+      }
+    }
+    .page-sub {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    /* Live 4-Step Workflow Bar */
+    .color-step-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .color-step-chip {
+      padding: 8px 10px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
+    }
+    .color-step-chip.is-done {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+    .color-step-chip span:last-child { color: var(--accent); }
+    @media (max-width: 640px) {
+      .color-step-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Continuous Scrolling Marquee Strip */
+    .marquee-strip {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 9px 0;
+      margin-bottom: 16px;
+      border-radius: var(--r-md);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      animation: colorMarqueeScroll 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track span strong { color: var(--accent); }
+    .marquee-track span em { font-style: normal; color: var(--crimson); }
+    @keyframes colorMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Scan-Sweep Laser Bar */
+    .color-scan-bar {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      margin-bottom: 16px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .color-scan-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -32%;
+      width: 32%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--crimson), transparent);
+      animation: colorScanSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes colorScanSweep {
+      0% { left: -32%; }
+      100% { left: 100%; }
+    }
+
+    /* Telemetry & Quick Color Presets Row */
+    .telemetry-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .telemetry-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .telemetry-left strong { color: var(--accent); }
+    .pulse-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+    .pulse-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: colorBarBounce 1.1s ease-in-out infinite alternate;
+    }
+    .pulse-bars span:nth-child(2) { height: 100%; animation-delay: 0.16s; background: var(--crimson); }
+    .pulse-bars span:nth-child(3) { height: 65%; animation-delay: 0.32s; }
+    @keyframes colorBarBounce {
+      from { height: 28%; }
+      to { height: 100%; }
+    }
+    .telemetry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .preset-chip {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .preset-chip:hover, .preset-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Status Box */
+    .status-box {
+      padding: 14px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .status-box.is-success { border-color: var(--ok); background: var(--ok-soft); }
+    .status-box.is-error { border-color: var(--err); background: var(--err-soft); }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .status-box.is-success .status-dot { background: var(--ok); }
+    .status-box.is-error .status-dot { background: var(--err); }
+
+    /* ==========================================================================
+       STUDIO WORKSPACE CARDS & CONTROLS
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .panel-card,
+    .route-card,
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .panel-card::before,
+    .route-card::before,
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .panel-card:hover::before,
+    .route-card:hover::before,
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    .panel-card {
+      padding: 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .panel-card:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .panel-title {
+      font-family: var(--f-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+    }
+    .panel-tag {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .panel-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Color Explorer Controls */
+    .color-hero-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: stretch;
+      margin-top: 14px;
+    }
+    .native-color-box {
+      position: relative;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+      min-height: 86px;
+      box-shadow: var(--shadow-soft);
+    }
+    .native-color-box input[type="color"] {
+      position: absolute;
+      inset: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      border: none;
+      cursor: pointer;
+      background: none;
+    }
+    .readout-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .value-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+    }
+    .value-pill-row span {
+      color: var(--ink);
+      font-weight: 600;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .copy-mini-btn {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .copy-mini-btn:hover {
+      background: var(--accent);
+      color: #050507;
+    }
+
+    .input-row-2 {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 13px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .text-input:focus, .select-input:focus { border-color: var(--accent); }
+
+    .sliders-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-label strong { color: var(--accent); }
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Harmony Swatches Grid */
+    .harmony-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .harm-btn {
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .harm-btn.active, .harm-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .harmony-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .harm-swatch-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+    .harm-swatch-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .harm-swatch-fill {
+      height: 68px;
+      width: 100%;
+    }
+    .harm-swatch-meta {
+      padding: 8px 9px;
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .harm-swatch-meta strong { color: var(--ink); }
+    .harm-swatch-meta span { color: var(--muted); font-size: 0.58rem; }
+
+    /* WCAG Contrast Strip */
+    .wcag-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wcag-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wcag-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+    .wcag-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .wcag-badge.pass {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .wcag-preview-box {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Gradient Builder */
+    .gradient-preview-stage {
+      margin-top: 14px;
+      height: 156px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 14px;
+    }
+    .grad-badge {
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(5, 5, 7, 0.72);
+      color: #F4F1EA;
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+    .grad-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stop-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 64px auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+    .stop-row input[type="color"] {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    .stop-pos-label {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+    .css-code-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Saved Palettes Manager */
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .saved-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .saved-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+    }
+    .saved-swatches-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+      height: 30px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+    }
+    .saved-swatch-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .saved-swatch-seg:hover {
+      transform: scaleY(1.12);
+    }
+    .saved-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, filter 0.2s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-accent {
+      background: var(--accent);
+      color: #050507;
+    }
+    [data-theme="light"] .btn-accent { color: #FFFDF9; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 12px;
+      font-size: 0.70rem;
+    }
+
+    /* Route Links Row */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .route-card {
+      padding: 20px 22px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .route-card:hover {
+      transform: translateY(-3px);
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .route-path {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .route-name {
+      font-family: var(--f-display);
+      font-size: 1.16rem;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 9900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (hover: none), (pointer: coarse) {
+      .prism-aura { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .prism-loader, .prism-conic-ring, .prism-inner-ring,
+      .ambient-orb-top, .ambient-orb-bottom, .prism-aura, .prism-wave,
+      .chroma-spark, .pulse-bars span, .marquee-track, .color-scan-bar::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .topbar .swatch-bar { display: none; }
+      .options-shell { grid-template-columns: 1fr; }
+      .routes-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .color-hero-row, .grad-controls-grid { grid-template-columns: 1fr; }
+      main { padding-top: calc(92px + env(safe-area-inset-top)); }
+      .panel-card, .route-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Radial Spectral Prism Preloader -->
+  <div id="prism-loader" class="prism-loader" title="Click or tap to skip">
+    <div class="prism-wheel-wrap">
+      <div class="prism-conic-ring" aria-hidden="true"></div>
+      <div class="prism-inner-ring" aria-hidden="true"></div>
+      <span id="prism-pct" class="prism-pct">00%</span>
+    </div>
+    <span class="prism-hud-label">ASLNS // COLOR LAB · PRISM ENGINE</span>
+  </div>
+
+  <!-- Bottom-Left Vertical Spectrum Telemetry Rail -->
+  <aside class="color-bl-rail" aria-hidden="true">
+    <span>HSL</span>
+    <div class="spectrum-dots">
+      <span id="rail-dot-1" style="background:#E02D3C;"></span>
+      <span id="rail-dot-2" style="background:#D6B26E;"></span>
+      <span id="rail-dot-3" style="background:#2DD4A0;"></span>
+      <span id="rail-dot-4" style="background:#4F8CFF;"></span>
+    </div>
+    <span>LAB</span>
+  </aside>
+
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-bottom"></div>
+  </div>
+  <canvas id="chromatic-canvas" aria-hidden="true"></canvas>
+  <div id="prism-aura" class="prism-aura" aria-hidden="true"></div>
+  <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="monogram">ASLNS</a>
+        <span class="route-pill">COLOR LAB</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer">Projects</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer">Who</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <button id="options-btn" class="options-btn" aria-label="Open Options Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">Who</span></a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">06</span><span class="opt-label">Connect</span></a>
+      </nav>
+
+      <div class="options-side">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="https://www.aslns.online/our-space" target="_top" rel="noopener noreferrer" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;">Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <div>
+          <div id="color-kicker" class="kicker" data-base="ASLNS.ONLINE / TOOLS / COLOR" data-alt="CHROMATIC PRISM // HEX · RGB · HSL">ASLNS.ONLINE / TOOLS / COLOR</div>
+          <h1 id="hero-h1" class="page-h1 interactive-heading" data-kicker="color-kicker">Color <span class="f-serif" style="color:var(--accent);">Lab</span>.</h1>
+          <p class="page-sub">Explore color combinations, check WCAG contrast ratios, craft multi-stop CSS gradients, and save custom palettes locally in your browser.</p>
+        </div>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="btn btn-outline">&larr; All Tools</a>
+      </section>
+
+      <!-- Live 4-Step Workflow Bar -->
+      <div class="color-step-bar" aria-label="Color Lab Workflow">
+        <div id="step-chip-seed" class="color-step-chip is-done">
+          <span>01 SEED</span>
+          <span id="step-val-seed">#E02D3C</span>
+        </div>
+        <div id="step-chip-harm" class="color-step-chip is-done">
+          <span>02 HARMONY</span>
+          <span id="step-val-harm">COMPLEMENTARY</span>
+        </div>
+        <div id="step-chip-grad" class="color-step-chip is-done">
+          <span>03 GRADIENT</span>
+          <span id="step-val-grad">LINEAR 135°</span>
+        </div>
+        <div id="step-chip-save" class="color-step-chip">
+          <span>04 PALETTES</span>
+          <span id="step-val-save">0 SAVED</span>
+        </div>
+      </div>
+
+      <!-- Continuous Scrolling Marquee Strip -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span><strong>LOCAL CHROMA LAB</strong> &bull; HEX / RGB / HSL &bull; <em>6 HARMONY MODES</em> &bull; WCAG CONTRAST &bull; <strong>CSS GRADIENTS &amp; SAVED PALETTES</strong> &bull;</span>
+          <span><strong>LOCAL CHROMA LAB</strong> &bull; HEX / RGB / HSL &bull; <em>6 HARMONY MODES</em> &bull; WCAG CONTRAST &bull; <strong>CSS GRADIENTS &amp; SAVED PALETTES</strong> &bull;</span>
+        </div>
+      </div>
+
+      <!-- Scan-Sweep Laser Bar -->
+      <div class="color-scan-bar" aria-hidden="true"></div>
+
+      <!-- Telemetry & Quick Seed Presets Row -->
+      <div class="telemetry-row" aria-label="Color Telemetry and Quick Presets">
+        <div class="telemetry-left">
+          <span class="pulse-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>SEED: <strong id="active-hex-readout">#E02D3C</strong></span>
+          <span>&middot;</span>
+          <span>KL TIME <strong id="ist-clock">--:--</strong></span>
+        </div>
+        <div class="telemetry-actions">
+          <button type="button" class="preset-chip" data-seed-hex="#E02D3C"><span class="chip-dot" style="background:#E02D3C;"></span>Crimson</button>
+          <button type="button" class="preset-chip" data-seed-hex="#D6B26E"><span class="chip-dot" style="background:#D6B26E;"></span>Gold</button>
+          <button type="button" class="preset-chip" data-seed-hex="#4F8CFF"><span class="chip-dot" style="background:#4F8CFF;"></span>Cobalt</button>
+          <button type="button" class="preset-chip" data-seed-hex="#2DD4A0"><span class="chip-dot" style="background:#2DD4A0;"></span>Emerald</button>
+          <button id="btn-random-color" type="button" class="preset-chip">🎲 Randomize</button>
+          <button id="btn-color-burst" type="button" class="preset-chip">✦ Pulse FX</button>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-box is-success" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Color Lab active locally in your browser. Adjust any color, harmony, gradient stop, or saved palette.</span>
+      </div>
+
+      <!-- Top Row: Color Explorer & Harmony + WCAG Contrast -->
+      <section aria-label="Color Explorer and Harmonies" class="studio-grid">
+        <!-- Card 01: Base Color Explorer -->
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 class="panel-title">Color Explorer</h2>
+              <span class="panel-tag">01 // SEED</span>
+            </div>
+            <p class="panel-desc">Pick a base color, paste any HEX/RGB/HSL string, or fine-tune Hue, Saturation, and Lightness.</p>
+
+            <div class="color-hero-row">
+              <div class="native-color-box">
+                <input id="seed-picker" type="color" value="#E02D3C" aria-label="Pick base color" />
+              </div>
+              <div class="readout-stack">
+                <div class="value-pill-row">
+                  <span id="val-hex">#E02D3C</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="val-hex">Copy HEX</button>
+                </div>
+                <div class="value-pill-row">
+                  <span id="val-rgb">rgb(224, 45, 60)</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="val-rgb">Copy RGB</button>
+                </div>
+                <div class="value-pill-row">
+                  <span id="val-hsl">hsl(355, 74%, 53%)</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="val-hsl">Copy HSL</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-row-2">
+              <input id="custom-color-input" type="text" placeholder="Enter #HEX, rgb(r,g,b), or hsl(h,s%,l%)" class="text-input" />
+              <button id="btn-apply-color-str" type="button" class="btn btn-outline">Apply</button>
+            </div>
+
+            <div class="sliders-stack">
+              <div class="slider-group">
+                <label for="slider-h" class="field-label"><span>HUE</span><strong id="readout-h">355°</strong></label>
+                <input id="slider-h" type="range" min="0" max="360" step="1" value="355" class="range-input" />
+              </div>
+              <div class="slider-group">
+                <label for="slider-s" class="field-label"><span>SATURATION</span><strong id="readout-s">74%</strong></label>
+                <input id="slider-s" type="range" min="0" max="100" step="1" value="74" class="range-input" />
+              </div>
+              <div class="slider-group">
+                <label for="slider-l" class="field-label"><span>LIGHTNESS</span><strong id="readout-l">53%</strong></label>
+                <input id="slider-l" type="range" min="0" max="100" step="1" value="53" class="range-input" />
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="btn-save-harmony" type="button" class="btn btn-accent" style="flex:1;">Save Harmony to Palettes</button>
+            <button id="btn-copy-all-harmony" type="button" class="btn btn-outline">Copy Swatches</button>
+          </div>
+        </article>
+
+        <!-- Card 02: Color Combinations & WCAG Contrast -->
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 class="panel-title">Combinations &amp; Contrast</h2>
+              <span class="panel-tag">02 // HARMONY</span>
+            </div>
+            <p class="panel-desc">Click any generated swatch to copy its HEX code or load it as the active seed color.</p>
+
+            <div class="harmony-tabs" role="tablist" aria-label="Color harmony mode">
+              <button type="button" class="harm-btn active" data-harm="complementary">Complementary</button>
+              <button type="button" class="harm-btn" data-harm="analogous">Analogous</button>
+              <button type="button" class="harm-btn" data-harm="triadic">Triadic</button>
+              <button type="button" class="harm-btn" data-harm="split">Split-Comp</button>
+              <button type="button" class="harm-btn" data-harm="tetradic">Tetradic</button>
+              <button type="button" class="harm-btn" data-harm="monochromatic">Monochromatic</button>
+            </div>
+
+            <div id="harmony-grid" class="harmony-grid" aria-label="Generated color combination swatches"></div>
+
+            <div class="wcag-card">
+              <div class="wcag-top">
+                <span class="field-label" style="margin:0;">WCAG CONTRAST VS. <strong id="contrast-bg-label">#050507</strong></span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="copy-mini-btn" data-contrast-bg="#050507">Dark #050507</button>
+                  <button type="button" class="copy-mini-btn" data-contrast-bg="#F3F0E8">Light #F3F0E8</button>
+                  <button type="button" class="copy-mini-btn" data-contrast-bg="#FFFFFF">White #FFF</button>
+                </div>
+              </div>
+              <div class="wcag-badges">
+                <span id="wcag-ratio" class="wcag-badge pass">RATIO 4.52 : 1</span>
+                <span id="wcag-aa" class="wcag-badge pass">AA NORMAL PASS</span>
+                <span id="wcag-aaa" class="wcag-badge">AAA NORMAL</span>
+              </div>
+              <div id="wcag-preview-box" class="wcag-preview-box">
+                <span>ASLNS Code × Cinema Specimen</span>
+                <span id="wcag-sample-tag" class="f-mono" style="font-size:0.7rem;">Aa 16px</span>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-send-to-gradient" type="button" class="btn btn-outline" style="width:100%;">Load Harmony into Gradient Builder</button>
+        </article>
+      </section>
+
+      <!-- Bottom Row: CSS Gradient Builder & Saved Palettes Manager -->
+      <section aria-label="Gradient Builder and Saved Palettes" class="studio-grid">
+        <!-- Card 03: Multi-Stop CSS Gradient Builder -->
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 class="panel-title">Gradient Studio</h2>
+              <span class="panel-tag">03 // CSS</span>
+            </div>
+            <p class="panel-desc">Compose multi-stop linear or radial CSS gradients with live angle and stop controls.</p>
+
+            <div id="gradient-preview-stage" class="gradient-preview-stage">
+              <span id="grad-type-badge" class="grad-badge">LINEAR · 135°</span>
+              <span id="grad-stops-badge" class="grad-badge">3 STOPS</span>
+            </div>
+
+            <div class="grad-controls-grid">
+              <div>
+                <label for="grad-type" class="field-label" style="margin-bottom:5px;">GRADIENT TYPE</label>
+                <select id="grad-type" class="select-input">
+                  <option value="linear">Linear Gradient</option>
+                  <option value="radial">Radial Gradient</option>
+                </select>
+              </div>
+              <div>
+                <label for="grad-angle" class="field-label" style="margin-bottom:5px;"><span>ANGLE</span><strong id="grad-angle-val">135°</strong></label>
+                <input id="grad-angle" type="range" min="0" max="360" step="5" value="135" class="range-input" style="margin-top:10px;" />
+              </div>
+            </div>
+
+            <div id="stops-list" class="stops-list"></div>
+
+            <div class="css-code-box">
+              <strong style="display:block;font-size:0.62rem;letter-spacing:0.08em;color:var(--accent);margin-bottom:3px;">CSS OUTPUT</strong>
+              <span id="grad-css-output">background: linear-gradient(135deg, #E02D3C 0%, #D6B26E 55%, #050507 100%);</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="btn-copy-grad-css" type="button" class="btn btn-accent" style="flex:1;">Copy Gradient CSS</button>
+            <button id="btn-add-stop" type="button" class="btn btn-outline">+ Add Stop</button>
+            <button id="btn-save-grad-palette" type="button" class="btn btn-outline">Save Stops</button>
+          </div>
+        </article>
+
+        <!-- Card 04: Saved Palettes Manager (localStorage) -->
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 class="panel-title">Saved Palettes</h2>
+              <span class="panel-tag">04 // VAULT</span>
+            </div>
+            <p class="panel-desc">Saved locally in your browser. Click any color strip to inspect it or load the full palette.</p>
+
+            <div class="input-row-2">
+              <input id="palette-name-input" type="text" maxlength="40" placeholder="Custom palette name (e.g. Crimson Nocturne)" class="text-input" />
+              <button id="btn-save-named-palette" type="button" class="btn btn-outline">Save</button>
+            </div>
+
+            <div id="saved-palettes-list" class="saved-list" aria-live="polite"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="btn-export-palettes" type="button" class="btn btn-outline" style="flex:1;">Copy All JSON</button>
+            <button id="btn-reset-palettes" type="button" class="btn btn-outline">Restore Starter Palettes</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- External ASLNS Routes -->
+      <section aria-label="Related ASLNS Routes" class="routes-grid">
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/tools</div>
+            <h2 class="route-name">All Tools</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/tools/qr" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/tools/qr</div>
+            <h2 class="route-name">QR Code Studio</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online</div>
+            <h2 class="route-name">Homepage</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </div>
+      <div class="f-mono" style="font-size:0.72rem;color:var(--muted);">
+        &copy; 2026 Emmanuel Cherian (ASLNS) &middot; Kerala, India
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(function () { showToast(successMsg || ('Copied ' + text)); })
+            .catch(function () { fallbackCopy(text, successMsg); });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || ('Copied ' + text));
+        } catch (e) {
+          setStatus('error', 'Clipboard copy failed — select and copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* 1. Radial Spectral Prism Preloader */
+      var prismLoader = document.getElementById('prism-loader');
+      var prismPct = document.getElementById('prism-pct');
+      var prismDone = false;
+      var prismTimer = null;
+
+      function setPrismPct(v) {
+        var c = Math.min(100, Math.max(0, Math.round(v)));
+        if (prismPct) prismPct.textContent = String(c).padStart(2, '0') + '%';
+      }
+
+      function dismissPrismLoader() {
+        if (prismDone) return;
+        prismDone = true;
+        clearTimeout(prismTimer);
+        setPrismPct(100);
+        if (!prismLoader) return;
+        prismLoader.classList.add('opening');
+        setTimeout(function () {
+          if (prismLoader) prismLoader.classList.add('done');
+        }, 420);
+        setTimeout(function () {
+          if (prismLoader && prismLoader.parentNode) prismLoader.style.display = 'none';
+        }, 880);
+      }
+
+      if (prismLoader) {
+        prismLoader.addEventListener('click', dismissPrismLoader);
+        prismLoader.addEventListener('touchstart', dismissPrismLoader, { passive: true });
+      }
+      window.addEventListener('wheel', dismissPrismLoader, { once: true, passive: true });
+      window.addEventListener('keydown', dismissPrismLoader, { once: true });
+      prismTimer = setTimeout(dismissPrismLoader, 980);
+
+      var prismStart = performance.now();
+      (function stepPrism(now) {
+        if (prismDone) return;
+        var p = Math.min(100, ((now - prismStart) / 480) * 100);
+        setPrismPct(p);
+        if (p >= 100) dismissPrismLoader();
+        else requestAnimationFrame(stepPrism);
+      })(prismStart);
+
+      /* 2. Theme & Accent Persistence */
+      var icSun = document.getElementById('ic-sun');
+      var icMoon = document.getElementById('ic-moon');
+      var metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (icSun) icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        if (icMoon) icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+      }
+
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.classList.toggle('active', s.dataset.acc === acc);
+        });
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+      }
+
+      try {
+        var st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        var sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var optThemeBtn = document.getElementById('opt-theme-btn');
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      if (optThemeBtn) optThemeBtn.addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () {
+          applyAccent(s.dataset.acc);
+          showToast('Palette: ' + s.title);
+        });
+      });
+
+      /* 3. Options Overlay */
+      var optionsBtn = document.getElementById('options-btn');
+      var optionsOverlay = document.getElementById('options-overlay');
+      function setOptionsOpen(open) {
+        if (!optionsBtn || !optionsOverlay) return;
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('scroll-locked', open);
+      }
+      if (optionsBtn) {
+        optionsBtn.addEventListener('click', function () {
+          setOptionsOpen(!optionsOverlay.classList.contains('open'));
+        });
+      }
+      if (optionsOverlay) {
+        optionsOverlay.addEventListener('click', function (e) {
+          if (e.target === optionsOverlay) setOptionsOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOptionsOpen(false);
+      });
+
+      /* 4. Live Kerala (IST) Clock */
+      var istClock = document.getElementById('ist-clock');
+      function updateClock() {
+        if (!istClock) return;
+        try {
+          var fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          istClock.textContent = fmt.format(new Date());
+        } catch (e) {
+          istClock.textContent = 'LIVE';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* 5. Prism-Ring Cursor Aura, Spectral Wave Tap & Chromatic Particle Canvas */
+      var prismAura = document.getElementById('prism-aura');
+      var tapLayer = document.getElementById('tap-glow-layer');
+      var targetX = window.innerWidth * 0.5;
+      var targetY = window.innerHeight * 0.25;
+      var curX = targetX;
+      var curY = targetY;
+      var auraRaf = null;
+
+      function stepPrismAura() {
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        if (prismAura) {
+          prismAura.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+        }
+        if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+          auraRaf = requestAnimationFrame(stepPrismAura);
+        } else {
+          auraRaf = null;
+        }
+      }
+
+      if (isFinePointer && !prefersReduced && prismAura) {
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          document.body.classList.add('aura-active');
+          if (!auraRaf) auraRaf = requestAnimationFrame(stepPrismAura);
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', function () {
+          document.body.classList.remove('aura-active');
+        });
+      }
+
+      var spectrumColors = ['#E02D3C', '#D6B26E', '#2DD4A0', '#4F8CFF', '#C084FC'];
+
+      function spawnPrismWave(px, py) {
+        if (!tapLayer || prefersReduced) return;
+        var wave = document.createElement('span');
+        wave.className = 'prism-wave';
+        wave.style.left = px + 'px';
+        wave.style.top = py + 'px';
+        tapLayer.appendChild(wave);
+        wave.addEventListener('animationend', function () { wave.remove(); }, { once: true });
+
+        var sparks = 8;
+        for (var i = 0; i < sparks; i++) {
+          var ang = (Math.PI * 2 * i) / sparks + (Math.random() - 0.5) * 0.25;
+          var dist = 26 + Math.random() * 32;
+          var sp = document.createElement('span');
+          sp.className = 'chroma-spark';
+          sp.style.left = px + 'px';
+          sp.style.top = py + 'px';
+          var col = spectrumColors[i % spectrumColors.length];
+          sp.style.background = col;
+          sp.style.boxShadow = '0 0 10px ' + col;
+          sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+          sp.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+          tapLayer.appendChild(sp);
+          sp.addEventListener('animationend', function () { sp.remove(); }, { once: true });
+        }
+      }
+
+      var chromaCanvas = document.getElementById('chromatic-canvas');
+      var chromaCtx = chromaCanvas ? chromaCanvas.getContext('2d') : null;
+      var isCompact = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+      var cW = window.innerWidth;
+      var cH = window.innerHeight;
+      var lastCW = cW;
+      var lastCH = cH;
+      var chromaNodes = [];
+      var chromaSparks = [];
+      var cTime = 0;
+
+      function sizeChromaCanvas() {
+        if (!chromaCanvas || !chromaCtx) return;
+        cW = window.innerWidth;
+        cH = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.75);
+        chromaCanvas.width = Math.max(1, Math.floor(cW * dpr));
+        chromaCanvas.height = Math.max(1, Math.floor(cH * dpr));
+        chromaCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initChromaNodes() {
+        chromaNodes.length = 0;
+        var count = isCompact ? 20 : 48;
+        for (var i = 0; i < count; i++) {
+          chromaNodes.push({
+            x: Math.random() * cW,
+            y: Math.random() * cH,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: (Math.random() - 0.5) * 0.7,
+            r: 1.8 + Math.random() * 2.0,
+            col: spectrumColors[i % spectrumColors.length]
+          });
+        }
+      }
+
+      function addChromaBurst(bx, by, amt) {
+        if (prefersReduced) return;
+        var total = amt || 16;
+        var cap = isCompact ? 42 : 110;
+        for (var i = 0; i < total; i++) {
+          if (chromaSparks.length >= cap) chromaSparks.shift();
+          var ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.3;
+          var spd = 2.0 + Math.random() * 4.2;
+          chromaSparks.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.2 + Math.random() * 2.0,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.015,
+            col: spectrumColors[i % spectrumColors.length]
+          });
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          curX = e.clientX;
+          curY = e.clientY;
+          spawnPrismWave(e.clientX, e.clientY);
+          addChromaBurst(e.clientX, e.clientY, isCompact ? 12 : 18);
+        }
+      }, { passive: true });
+
+      if (chromaCanvas && chromaCtx) {
+        sizeChromaCanvas();
+        initChromaNodes();
+
+        window.addEventListener('resize', function () {
+          var dw = Math.abs(window.innerWidth - lastCW);
+          var dh = Math.abs(window.innerHeight - lastCH);
+          if (dw < 2 && dh < 140) return;
+          lastCW = window.innerWidth;
+          lastCH = window.innerHeight;
+          sizeChromaCanvas();
+          initChromaNodes();
+        });
+
+        (function stepChromaCanvas() {
+          requestAnimationFrame(stepChromaCanvas);
+          if (document.hidden) return;
+          cTime += 0.014;
+          chromaCtx.clearRect(0, 0, cW, cH);
+
+          var linkDist = isCompact ? 0 : 94;
+          for (var i = 0; i < chromaNodes.length; i++) {
+            var n = chromaNodes[i];
+            var flow = Math.sin(n.x * 0.003 + cTime) + Math.cos(n.y * 0.003 - cTime * 0.8);
+            n.vx += Math.cos(flow) * 0.035;
+            n.vy += Math.sin(flow) * 0.035;
+
+            var dx = n.x - curX;
+            var dy = n.y - curY;
+            var d = Math.hypot(dx, dy);
+            if (d < 150 && d > 1) {
+              var force = (150 - d) / 150;
+              n.vx += (-dy / d) * force * 0.28 + (dx / d) * force * 0.06;
+              n.vy += (dx / d) * force * 0.28 + (dy / d) * force * 0.06;
+            }
+
+            n.vx *= 0.96;
+            n.vy *= 0.96;
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < -12) n.x = cW + 12;
+            if (n.x > cW + 12) n.x = -12;
+            if (n.y < -12) n.y = cH + 12;
+            if (n.y > cH + 12) n.y = -12;
+
+            if (linkDist > 0) {
+              for (var j = i - 1; j >= Math.max(0, i - 7); j--) {
+                var o = chromaNodes[j];
+                var pd = Math.hypot(n.x - o.x, n.y - o.y);
+                if (pd < linkDist) {
+                  chromaCtx.beginPath();
+                  chromaCtx.moveTo(n.x, n.y);
+                  chromaCtx.lineTo(o.x, o.y);
+                  chromaCtx.strokeStyle = n.col;
+                  chromaCtx.lineWidth = 0.6;
+                  chromaCtx.globalAlpha = (1 - pd / linkDist) * 0.16;
+                  chromaCtx.stroke();
+                }
+              }
+            }
+
+            chromaCtx.globalAlpha = 0.65;
+            chromaCtx.fillStyle = n.col;
+            chromaCtx.beginPath();
+            chromaCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            chromaCtx.fill();
+          }
+
+          for (var sIdx = chromaSparks.length - 1; sIdx >= 0; sIdx--) {
+            var sp = chromaSparks[sIdx];
+            sp.vx *= 0.95;
+            sp.vy *= 0.95;
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.life -= sp.decay;
+            if (sp.life <= 0) {
+              chromaSparks.splice(sIdx, 1);
+              continue;
+            }
+            chromaCtx.globalAlpha = Math.max(0, sp.life * 0.88);
+            chromaCtx.fillStyle = sp.col;
+            chromaCtx.beginPath();
+            chromaCtx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+            chromaCtx.fill();
+          }
+          chromaCtx.globalAlpha = 1;
+        })();
+      }
+
+      var pulseFxBtn = document.getElementById('btn-color-burst');
+      if (pulseFxBtn) {
+        pulseFxBtn.addEventListener('click', function (e) {
+          var rect = pulseFxBtn.getBoundingClientRect();
+          var cx = (e && typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (rect.left + rect.width * 0.5);
+          var cy = (e && typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (rect.top + rect.height * 0.5);
+          spawnPrismWave(cx, cy);
+          addChromaBurst(cx, cy, 24);
+          showToast('✦ Color Lab FX pulse triggered');
+        });
+      }
+
+      /* 6. Reactive Pointer Glow on Cards & Buttons */
+      document.querySelectorAll('.panel-card, .route-card, .btn').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          el.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+          el.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+        }, { passive: true });
+      });
+
+      /* 7. Interactive Heading Character Hover & Kicker Decode */
+      document.querySelectorAll('.interactive-heading').forEach(function (h) {
+        if (isFinePointer && !prefersReduced) {
+          var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+          var textNodes = [];
+          var currentNode;
+          while ((currentNode = walker.nextNode())) {
+            if (currentNode.nodeValue && currentNode.nodeValue.trim().length > 0) {
+              textNodes.push(currentNode);
+            }
+          }
+          textNodes.forEach(function (tn) {
+            var frag = document.createDocumentFragment();
+            var parts = tn.nodeValue.split(/(\s+)/);
+            parts.forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                var wordWrap = document.createElement('span');
+                wordWrap.style.display = 'inline-block';
+                wordWrap.style.whiteSpace = 'nowrap';
+                part.split('').forEach(function (ch) {
+                  var chSpan = document.createElement('span');
+                  chSpan.className = 'h-char';
+                  chSpan.textContent = ch;
+                  wordWrap.appendChild(chSpan);
+                });
+                frag.appendChild(wordWrap);
+              }
+            });
+            if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+          });
+        }
+
+        h.addEventListener('click', function (e) {
+          var on = h.classList.toggle('is-accented');
+          var kid = h.dataset.kicker;
+          if (kid) {
+            var kel = document.getElementById(kid);
+            if (kel) {
+              kel.classList.remove('is-decoding');
+              void kel.offsetWidth;
+              kel.classList.add('is-decoding');
+              kel.textContent = on ? (kel.dataset.alt || kel.textContent) : (kel.dataset.base || kel.textContent);
+              setTimeout(function () { kel.classList.remove('is-decoding'); }, 380);
+            }
+          }
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            spawnPrismWave(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      var kickerElAuto = document.getElementById('color-kicker');
+      var h1Auto = document.getElementById('hero-h1');
+      if (kickerElAuto && !prefersReduced) {
+        setInterval(function () {
+          if (document.hidden || (h1Auto && h1Auto.classList.contains('is-accented'))) return;
+          var isAlt = kickerElAuto.textContent === kickerElAuto.dataset.alt;
+          kickerElAuto.classList.remove('is-decoding');
+          void kickerElAuto.offsetWidth;
+          kickerElAuto.classList.add('is-decoding');
+          kickerElAuto.textContent = isAlt
+            ? (kickerElAuto.dataset.base || 'ASLNS.ONLINE / TOOLS / COLOR')
+            : (kickerElAuto.dataset.alt || 'CHROMATIC PRISM // HEX · RGB · HSL');
+          setTimeout(function () { kickerElAuto.classList.remove('is-decoding'); }, 380);
+        }, 5400);
+      }
+
+      /* 8. Color Math & Conversion Utilities */
+      var statusBanner = document.getElementById('status-banner');
+      var statusText = document.getElementById('status-text');
+      function setStatus(state, msg) {
+        if (!statusBanner || !statusText) return;
+        statusBanner.classList.remove('is-success', 'is-error');
+        if (state) statusBanner.classList.add('is-' + state);
+        statusText.textContent = msg;
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function hslToRgb(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        s = clamp(s, 0, 100) / 100;
+        l = clamp(l, 0, 100) / 100;
+        var c = (1 - Math.abs(2 * l - 1)) * s;
+        var x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        var m = l - c / 2;
+        var r1 = 0, g1 = 0, b1 = 0;
+        if (h < 60) { r1 = c; g1 = x; b1 = 0; }
+        else if (h < 120) { r1 = x; g1 = c; b1 = 0; }
+        else if (h < 180) { r1 = 0; g1 = c; b1 = x; }
+        else if (h < 240) { r1 = 0; g1 = x; b1 = c; }
+        else if (h < 300) { r1 = x; g1 = 0; b1 = c; }
+        else { r1 = c; g1 = 0; b1 = x; }
+        return {
+          r: Math.round((r1 + m) * 255),
+          g: Math.round((g1 + m) * 255),
+          b: Math.round((b1 + m) * 255)
+        };
+      }
+
+      function rgbToHsl(r, g, b) {
+        r = clamp(r, 0, 255) / 255;
+        g = clamp(g, 0, 255) / 255;
+        b = clamp(b, 0, 255) / 255;
+        var max = Math.max(r, g, b);
+        var min = Math.min(r, g, b);
+        var h = 0, s = 0;
+        var l = (max + min) / 2;
+        if (max !== min) {
+          var d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+          else if (max === g) h = ((b - r) / d + 2) * 60;
+          else h = ((r - g) / d + 4) * 60;
+        }
+        return {
+          h: Math.round(h) % 360,
+          s: Math.round(s * 100),
+          l: Math.round(l * 100)
+        };
+      }
+
+      function rgbToHex(r, g, b) {
+        function toHex(n) {
+          return clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0');
+        }
+        return ('#' + toHex(r) + toHex(g) + toHex(b)).toUpperCase();
+      }
+
+      function hexToRgb(hex) {
+        var clean = String(hex || '').trim().replace(/^#/, '');
+        if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+          clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        }
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      }
+
+      function parseColorInput(raw) {
+        var str = String(raw || '').trim();
+        if (!str) return null;
+        var hexMatch = hexToRgb(str);
+        if (hexMatch) return hexMatch;
+
+        var rgbMatch = str.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/i);
+        if (rgbMatch) {
+          var r = parseInt(rgbMatch[1], 10);
+          var g = parseInt(rgbMatch[2], 10);
+          var b = parseInt(rgbMatch[3], 10);
+          if (r <= 255 && g <= 255 && b <= 255) {
+            return { r: r, g: g, b: b };
+          }
+          return null;
+        }
+
+        var hslMatch = str.match(/^hsla?\(\s*(-?\d{1,3})(?:deg)?\s*,\s*(\d{1,3})%\s*,\s*(\d{1,3})%(?:\s*,\s*[\d.]+)?\s*\)$/i);
+        if (hslMatch) {
+          var h = parseInt(hslMatch[1], 10);
+          var s = parseInt(hslMatch[2], 10);
+          var l = parseInt(hslMatch[3], 10);
+          if (s <= 100 && l <= 100) {
+            return hslToRgb(h, s, l);
+          }
+          return null;
+        }
+        return null;
+      }
+
+      function relLuminance(rgb) {
+        function chan(v) {
+          var s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        }
+        return 0.2126 * chan(rgb.r) + 0.7152 * chan(rgb.g) + 0.0722 * chan(rgb.b);
+      }
+
+      function contrastRatio(hex1, hex2) {
+        var c1 = hexToRgb(hex1) || { r: 224, g: 45, b: 60 };
+        var c2 = hexToRgb(hex2) || { r: 5, g: 5, b: 7 };
+        var l1 = relLuminance(c1);
+        var l2 = relLuminance(c2);
+        var bright = Math.max(l1, l2);
+        var dark = Math.min(l1, l2);
+        return (bright + 0.05) / (dark + 0.05);
+      }
+
+      /* 9. Color State, Harmonies & WCAG Contrast */
+      var seedH = 355;
+      var seedS = 74;
+      var seedL = 53;
+      var activeHarmony = 'complementary';
+      var contrastBgHex = '#050507';
+      var currentHarmonySwatches = [];
+
+      var seedPicker = document.getElementById('seed-picker');
+      var valHex = document.getElementById('val-hex');
+      var valRgb = document.getElementById('val-rgb');
+      var valHsl = document.getElementById('val-hsl');
+      var activeHexReadout = document.getElementById('active-hex-readout');
+
+      var sliderH = document.getElementById('slider-h');
+      var sliderS = document.getElementById('slider-s');
+      var sliderL = document.getElementById('slider-l');
+      var readoutH = document.getElementById('readout-h');
+      var readoutS = document.getElementById('readout-s');
+      var readoutL = document.getElementById('readout-l');
+
+      var harmonyGrid = document.getElementById('harmony-grid');
+      var wcagRatioEl = document.getElementById('wcag-ratio');
+      var wcagAaEl = document.getElementById('wcag-aa');
+      var wcagAaaEl = document.getElementById('wcag-aaa');
+      var wcagPreviewBox = document.getElementById('wcag-preview-box');
+      var contrastBgLabel = document.getElementById('contrast-bg-label');
+
+      function computeHarmony(h, s, l, mode) {
+        var list = [];
+        function add(label, hue, sat, light) {
+          var nh = ((Math.round(hue) % 360) + 360) % 360;
+          var ns = clamp(Math.round(sat), 0, 100);
+          var nl = clamp(Math.round(light), 0, 100);
+          var rgb = hslToRgb(nh, ns, nl);
+          list.push({
+            label: label,
+            hex: rgbToHex(rgb.r, rgb.g, rgb.b),
+            hsl: 'hsl(' + nh + ', ' + ns + '%, ' + nl + '%)'
+          });
+        }
+
+        add('Base', h, s, l);
+        if (mode === 'complementary') {
+          add('Complement', h + 180, s, l);
+          add('Tint', h, Math.max(15, s - 12), Math.min(88, l + 22));
+          add('Shade', h + 180, s, Math.max(14, l - 22));
+        } else if (mode === 'analogous') {
+          add('Analog -30°', h - 30, s, l);
+          add('Analog +30°', h + 30, s, l);
+          add('Analog +60°', h + 60, Math.max(20, s - 10), Math.min(82, l + 8));
+        } else if (mode === 'triadic') {
+          add('Triad +120°', h + 120, s, l);
+          add('Triad +240°', h + 240, s, l);
+          add('Soft Base', h, Math.max(18, s - 24), Math.min(86, l + 18));
+        } else if (mode === 'split') {
+          add('Split +150°', h + 150, s, l);
+          add('Split +210°', h + 210, s, l);
+          add('Deep Accent', h, s, Math.max(16, l - 24));
+        } else if (mode === 'tetradic') {
+          add('Quad +90°', h + 90, s, l);
+          add('Quad +180°', h + 180, s, l);
+          add('Quad +270°', h + 270, s, l);
+        } else {
+          add('Light +24%', h, Math.max(12, s - 10), Math.min(92, l + 24));
+          add('Light +12%', h, s, Math.min(84, l + 12));
+          add('Dark -16%', h, s, Math.max(14, l - 16));
+          add('Dark -30%', h, Math.min(100, s + 8), Math.max(8, l - 30));
+        }
+        return list;
+      }
+
+      function syncAllColorUI() {
+        var rgb = hslToRgb(seedH, seedS, seedL);
+        var hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+        var rgbStr = 'rgb(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ')';
+        var hslStr = 'hsl(' + seedH + ', ' + seedS + '%, ' + seedL + '%)';
+
+        if (seedPicker) seedPicker.value = hex;
+        if (valHex) valHex.textContent = hex;
+        if (valRgb) valRgb.textContent = rgbStr;
+        if (valHsl) valHsl.textContent = hslStr;
+        if (activeHexReadout) activeHexReadout.textContent = hex;
+
+        if (sliderH) sliderH.value = String(seedH);
+        if (sliderS) sliderS.value = String(seedS);
+        if (sliderL) sliderL.value = String(seedL);
+        if (readoutH) readoutH.textContent = seedH + '°';
+        if (readoutS) readoutS.textContent = seedS + '%';
+        if (readoutL) readoutL.textContent = seedL + '%';
+
+        var stepSeed = document.getElementById('step-val-seed');
+        var stepHarm = document.getElementById('step-val-harm');
+        if (stepSeed) stepSeed.textContent = hex;
+        if (stepHarm) stepHarm.textContent = activeHarmony.toUpperCase();
+
+        currentHarmonySwatches = computeHarmony(seedH, seedS, seedL, activeHarmony);
+
+        for (var rIdx = 0; rIdx < 4; rIdx++) {
+          var dot = document.getElementById('rail-dot-' + (rIdx + 1));
+          if (dot && currentHarmonySwatches[rIdx]) {
+            dot.style.background = currentHarmonySwatches[rIdx].hex;
+          }
+        }
+
+        if (harmonyGrid) {
+          harmonyGrid.innerHTML = '';
+          currentHarmonySwatches.forEach(function (sw) {
+            var card = document.createElement('div');
+            card.className = 'harm-swatch-card';
+            card.title = 'Click to copy ' + sw.hex + ' · Double-click to set as seed';
+
+            var fill = document.createElement('div');
+            fill.className = 'harm-swatch-fill';
+            fill.style.background = sw.hex;
+
+            var meta = document.createElement('div');
+            meta.className = 'harm-swatch-meta';
+            meta.innerHTML = '<strong>' + sw.hex + '</strong><span>' + sw.label + '</span>';
+
+            card.appendChild(fill);
+            card.appendChild(meta);
+
+            card.addEventListener('click', function () {
+              copyTextSafe(sw.hex, 'Copied ' + sw.hex + ' (' + sw.label + ')');
+            });
+            card.addEventListener('dblclick', function () {
+              setSeedFromHex(sw.hex);
+              showToast('Seed updated to ' + sw.hex);
+            });
+
+            harmonyGrid.appendChild(card);
+          });
+        }
+
+        var ratio = contrastRatio(hex, contrastBgHex);
+        var ratioStr = ratio.toFixed(2) + ' : 1';
+        var passAA = ratio >= 4.5;
+        var passAAA = ratio >= 7.0;
+
+        if (contrastBgLabel) contrastBgLabel.textContent = contrastBgHex;
+        if (wcagRatioEl) {
+          wcagRatioEl.textContent = 'RATIO ' + ratioStr;
+          wcagRatioEl.classList.toggle('pass', passAA);
+        }
+        if (wcagAaEl) {
+          wcagAaEl.textContent = passAA ? 'AA NORMAL PASS' : 'AA NORMAL FAIL';
+          wcagAaEl.classList.toggle('pass', passAA);
+        }
+        if (wcagAaaEl) {
+          wcagAaaEl.textContent = passAAA ? 'AAA NORMAL PASS' : 'AAA (<7.0)';
+          wcagAaaEl.classList.toggle('pass', passAAA);
+        }
+        if (wcagPreviewBox) {
+          wcagPreviewBox.style.background = contrastBgHex;
+          wcagPreviewBox.style.color = hex;
+        }
+      }
+
+      function setSeedFromHex(hex) {
+        var rgb = hexToRgb(hex);
+        if (!rgb) return false;
+        var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+        seedH = hsl.h;
+        seedS = hsl.s;
+        seedL = hsl.l;
+        syncAllColorUI();
+        return true;
+      }
+
+      if (seedPicker) {
+        seedPicker.addEventListener('input', function () {
+          setSeedFromHex(seedPicker.value);
+        });
+      }
+
+      [sliderH, sliderS, sliderL].forEach(function (sl) {
+        if (!sl) return;
+        sl.addEventListener('input', function () {
+          seedH = parseInt(sliderH.value, 10) || 0;
+          seedS = parseInt(sliderS.value, 10) || 0;
+          seedL = parseInt(sliderL.value, 10) || 0;
+          syncAllColorUI();
+        });
+      });
+
+      var customColorInput = document.getElementById('custom-color-input');
+      var btnApplyColorStr = document.getElementById('btn-apply-color-str');
+      function handleCustomColorApply() {
+        var raw = customColorInput ? customColorInput.value : '';
+        var parsed = parseColorInput(raw);
+        if (!parsed) {
+          setStatus('error', 'Invalid color value. Enter a valid #HEX (e.g. #E02D3C), rgb(224, 45, 60), or hsl(355, 74%, 53%).');
+          if (customColorInput) customColorInput.focus();
+          return;
+        }
+        var hsl = rgbToHsl(parsed.r, parsed.g, parsed.b);
+        seedH = hsl.h;
+        seedS = hsl.s;
+        seedL = hsl.l;
+        syncAllColorUI();
+        var hex = rgbToHex(parsed.r, parsed.g, parsed.b);
+        setStatus('success', 'Applied custom color ' + hex + ' (' + hsl.h + '°, ' + hsl.s + '%, ' + hsl.l + '%).');
+      }
+      if (btnApplyColorStr) btnApplyColorStr.addEventListener('click', handleCustomColorApply);
+      if (customColorInput) {
+        customColorInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleCustomColorApply();
+          }
+        });
+      }
+
+      document.querySelectorAll('.copy-mini-btn[data-copy-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetEl = document.getElementById(btn.dataset.copyTarget || '');
+          if (targetEl) copyTextSafe(targetEl.textContent, 'Copied ' + targetEl.textContent);
+        });
+      });
+
+      document.querySelectorAll('.copy-mini-btn[data-contrast-bg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          contrastBgHex = btn.dataset.contrastBg || '#050507';
+          syncAllColorUI();
+        });
+      });
+
+      document.querySelectorAll('.harm-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeHarmony = btn.dataset.harm || 'complementary';
+          document.querySelectorAll('.harm-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          syncAllColorUI();
+        });
+      });
+
+      document.querySelectorAll('.preset-chip[data-seed-hex]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var hex = chip.dataset.seedHex || '#E02D3C';
+          setSeedFromHex(hex);
+          setStatus('success', 'Loaded preset seed ' + hex + '.');
+        });
+      });
+
+      var btnRandomColor = document.getElementById('btn-random-color');
+      if (btnRandomColor) {
+        btnRandomColor.addEventListener('click', function () {
+          seedH = Math.floor(Math.random() * 360);
+          seedS = 58 + Math.floor(Math.random() * 34);
+          seedL = 42 + Math.floor(Math.random() * 24);
+          syncAllColorUI();
+          var hex = valHex ? valHex.textContent : '';
+          setStatus('success', 'Generated random seed color ' + hex + '.');
+        });
+      }
+
+      var btnCopyAllHarmony = document.getElementById('btn-copy-all-harmony');
+      if (btnCopyAllHarmony) {
+        btnCopyAllHarmony.addEventListener('click', function () {
+          var list = currentHarmonySwatches.map(function (s) { return s.hex; }).join(', ');
+          copyTextSafe(list, 'Copied swatches: ' + list);
+        });
+      }
+
+      /* 10. Multi-Stop CSS Gradient Builder */
+      var gradType = document.getElementById('grad-type');
+      var gradAngle = document.getElementById('grad-angle');
+      var gradAngleVal = document.getElementById('grad-angle-val');
+      var gradPreviewStage = document.getElementById('gradient-preview-stage');
+      var gradTypeBadge = document.getElementById('grad-type-badge');
+      var gradStopsBadge = document.getElementById('grad-stops-badge');
+      var stopsListEl = document.getElementById('stops-list');
+      var gradCssOutput = document.getElementById('grad-css-output');
+
+      var gradientStops = [
+        { color: '#E02D3C', pos: 0 },
+        { color: '#D6B26E', pos: 55 },
+        { color: '#050507', pos: 100 }
+      ];
+
+      function renderGradientStudio() {
+        var type = gradType ? gradType.value : 'linear';
+        var angle = gradAngle ? parseInt(gradAngle.value, 10) : 135;
+        if (gradAngle) gradAngle.disabled = type === 'radial';
+        if (gradAngleVal) gradAngleVal.textContent = type === 'radial' ? 'CIRCLE' : (angle + '°');
+
+        var sorted = gradientStops.slice().sort(function (a, b) { return a.pos - b.pos; });
+        var stopsStr = sorted.map(function (st) { return st.color + ' ' + st.pos + '%'; }).join(', ');
+        var cssFn = type === 'radial'
+          ? ('radial-gradient(circle at center, ' + stopsStr + ')')
+          : ('linear-gradient(' + angle + 'deg, ' + stopsStr + ')');
+        var fullDecl = 'background: ' + cssFn + ';';
+
+        if (gradPreviewStage) gradPreviewStage.style.background = cssFn;
+        if (gradTypeBadge) gradTypeBadge.textContent = type === 'radial' ? 'RADIAL · CIRCLE' : ('LINEAR · ' + angle + '°');
+        if (gradStopsBadge) gradStopsBadge.textContent = gradientStops.length + ' STOPS';
+        if (gradCssOutput) gradCssOutput.textContent = fullDecl;
+
+        var stepGrad = document.getElementById('step-val-grad');
+        if (stepGrad) stepGrad.textContent = type === 'radial' ? 'RADIAL' : ('LINEAR ' + angle + '°');
+
+        if (stopsListEl) {
+          stopsListEl.innerHTML = '';
+          gradientStops.forEach(function (st, idx) {
+            var row = document.createElement('div');
+            row.className = 'stop-row';
+
+            var colIn = document.createElement('input');
+            colIn.type = 'color';
+            colIn.value = st.color;
+            colIn.ariaLabel = 'Gradient stop ' + (idx + 1) + ' color';
+            colIn.addEventListener('input', function () {
+              gradientStops[idx].color = colIn.value.toUpperCase();
+              renderGradientStudio();
+            });
+
+            var posIn = document.createElement('input');
+            posIn.type = 'range';
+            posIn.min = '0';
+            posIn.max = '100';
+            posIn.value = String(st.pos);
+            posIn.className = 'range-input';
+            posIn.ariaLabel = 'Gradient stop ' + (idx + 1) + ' position';
+            posIn.addEventListener('input', function () {
+              gradientStops[idx].pos = parseInt(posIn.value, 10) || 0;
+              renderGradientStudio();
+            });
+
+            var posLbl = document.createElement('span');
+            posLbl.className = 'stop-pos-label';
+            posLbl.textContent = st.pos + '%';
+
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'copy-mini-btn';
+            delBtn.textContent = '×';
+            delBtn.title = 'Remove stop';
+            delBtn.disabled = gradientStops.length <= 2;
+            delBtn.addEventListener('click', function () {
+              if (gradientStops.length <= 2) {
+                setStatus('error', 'A gradient requires at least 2 color stops.');
+                return;
+              }
+              gradientStops.splice(idx, 1);
+              renderGradientStudio();
+            });
+
+            row.appendChild(colIn);
+            row.appendChild(posIn);
+            row.appendChild(posLbl);
+            row.appendChild(delBtn);
+            stopsListEl.appendChild(row);
+          });
+        }
+      }
+
+      if (gradType) gradType.addEventListener('change', renderGradientStudio);
+      if (gradAngle) gradAngle.addEventListener('input', renderGradientStudio);
+
+      var btnAddStop = document.getElementById('btn-add-stop');
+      if (btnAddStop) {
+        btnAddStop.addEventListener('click', function () {
+          if (gradientStops.length >= 6) {
+            setStatus('error', 'Maximum of 6 gradient stops reached.');
+            return;
+          }
+          var pick = currentHarmonySwatches[gradientStops.length % currentHarmonySwatches.length];
+          gradientStops.push({
+            color: pick ? pick.hex : '#4F8CFF',
+            pos: 50
+          });
+          renderGradientStudio();
+          showToast('Added gradient stop');
+        });
+      }
+
+      var btnSendToGrad = document.getElementById('btn-send-to-gradient');
+      if (btnSendToGrad) {
+        btnSendToGrad.addEventListener('click', function () {
+          var subset = currentHarmonySwatches.slice(0, 4);
+          if (subset.length < 2) return;
+          gradientStops = subset.map(function (sw, idx) {
+            var pct = Math.round((idx / (subset.length - 1)) * 100);
+            return { color: sw.hex, pos: pct };
+          });
+          renderGradientStudio();
+          setStatus('success', 'Loaded ' + subset.length + ' harmony colors into Gradient Studio.');
+        });
+      }
+
+      var btnCopyGradCss = document.getElementById('btn-copy-grad-css');
+      if (btnCopyGradCss) {
+        btnCopyGradCss.addEventListener('click', function () {
+          if (gradCssOutput) copyTextSafe(gradCssOutput.textContent, 'Copied gradient CSS');
+        });
+      }
+
+      /* 11. Local Saved Palettes Manager */
+      var STORAGE_KEY = 'aslns-saved-palettes-v1';
+      var starterPalettes = [
+        { name: 'Crimson Lab Signature', colors: ['#050507', '#E02D3C', '#D6B26E', '#F4F1EA'] },
+        { name: 'Cobalt Amber Studio', colors: ['#050507', '#4F8CFF', '#F59E0B', '#E2E8F0'] },
+        { name: 'Emerald Brass Suite', colors: ['#0C0C10', '#2DD4A0', '#D6B26E', '#F3F0E8'] }
+      ];
+
+      function loadSavedPalettes() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return starterPalettes.slice();
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+        return starterPalettes.slice();
+      }
+
+      var savedPalettes = loadSavedPalettes();
+
+      function persistPalettes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPalettes));
+        } catch (e) {
+          setStatus('error', 'Browser storage is full or restricted; palette kept in memory for this session.');
+        }
+      }
+
+      var savedListEl = document.getElementById('saved-palettes-list');
+      function renderSavedPalettes() {
+        var stepSave = document.getElementById('step-val-save');
+        if (stepSave) stepSave.textContent = savedPalettes.length + ' SAVED';
+
+        if (!savedListEl) return;
+        savedListEl.innerHTML = '';
+
+        if (!savedPalettes.length) {
+          var empty = document.createElement('p');
+          empty.className = 'f-mono';
+          empty.style.fontSize = '0.72rem';
+          empty.style.color = 'var(--muted)';
+          empty.textContent = 'No palettes saved yet. Save your active harmony or gradient stops above.';
+          savedListEl.appendChild(empty);
+          return;
+        }
+
+        savedPalettes.forEach(function (pal, idx) {
+          var item = document.createElement('div');
+          item.className = 'saved-item';
+
+          var head = document.createElement('div');
+          head.className = 'saved-item-head';
+          var titleSpan = document.createElement('strong');
+          titleSpan.style.color = 'var(--ink)';
+          titleSpan.textContent = pal.name;
+          var countSpan = document.createElement('span');
+          countSpan.style.color = 'var(--muted)';
+          countSpan.textContent = pal.colors.join(' · ');
+          head.appendChild(titleSpan);
+          head.appendChild(countSpan);
+
+          var bar = document.createElement('div');
+          bar.className = 'saved-swatches-bar';
+          pal.colors.forEach(function (hex) {
+            var seg = document.createElement('div');
+            seg.className = 'saved-swatch-seg';
+            seg.style.background = hex;
+            seg.title = 'Click to copy ' + hex;
+            seg.addEventListener('click', function () {
+              copyTextSafe(hex, 'Copied ' + hex);
+            });
+            bar.appendChild(seg);
+          });
+
+          var actions = document.createElement('div');
+          actions.className = 'saved-actions';
+
+          var loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'copy-mini-btn';
+          loadBtn.textContent = 'Load into Gradient';
+          loadBtn.addEventListener('click', function () {
+            if (pal.colors.length >= 2) {
+              gradientStops = pal.colors.slice(0, 6).map(function (c, i, arr) {
+                return { color: c, pos: Math.round((i / (arr.length - 1)) * 100) };
+              });
+              renderGradientStudio();
+            }
+            if (pal.colors[0]) setSeedFromHex(pal.colors[0]);
+            setStatus('success', 'Loaded "' + pal.name + '" into Explorer & Gradient Studio.');
+          });
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-mini-btn';
+          copyBtn.textContent = 'Copy HEX List';
+          copyBtn.addEventListener('click', function () {
+            copyTextSafe(pal.colors.join(', '), 'Copied ' + pal.name);
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'copy-mini-btn';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', function () {
+            savedPalettes.splice(idx, 1);
+            persistPalettes();
+            renderSavedPalettes();
+            showToast('Removed palette');
+          });
+
+          actions.appendChild(loadBtn);
+          actions.appendChild(copyBtn);
+          actions.appendChild(delBtn);
+
+          item.appendChild(head);
+          item.appendChild(bar);
+          item.appendChild(actions);
+          savedListEl.appendChild(item);
+        });
+      }
+
+      function saveColorArrayAsPalette(customName, colors) {
+        var cleanColors = (colors || []).filter(function (c) { return Boolean(hexToRgb(c)); });
+        if (cleanColors.length < 2) {
+          setStatus('error', 'Need at least 2 valid colors to save a palette.');
+          return;
+        }
+        var label = String(customName || '').trim() || ('Palette #' + (savedPalettes.length + 1));
+        savedPalettes.unshift({ name: label, colors: cleanColors });
+        persistPalettes();
+        renderSavedPalettes();
+        setStatus('success', 'Saved "' + label + '" (' + cleanColors.length + ' colors) locally.');
+      }
+
+      var paletteNameInput = document.getElementById('palette-name-input');
+      var btnSaveNamedPalette = document.getElementById('btn-save-named-palette');
+      if (btnSaveNamedPalette) {
+        btnSaveNamedPalette.addEventListener('click', function () {
+          var name = paletteNameInput ? paletteNameInput.value : '';
+          var cols = currentHarmonySwatches.map(function (s) { return s.hex; });
+          saveColorArrayAsPalette(name, cols);
+          if (paletteNameInput) paletteNameInput.value = '';
+        });
+      }
+
+      var btnSaveHarmony = document.getElementById('btn-save-harmony');
+      if (btnSaveHarmony) {
+        btnSaveHarmony.addEventListener('click', function () {
+          var hex = valHex ? valHex.textContent : '#E02D3C';
+          var label = activeHarmony.charAt(0).toUpperCase() + activeHarmony.slice(1) + ' · ' + hex;
+          saveColorArrayAsPalette(label, currentHarmonySwatches.map(function (s) { return s.hex; }));
+        });
+      }
+
+      var btnSaveGradPalette = document.getElementById('btn-save-grad-palette');
+      if (btnSaveGradPalette) {
+        btnSaveGradPalette.addEventListener('click', function () {
+          var cols = gradientStops.map(function (s) { return s.color; });
+          saveColorArrayAsPalette('Gradient Stops (' + cols.length + ')', cols);
+        });
+      }
+
+      var btnExportPalettes = document.getElementById('btn-export-palettes');
+      if (btnExportPalettes) {
+        btnExportPalettes.addEventListener('click', function () {
+          copyTextSafe(JSON.stringify(savedPalettes, null, 2), 'Copied all saved palettes as JSON');
+        });
+      }
+
+      var btnResetPalettes = document.getElementById('btn-reset-palettes');
+      if (btnResetPalettes) {
+        btnResetPalettes.addEventListener('click', function () {
+          savedPalettes = starterPalettes.slice();
+          persistPalettes();
+          renderSavedPalettes();
+          setStatus('success', 'Restored starter ASLNS palettes.');
+        });
+      }
+
+      /* Initial Render */
+      syncAllColorUI();
+      renderGradientStudio();
+      renderSavedPalettes();
+    })();
+  </script>
+</body>
+</html>
