@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ASLNS — Emmanuel Cherian | Code × Cinema · Bot Deployment Guide</title>
+  <meta name="description" content="ASLNS Bot Deployment Guide by Emmanuel Cherian (@ft.aslns) — accurate hosting instructions for Render, Koyeb, Linux VPS, and Node Panel hosting with a local .env configuration helper." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ASLNS DESIGN TOKENS & CURATED PALETTES (DEFAULT: DARK + CRIMSON-LAB)
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.86);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.94);
+      --topbar-bg: rgba(5, 5, 7, 0.90);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --backdrop-bg: rgba(3, 3, 5, 0.88);
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.16);
+      --crimson: #D6B26E;
+      --crimson-soft: rgba(214, 178, 110, 0.14);
+      --ok: #2DD4A0;
+      --ok-soft: rgba(45, 212, 160, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --err: #FF5263;
+      --err-soft: rgba(255, 82, 99, 0.14);
+
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.92);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.95);
+      --topbar-bg: rgba(243, 240, 232, 0.92);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+      --crimson-soft: rgba(154, 116, 43, 0.13);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #B91C1C;
+      --err-soft: rgba(185, 28, 28, 0.12);
+    }
+
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.15); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.12);
+    }
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.16); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13); --crimson: #9A742B; --crimson-soft: rgba(154, 116, 43, 0.13);
+    }
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15); --crimson: #F59E0B; --crimson-soft: rgba(245, 158, 11, 0.14);
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13); --crimson: #D97706; --crimson-soft: rgba(217, 119, 6, 0.13);
+    }
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13); --crimson: #A87E32; --crimson-soft: rgba(168, 126, 50, 0.13);
+    }
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 0%, var(--accent-soft), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { color: inherit; background: none; border: none; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-grotesk { font-family: var(--f-grotesk); letter-spacing: -0.02em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
+
+    /* ==========================================================================
+       DISTINCT PRELOADER: HORIZONTAL DUAL-BEAM CIRCUIT-BUS HANDOFF
+       ========================================================================== */
+    .deploy-bus-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: #050507;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease), transform 0.5s var(--ease);
+    }
+    .deploy-bus-loader.opening {
+      opacity: 0;
+      transform: scale(1.02);
+    }
+    .deploy-bus-loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .bus-schematic {
+      width: min(86vw, 380px);
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(14, 14, 18, 0.94);
+      border: 1px solid rgba(244, 241, 234, 0.16);
+      box-shadow: 0 0 38px rgba(224, 45, 60, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bus-nodes-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #8E8B84;
+    }
+    .bus-node-pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(224, 45, 60, 0.14);
+      border: 1px solid rgba(224, 45, 60, 0.35);
+      color: var(--accent);
+    }
+    .bus-node-pill.is-target {
+      background: rgba(214, 178, 110, 0.14);
+      border-color: rgba(214, 178, 110, 0.35);
+      color: var(--crimson);
+    }
+    .bus-tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .bus-track {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(244, 241, 234, 0.12);
+      overflow: hidden;
+    }
+    .bus-beam-top {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      transition: width 0.08s linear;
+    }
+    .bus-beam-bot {
+      height: 100%;
+      width: 0%;
+      margin-left: auto;
+      background: linear-gradient(90deg, var(--crimson), var(--accent));
+      transition: width 0.08s linear;
+    }
+    .bus-footer-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-family: var(--f-mono);
+    }
+    .bus-hud-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+    .bus-pct {
+      font-family: var(--f-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #F4F1EA;
+    }
+
+    /* ==========================================================================
+       AMBIENT GLOW ORBS, NODE-HALO CURSOR AURA & SERVER-MESH CANVAS
+       ========================================================================== */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(96px);
+      opacity: 0.2;
+      transition: background-color 0.35s ease;
+    }
+    .ambient-orb-top {
+      width: 52vw;
+      height: 34vw;
+      min-width: 300px;
+      min-height: 200px;
+      top: -10%;
+      left: 16%;
+      background: var(--accent);
+      animation: deployOrbDrift 12s ease-in-out infinite;
+    }
+    .ambient-orb-bottom {
+      width: 40vw;
+      height: 40vw;
+      min-width: 240px;
+      min-height: 240px;
+      bottom: 4%;
+      right: -6%;
+      background: var(--crimson);
+      opacity: 0.14;
+      animation: deployOrbDriftAlt 15s ease-in-out infinite;
+    }
+    @keyframes deployOrbDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(22px, 16px, 0) scale(1.06); }
+    }
+    @keyframes deployOrbDriftAlt {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, -16px, 0) scale(1.04); }
+    }
+
+    /* Node-Halo Cursor Aura */
+    .node-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 68%);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+      display: grid;
+      place-items: center;
+    }
+    .node-aura::before {
+      content: '';
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent);
+      opacity: 0.55;
+    }
+    .node-aura::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      opacity: 0.7;
+    }
+    body.aura-active .node-aura { opacity: 0.92; }
+
+    #node-mesh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .tap-glow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+    .radar-ring {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 22px var(--accent-soft);
+      transform: scale(0.35);
+      opacity: 0.9;
+      animation: radarRingOut 0.65s var(--ease) forwards;
+    }
+    @keyframes radarRingOut {
+      0% { transform: scale(0.35); opacity: 0.9; }
+      100% { transform: scale(5.4); opacity: 0; }
+    }
+    .node-spark {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      pointer-events: none;
+      z-index: 455;
+      animation: nodeSparkFly 0.58s var(--ease) forwards;
+    }
+    @keyframes nodeSparkFly {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.95; }
+      100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       TOP-LEFT VERTICAL DEPLOYMENT TELEMETRY RAIL (WIDE SCREENS)
+       ========================================================================== */
+    .deploy-tl-rail {
+      position: fixed;
+      left: 14px;
+      top: calc(84px + env(safe-area-inset-top));
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 7px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.54rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .rail-host-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 2px 0;
+    }
+    .rail-host-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rail-host-dots span.is-lit {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      transform: scale(1.28);
+    }
+    @media (max-width: 1080px) {
+      .deploy-tl-rail { display: none; }
+    }
+
+    /* ==========================================================================
+       TOPBAR & OPTIONS OVERLAY
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .monogram { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: 0.16em; }
+    .route-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover { transform: translateX(10px); color: var(--accent); border-bottom-color: var(--accent); }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side {
+      padding: 26px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       MAIN HEADER, WORKFLOW BAR, MARQUEE, SCAN-SWEEP & TELEMETRY
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding-top: calc(104px + env(safe-area-inset-top));
+      padding-bottom: 76px;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .kicker {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    @keyframes deployKickerDecode {
+      0%, 100% { transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      35% { transform: translate3d(2px, -1px, 0); letter-spacing: 0.19em; }
+      75% { transform: translate3d(-2px, 1px, 0); letter-spacing: 0.14em; }
+    }
+    .kicker.is-decoding {
+      animation: deployKickerDecode 0.36s var(--ease);
+      color: var(--crimson);
+    }
+
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      transition: color 0.25s ease, letter-spacing 0.3s var(--ease), text-shadow 0.25s ease;
+    }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.72;
+      transition: width 0.34s var(--ease), background-color 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after {
+      width: 100%;
+    }
+    .interactive-heading.is-accented {
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      text-shadow: 0 0 24px var(--accent-soft);
+    }
+    .page-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.0rem, 4.6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .h-char {
+      display: inline-block;
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-5px) rotate(-2.5deg) scale(1.07);
+        color: var(--accent);
+        text-shadow: 0 5px 18px var(--accent-soft);
+      }
+    }
+    .page-sub {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    /* Live 4-Step Workflow Bar */
+    .deploy-step-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .deploy-step-chip {
+      padding: 8px 10px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
+    }
+    .deploy-step-chip.is-done {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+    .deploy-step-chip span:last-child { color: var(--accent); }
+    @media (max-width: 640px) {
+      .deploy-step-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Continuous Scrolling Marquee Strip */
+    .marquee-strip {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 9px 0;
+      margin-bottom: 16px;
+      border-radius: var(--r-md);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      animation: deployMarqueeScroll 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track span strong { color: var(--accent); }
+    .marquee-track span em { font-style: normal; color: var(--crimson); }
+    @keyframes deployMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Scan-Sweep Laser Bar */
+    .deploy-scan-bar {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      margin-bottom: 16px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .deploy-scan-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -32%;
+      width: 32%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--crimson), transparent);
+      animation: deployScanSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes deployScanSweep {
+      0% { left: -32%; }
+      100% { left: 100%; }
+    }
+
+    /* Telemetry & Quick Host Switch Row */
+    .telemetry-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .telemetry-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .telemetry-left strong { color: var(--accent); }
+    .pulse-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+    .pulse-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: deployBarBounce 1.1s ease-in-out infinite alternate;
+    }
+    .pulse-bars span:nth-child(2) { height: 100%; animation-delay: 0.16s; background: var(--crimson); }
+    .pulse-bars span:nth-child(3) { height: 65%; animation-delay: 0.32s; }
+    @keyframes deployBarBounce {
+      from { height: 28%; }
+      to { height: 100%; }
+    }
+    .telemetry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .preset-chip {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .preset-chip:hover, .preset-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Status Box */
+    .status-box {
+      padding: 14px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .status-box.is-success { border-color: var(--ok); background: var(--ok-soft); }
+    .status-box.is-warn { border-color: var(--warn); background: var(--warn-soft); }
+    .status-box.is-error { border-color: var(--err); background: var(--err-soft); }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .status-box.is-success .status-dot { background: var(--ok); }
+    .status-box.is-warn .status-dot { background: var(--warn); }
+    .status-box.is-error .status-dot { background: var(--err); }
+
+    /* ==========================================================================
+       HOSTING PLATFORM CARDS & GUIDANCE LAYOUT
+       ========================================================================== */
+    .hosts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .host-select-card {
+      padding: 18px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .host-select-card:hover {
+      transform: translateY(-2px);
+      border-style: solid;
+      border-color: var(--accent);
+    }
+    .host-select-card.active {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .host-badge {
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      width: fit-content;
+    }
+    .host-card-name {
+      font-family: var(--f-display);
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+    .host-card-sub {
+      font-size: 0.80rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .panel-card,
+    .route-card,
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .panel-card::before,
+    .route-card::before,
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .panel-card:hover::before,
+    .route-card:hover::before,
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    .panel-card {
+      padding: 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .panel-card:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .panel-title {
+      font-family: var(--f-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+    }
+    .panel-tag {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .panel-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Step-by-Step Deployment Instructions List */
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .guide-step-item {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .guide-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .guide-step-title {
+      font-family: var(--f-grotesk);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .guide-step-num {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+    .guide-step-copy {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .cmd-block {
+      margin-top: 4px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+    .cmd-block code {
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .host-note-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--crimson);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .host-note-banner strong { color: var(--ink); }
+
+    /* Local .env & Config Helper */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-label {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-label a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .text-input, .select-input, .code-textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.80rem;
+      outline: none;
+    }
+    .code-textarea {
+      min-height: 132px;
+      resize: vertical;
+      line-height: 1.55;
+      background: var(--bg);
+    }
+    .text-input:focus, .select-input:focus, .code-textarea:focus { border-color: var(--accent); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .copy-mini-btn {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .copy-mini-btn:hover {
+      background: var(--accent);
+      color: #050507;
+    }
+
+    /* Pre-Launch Readiness Checklist */
+    .checklist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, filter 0.2s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-accent {
+      background: var(--accent);
+      color: #050507;
+    }
+    [data-theme="light"] .btn-accent { color: #FFFDF9; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+    /* Route Links Row */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .route-card {
+      padding: 20px 22px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .route-card:hover {
+      transform: translateY(-3px);
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .route-path {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .route-name {
+      font-family: var(--f-display);
+      font-size: 1.16rem;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 9900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (hover: none), (pointer: coarse) {
+      .node-aura { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deploy-bus-loader, .bus-beam-top, .bus-beam-bot,
+      .ambient-orb-top, .ambient-orb-bottom, .node-aura, .radar-ring,
+      .node-spark, .pulse-bars span, .marquee-track, .deploy-scan-bar::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .topbar .swatch-bar { display: none; }
+      .options-shell { grid-template-columns: 1fr; }
+      .hosts-grid { grid-template-columns: repeat(2, 1fr); }
+      .routes-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      main { padding-top: calc(92px + env(safe-area-inset-top)); }
+      .panel-card, .route-card { padding: 20px; }
+    }
+    @media (max-width: 520px) {
+      .hosts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Horizontal Dual-Beam Circuit-Bus Preloader -->
+  <div id="deploy-bus-loader" class="deploy-bus-loader" title="Click or tap to skip">
+    <div class="bus-schematic">
+      <div class="bus-nodes-row">
+        <span class="bus-node-pill">SESSION_ID</span>
+        <span>&harr;</span>
+        <span class="bus-node-pill is-target">HOST NODE</span>
+      </div>
+      <div class="bus-tracks">
+        <div class="bus-track"><div id="bus-beam-top" class="bus-beam-top"></div></div>
+        <div class="bus-track"><div id="bus-beam-bot" class="bus-beam-bot"></div></div>
+      </div>
+      <div class="bus-footer-row">
+        <span class="bus-hud-label">DEPLOY NODE // MATRIX</span>
+        <span id="bus-pct" class="bus-pct">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Left Vertical Deployment Telemetry Rail -->
+  <aside class="deploy-tl-rail" aria-hidden="true">
+    <span>NODE</span>
+    <div class="rail-host-dots">
+      <span id="rail-host-render" class="is-lit"></span>
+      <span id="rail-host-koyeb"></span>
+      <span id="rail-host-vps"></span>
+      <span id="rail-host-panel"></span>
+    </div>
+    <span>HOST</span>
+  </aside>
+
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-bottom"></div>
+  </div>
+  <canvas id="node-mesh-canvas" aria-hidden="true"></canvas>
+  <div id="node-aura" class="node-aura" aria-hidden="true"></div>
+  <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="monogram">ASLNS</a>
+        <span class="route-pill">DEPLOY GUIDE</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer">Projects</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer">Who</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <button id="options-btn" class="options-btn" aria-label="Open Options Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">Who</span></a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">06</span><span class="opt-label">Connect</span></a>
+      </nav>
+
+      <div class="options-side">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="https://www.aslns.online/our-space" target="_top" rel="noopener noreferrer" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;">Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <div>
+          <div id="deploy-kicker" class="kicker" data-base="ASLNS.ONLINE / SESSION / DEPLOY" data-alt="RENDER · KOYEB · LINUX VPS · NODE PANEL">ASLNS.ONLINE / SESSION / DEPLOY</div>
+          <h1 id="hero-h1" class="page-h1 interactive-heading" data-kicker="deploy-kicker">Bot Deployment <span class="f-serif" style="color:var(--accent);">Guide</span>.</h1>
+          <p class="page-sub">Step-by-step hosting instructions for Render, Koyeb, Linux VPS, and Node Panel hosts—paired with a local <code>.env</code> configuration helper.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="btn btn-accent">Generate Session ID ↗</a>
+          <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="btn btn-outline">&larr; Homepage</a>
+        </div>
+      </section>
+
+      <!-- Live 4-Step Deployment Readiness Bar -->
+      <div class="deploy-step-bar" aria-label="Deployment Preparation Progress">
+        <div id="step-chip-session" class="deploy-step-chip">
+          <span>01 SESSION ID</span>
+          <span id="step-val-session">NEEDED</span>
+        </div>
+        <div id="step-chip-host" class="deploy-step-chip is-done">
+          <span>02 HOST TARGET</span>
+          <span id="step-val-host">RENDER</span>
+        </div>
+        <div id="step-chip-env" class="deploy-step-chip">
+          <span>03 ENV CONFIG</span>
+          <span id="step-val-env">DRAFT</span>
+        </div>
+        <div id="step-chip-launch" class="deploy-step-chip">
+          <span>04 CHECKLIST</span>
+          <span id="step-val-launch">0 / 4</span>
+        </div>
+      </div>
+
+      <!-- Continuous Scrolling Marquee Strip -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span><strong>RENDER</strong> &bull; <strong>KOYEB</strong> &bull; <strong>LINUX VPS (PM2)</strong> &bull; <strong>NODE PANEL HOSTING</strong> &bull; <em>LOCAL .ENV HELPER · NO CREDENTIAL STORAGE</em> &bull;</span>
+          <span><strong>RENDER</strong> &bull; <strong>KOYEB</strong> &bull; <strong>LINUX VPS (PM2)</strong> &bull; <strong>NODE PANEL HOSTING</strong> &bull; <em>LOCAL .ENV HELPER · NO CREDENTIAL STORAGE</em> &bull;</span>
+        </div>
+      </div>
+
+      <!-- Scan-Sweep Laser Bar -->
+      <div class="deploy-scan-bar" aria-hidden="true"></div>
+
+      <!-- Telemetry & Quick Host Selector Row -->
+      <div class="telemetry-row" aria-label="Deployment Telemetry and Quick Host Switch">
+        <div class="telemetry-left">
+          <span class="pulse-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>TARGET: <strong id="active-host-readout">RENDER</strong></span>
+          <span>&middot;</span>
+          <span>KL TIME <strong id="ist-clock">--:--</strong></span>
+        </div>
+        <div class="telemetry-actions">
+          <button type="button" class="preset-chip active" data-host-tab="render">Render</button>
+          <button type="button" class="preset-chip" data-host-tab="koyeb">Koyeb</button>
+          <button type="button" class="preset-chip" data-host-tab="vps">Linux VPS</button>
+          <button type="button" class="preset-chip" data-host-tab="panel">Node Panel</button>
+          <button id="btn-deploy-burst" type="button" class="preset-chip">✦ Pulse FX</button>
+          <button id="btn-reset-helper" type="button" class="preset-chip">Reset Helper</button>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-box" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Choose a hosting platform below to inspect setup steps, or build your .env variables locally. Nothing is uploaded or deployed from this page.</span>
+      </div>
+
+      <!-- Hosting Options Selector Cards -->
+      <section aria-label="Supported Hosting Platforms" class="hosts-grid">
+        <button type="button" class="host-select-card active" data-host-card="render">
+          <span class="host-badge">01 // CLOUD SERVICE</span>
+          <div>
+            <div class="host-card-name">Render</div>
+            <p class="host-card-sub">GitHub auto-deploy as a Web Service or Background Worker with environment variables.</p>
+          </div>
+          <span class="f-mono" style="font-size:0.68rem;font-weight:700;color:var(--accent);">View Render Steps &rarr;</span>
+        </button>
+
+        <button type="button" class="host-select-card" data-host-card="koyeb">
+          <span class="host-badge">02 // EDGE CONTAINER</span>
+          <div>
+            <div class="host-card-name">Koyeb</div>
+            <p class="host-card-sub">Deploy directly from GitHub or Docker with regional instances and env secrets.</p>
+          </div>
+          <span class="f-mono" style="font-size:0.68rem;font-weight:700;color:var(--accent);">View Koyeb Steps &rarr;</span>
+        </button>
+
+        <button type="button" class="host-select-card" data-host-card="vps">
+          <span class="host-badge">03 // PERSISTENT SSH</span>
+          <div>
+            <div class="host-card-name">Linux VPS</div>
+            <p class="host-card-sub">Ubuntu/Debian server running Node.js LTS with PM2 or systemd process supervision.</p>
+          </div>
+          <span class="f-mono" style="font-size:0.68rem;font-weight:700;color:var(--accent);">View VPS Steps &rarr;</span>
+        </button>
+
+        <button type="button" class="host-select-card" data-host-card="panel">
+          <span class="host-badge">04 // MANAGED PANEL</span>
+          <div>
+            <div class="host-card-name">Panel Hosting</div>
+            <p class="host-card-sub">Pterodactyl or Node.js control panels using file upload, startup command, and .env.</p>
+          </div>
+          <span class="f-mono" style="font-size:0.68rem;font-weight:700;color:var(--accent);">View Panel Steps &rarr;</span>
+        </button>
+      </section>
+
+      <!-- Main Two-Column Guide & Local .env Setup Helper -->
+      <section aria-label="Deployment Instructions and Local Config Helper" class="studio-grid">
+        <!-- Left Card: Active Platform Guide -->
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 id="guide-panel-title" class="panel-title">Deploy on Render</h2>
+              <span id="guide-panel-tag" class="panel-tag">HOST // RENDER</span>
+            </div>
+            <p id="guide-panel-desc" class="panel-desc">Connect your bot repository to Render, add your Session ID in Environment Variables, and start the Node.js runtime.</p>
+
+            <div id="guide-steps-container" class="guide-steps"></div>
+
+            <div id="guide-host-note" class="host-note-banner"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="btn-open-host-docs" href="https://render.com" target="_top" rel="noopener noreferrer" class="btn btn-accent" style="flex:1;">Open Render Dashboard ↗</a>
+            <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="btn btn-outline">Get Session ID ↗</a>
+          </div>
+        </article>
+
+        <!-- Right Card: Local .env Configuration Helper & Readiness Checklist -->
+        <article class="panel-card">
+          <div>
+            <div class="panel-head">
+              <h2 class="panel-title">Local .env &amp; Setup Helper</h2>
+              <span class="panel-tag">02 // LOCAL ONLY</span>
+            </div>
+            <p class="panel-desc">Format your <code>.env</code> variables locally before pasting them into your host's environment settings or server file. Nothing is transmitted or saved.</p>
+
+            <div class="controls-stack">
+              <div class="field-group">
+                <label for="env-session-id" class="field-label">
+                  <span>SESSION_ID (REQUIRED)</span>
+                  <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Generate on /session ↗</a>
+                </label>
+                <input id="env-session-id" type="text" autocomplete="off" placeholder="Paste your generated SESSION_ID string here" class="text-input" />
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="env-prefix" class="field-label">PREFIX</label>
+                  <input id="env-prefix" type="text" maxlength="5" value="." placeholder="." class="text-input" />
+                </div>
+                <div class="field-group">
+                  <label for="env-mode" class="field-label">BOT MODE</label>
+                  <select id="env-mode" class="select-input">
+                    <option value="public" selected>public</option>
+                    <option value="private">private</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="env-owner" class="field-label">OWNER_NUMBER (OPTIONAL)</label>
+                  <input id="env-owner" type="tel" inputmode="numeric" placeholder="e.g. 918848060663" class="text-input" />
+                </div>
+                <div class="field-group">
+                  <label for="env-port" class="field-label">PORT (WEB SERVICE)</label>
+                  <input id="env-port" type="number" min="1" max="65535" value="3000" class="text-input" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">
+                  <span>GENERATED .ENV PREVIEW</span>
+                  <button id="btn-copy-env" type="button" class="copy-mini-btn">Copy .env</button>
+                </div>
+                <textarea id="env-output-area" class="code-textarea" readonly aria-label="Generated .env file content"></textarea>
+              </div>
+
+              <div>
+                <div class="field-label" style="margin-bottom:6px;">PRE-LAUNCH CHECKLIST (SELF-VERIFIED)</div>
+                <div class="checklist-stack">
+                  <label class="check-item" for="chk-step-1">
+                    <input id="chk-step-1" type="checkbox" class="deploy-chk" />
+                    <span>Generated a fresh <code>SESSION_ID</code> on <code>/session</code> and verified the linked device is active.</span>
+                  </label>
+                  <label class="check-item" for="chk-step-2">
+                    <input id="chk-step-2" type="checkbox" class="deploy-chk" />
+                    <span>Prepared the bot repository or archive with valid <code>package.json</code> dependencies.</span>
+                  </label>
+                  <label class="check-item" for="chk-step-3">
+                    <input id="chk-step-3" type="checkbox" class="deploy-chk" />
+                    <span>Added <code>SESSION_ID</code> and required variables inside the hosting provider's environment settings.</span>
+                  </label>
+                  <label class="check-item" for="chk-step-4">
+                    <input id="chk-step-4" type="checkbox" class="deploy-chk" />
+                    <span>Started the service on the host and inspected the runtime logs for a clean connection.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button id="btn-download-env" type="button" class="btn btn-accent">Download .env</button>
+            <button id="btn-clear-env" type="button" class="btn btn-outline">Clear Inputs</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- External ASLNS Routes -->
+      <section aria-label="Related ASLNS Routes" class="routes-grid">
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/session</div>
+            <h2 class="route-name">Session Studio</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/tools</div>
+            <h2 class="route-name">Tools Suite</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online</div>
+            <h2 class="route-name">Homepage</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </div>
+      <div class="f-mono" style="font-size:0.72rem;color:var(--muted);">
+        &copy; 2026 Emmanuel Cherian (ASLNS) &middot; Kerala, India
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(function () { showToast(successMsg || 'Copied to clipboard'); })
+            .catch(function () { fallbackCopy(text, successMsg); });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Copied to clipboard');
+        } catch (e) {
+          setStatus('error', 'Clipboard copy blocked — select and copy the text manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* 1. Horizontal Dual-Beam Circuit-Bus Preloader */
+      var busLoader = document.getElementById('deploy-bus-loader');
+      var busTop = document.getElementById('bus-beam-top');
+      var busBot = document.getElementById('bus-beam-bot');
+      var busPct = document.getElementById('bus-pct');
+      var busDone = false;
+      var busTimer = null;
+
+      function setBusPct(v) {
+        var c = Math.min(100, Math.max(0, Math.round(v)));
+        if (busPct) busPct.textContent = String(c).padStart(2, '0') + '%';
+        if (busTop) busTop.style.width = c + '%';
+        if (busBot) busBot.style.width = c + '%';
+      }
+
+      function dismissBusLoader() {
+        if (busDone) return;
+        busDone = true;
+        clearTimeout(busTimer);
+        setBusPct(100);
+        if (!busLoader) return;
+        busLoader.classList.add('opening');
+        setTimeout(function () {
+          if (busLoader) busLoader.classList.add('done');
+        }, 420);
+        setTimeout(function () {
+          if (busLoader && busLoader.parentNode) busLoader.style.display = 'none';
+        }, 880);
+      }
+
+      if (busLoader) {
+        busLoader.addEventListener('click', dismissBusLoader);
+        busLoader.addEventListener('touchstart', dismissBusLoader, { passive: true });
+      }
+      window.addEventListener('wheel', dismissBusLoader, { once: true, passive: true });
+      window.addEventListener('keydown', dismissBusLoader, { once: true });
+      busTimer = setTimeout(dismissBusLoader, 980);
+
+      var busStart = performance.now();
+      (function stepBus(now) {
+        if (busDone) return;
+        var p = Math.min(100, ((now - busStart) / 480) * 100);
+        setBusPct(p);
+        if (p >= 100) dismissBusLoader();
+        else requestAnimationFrame(stepBus);
+      })(busStart);
+
+      /* 2. Theme & Accent Persistence (Stores only UI theme/accent preferences) */
+      var icSun = document.getElementById('ic-sun');
+      var icMoon = document.getElementById('ic-moon');
+      var metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (icSun) icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        if (icMoon) icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+      }
+
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.classList.toggle('active', s.dataset.acc === acc);
+        });
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+      }
+
+      try {
+        var st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        var sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var optThemeBtn = document.getElementById('opt-theme-btn');
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      if (optThemeBtn) optThemeBtn.addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () {
+          applyAccent(s.dataset.acc);
+          showToast('Palette: ' + s.title);
+        });
+      });
+
+      /* 3. Options Overlay */
+      var optionsBtn = document.getElementById('options-btn');
+      var optionsOverlay = document.getElementById('options-overlay');
+      function setOptionsOpen(open) {
+        if (!optionsBtn || !optionsOverlay) return;
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('scroll-locked', open);
+      }
+      if (optionsBtn) {
+        optionsBtn.addEventListener('click', function () {
+          setOptionsOpen(!optionsOverlay.classList.contains('open'));
+        });
+      }
+      if (optionsOverlay) {
+        optionsOverlay.addEventListener('click', function (e) {
+          if (e.target === optionsOverlay) setOptionsOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOptionsOpen(false);
+      });
+
+      /* 4. Live Kerala (IST) Clock */
+      var istClock = document.getElementById('ist-clock');
+      function updateClock() {
+        if (!istClock) return;
+        try {
+          var fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          istClock.textContent = fmt.format(new Date());
+        } catch (e) {
+          istClock.textContent = 'LIVE';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* 5. Node-Halo Cursor Aura, Radar Ring Tap & Server-Mesh Canvas */
+      var nodeAura = document.getElementById('node-aura');
+      var tapLayer = document.getElementById('tap-glow-layer');
+      var targetX = window.innerWidth * 0.5;
+      var targetY = window.innerHeight * 0.25;
+      var curX = targetX;
+      var curY = targetY;
+      var auraRaf = null;
+
+      function stepNodeAura() {
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        if (nodeAura) {
+          nodeAura.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+        }
+        if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+          auraRaf = requestAnimationFrame(stepNodeAura);
+        } else {
+          auraRaf = null;
+        }
+      }
+
+      if (isFinePointer && !prefersReduced && nodeAura) {
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          document.body.classList.add('aura-active');
+          if (!auraRaf) auraRaf = requestAnimationFrame(stepNodeAura);
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', function () {
+          document.body.classList.remove('aura-active');
+        });
+      }
+
+      function spawnRadarPulse(px, py) {
+        if (!tapLayer || prefersReduced) return;
+        var ring = document.createElement('span');
+        ring.className = 'radar-ring';
+        ring.style.left = px + 'px';
+        ring.style.top = py + 'px';
+        tapLayer.appendChild(ring);
+        ring.addEventListener('animationend', function () { ring.remove(); }, { once: true });
+
+        var sparks = 7;
+        for (var i = 0; i < sparks; i++) {
+          var ang = (Math.PI * 2 * i) / sparks + (Math.random() - 0.5) * 0.25;
+          var dist = 24 + Math.random() * 28;
+          var sp = document.createElement('span');
+          sp.className = 'node-spark';
+          sp.style.left = px + 'px';
+          sp.style.top = py + 'px';
+          sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+          sp.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+          tapLayer.appendChild(sp);
+          sp.addEventListener('animationend', function () { sp.remove(); }, { once: true });
+        }
+      }
+
+      var meshCanvas = document.getElementById('node-mesh-canvas');
+      var meshCtx = meshCanvas ? meshCanvas.getContext('2d') : null;
+      var isCompact = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+      var cW = window.innerWidth;
+      var cH = window.innerHeight;
+      var lastCW = cW;
+      var lastCH = cH;
+      var meshNodes = [];
+      var meshBursts = [];
+      var mTime = 0;
+
+      function getDeployPalette() {
+        var st = getComputedStyle(document.documentElement);
+        return {
+          accent: st.getPropertyValue('--accent').trim() || '#E02D3C',
+          crimson: st.getPropertyValue('--crimson').trim() || '#D6B26E',
+          ink: st.getPropertyValue('--ink').trim() || '#F4F1EA'
+        };
+      }
+
+      function sizeMeshCanvas() {
+        if (!meshCanvas || !meshCtx) return;
+        cW = window.innerWidth;
+        cH = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.75);
+        meshCanvas.width = Math.max(1, Math.floor(cW * dpr));
+        meshCanvas.height = Math.max(1, Math.floor(cH * dpr));
+        meshCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initMeshNodes() {
+        meshNodes.length = 0;
+        var count = isCompact ? 18 : 44;
+        for (var i = 0; i < count; i++) {
+          meshNodes.push({
+            x: Math.random() * cW,
+            y: Math.random() * cH,
+            vx: (Math.random() - 0.5) * 0.68,
+            vy: (Math.random() - 0.5) * 0.68,
+            r: 1.8 + Math.random() * 1.8,
+            tone: i % 4 === 0 ? 'crimson' : (i % 2 === 0 ? 'accent' : 'ink')
+          });
+        }
+      }
+
+      function addMeshBurst(bx, by, amt) {
+        if (prefersReduced) return;
+        var total = amt || 14;
+        var cap = isCompact ? 38 : 96;
+        for (var i = 0; i < total; i++) {
+          if (meshBursts.length >= cap) meshBursts.shift();
+          var ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.3;
+          var spd = 2.0 + Math.random() * 4.0;
+          meshBursts.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.015,
+            tone: i % 3 === 0 ? 'crimson' : 'accent'
+          });
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          curX = e.clientX;
+          curY = e.clientY;
+          spawnRadarPulse(e.clientX, e.clientY);
+          addMeshBurst(e.clientX, e.clientY, isCompact ? 10 : 16);
+        }
+      }, { passive: true });
+
+      if (meshCanvas && meshCtx) {
+        sizeMeshCanvas();
+        initMeshNodes();
+
+        window.addEventListener('resize', function () {
+          var dw = Math.abs(window.innerWidth - lastCW);
+          var dh = Math.abs(window.innerHeight - lastCH);
+          if (dw < 2 && dh < 140) return;
+          lastCW = window.innerWidth;
+          lastCH = window.innerHeight;
+          sizeMeshCanvas();
+          initMeshNodes();
+        });
+
+        (function stepMeshCanvas() {
+          requestAnimationFrame(stepMeshCanvas);
+          if (document.hidden) return;
+          mTime += 0.014;
+          var pal = getDeployPalette();
+          meshCtx.clearRect(0, 0, cW, cH);
+
+          var linkDist = isCompact ? 0 : 108;
+          for (var i = 0; i < meshNodes.length; i++) {
+            var n = meshNodes[i];
+            var flow = Math.sin(n.x * 0.003 + mTime) + Math.cos(n.y * 0.003 - mTime * 0.8);
+            n.vx += Math.cos(flow) * 0.032;
+            n.vy += Math.sin(flow) * 0.032;
+
+            var dx = n.x - curX;
+            var dy = n.y - curY;
+            var d = Math.hypot(dx, dy);
+            if (d < 150 && d > 1) {
+              var force = (150 - d) / 150;
+              n.vx += (-dy / d) * force * 0.28 + (dx / d) * force * 0.06;
+              n.vy += (dx / d) * force * 0.28 + (dy / d) * force * 0.06;
+            }
+
+            n.vx *= 0.96;
+            n.vy *= 0.96;
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < -12) n.x = cW + 12;
+            if (n.x > cW + 12) n.x = -12;
+            if (n.y < -12) n.y = cH + 12;
+            if (n.y > cH + 12) n.y = -12;
+
+            if (linkDist > 0) {
+              for (var j = i - 1; j >= Math.max(0, i - 8); j--) {
+                var o = meshNodes[j];
+                var pd = Math.hypot(n.x - o.x, n.y - o.y);
+                if (pd < linkDist) {
+                  meshCtx.beginPath();
+                  meshCtx.moveTo(n.x, n.y);
+                  meshCtx.lineTo(o.x, o.y);
+                  meshCtx.strokeStyle = pal.accent;
+                  meshCtx.lineWidth = 0.65;
+                  meshCtx.globalAlpha = (1 - pd / linkDist) * 0.16;
+                  meshCtx.stroke();
+                }
+              }
+            }
+
+            meshCtx.globalAlpha = 0.62;
+            meshCtx.fillStyle = n.tone === 'crimson' ? pal.crimson : (n.tone === 'accent' ? pal.accent : pal.ink);
+            meshCtx.beginPath();
+            meshCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            meshCtx.fill();
+          }
+
+          for (var bIdx = meshBursts.length - 1; bIdx >= 0; bIdx--) {
+            var bp = meshBursts[bIdx];
+            bp.vx *= 0.95;
+            bp.vy *= 0.95;
+            bp.x += bp.vx;
+            bp.y += bp.vy;
+            bp.life -= bp.decay;
+            if (bp.life <= 0) {
+              meshBursts.splice(bIdx, 1);
+              continue;
+            }
+            meshCtx.globalAlpha = Math.max(0, bp.life * 0.85);
+            meshCtx.fillStyle = bp.tone === 'crimson' ? pal.crimson : pal.accent;
+            meshCtx.beginPath();
+            meshCtx.arc(bp.x, bp.y, 2.2 * bp.life, 0, Math.PI * 2);
+            meshCtx.fill();
+          }
+          meshCtx.globalAlpha = 1;
+        })();
+      }
+
+      var pulseFxBtn = document.getElementById('btn-deploy-burst');
+      if (pulseFxBtn) {
+        pulseFxBtn.addEventListener('click', function (e) {
+          var rect = pulseFxBtn.getBoundingClientRect();
+          var cx = (e && typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (rect.left + rect.width * 0.5);
+          var cy = (e && typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (rect.top + rect.height * 0.5);
+          spawnRadarPulse(cx, cy);
+          addMeshBurst(cx, cy, 22);
+          showToast('✦ Deploy Node FX pulse triggered');
+        });
+      }
+
+      /* 6. Reactive Pointer Glow on Cards & Buttons */
+      document.querySelectorAll('.panel-card, .host-select-card, .route-card, .btn').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          el.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+          el.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+        }, { passive: true });
+      });
+
+      /* 7. Interactive Heading Character Hover & Kicker Decode */
+      document.querySelectorAll('.interactive-heading').forEach(function (h) {
+        if (isFinePointer && !prefersReduced) {
+          var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+          var textNodes = [];
+          var currentNode;
+          while ((currentNode = walker.nextNode())) {
+            if (currentNode.nodeValue && currentNode.nodeValue.trim().length > 0) {
+              textNodes.push(currentNode);
+            }
+          }
+          textNodes.forEach(function (tn) {
+            var frag = document.createDocumentFragment();
+            var parts = tn.nodeValue.split(/(\s+)/);
+            parts.forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                var wordWrap = document.createElement('span');
+                wordWrap.style.display = 'inline-block';
+                wordWrap.style.whiteSpace = 'nowrap';
+                part.split('').forEach(function (ch) {
+                  var chSpan = document.createElement('span');
+                  chSpan.className = 'h-char';
+                  chSpan.textContent = ch;
+                  wordWrap.appendChild(chSpan);
+                });
+                frag.appendChild(wordWrap);
+              }
+            });
+            if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+          });
+        }
+
+        h.addEventListener('click', function (e) {
+          var on = h.classList.toggle('is-accented');
+          var kid = h.dataset.kicker;
+          if (kid) {
+            var kel = document.getElementById(kid);
+            if (kel) {
+              kel.classList.remove('is-decoding');
+              void kel.offsetWidth;
+              kel.classList.add('is-decoding');
+              kel.textContent = on ? (kel.dataset.alt || kel.textContent) : (kel.dataset.base || kel.textContent);
+              setTimeout(function () { kel.classList.remove('is-decoding'); }, 380);
+            }
+          }
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            spawnRadarPulse(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      var kickerElAuto = document.getElementById('deploy-kicker');
+      var h1Auto = document.getElementById('hero-h1');
+      if (kickerElAuto && !prefersReduced) {
+        setInterval(function () {
+          if (document.hidden || (h1Auto && h1Auto.classList.contains('is-accented'))) return;
+          var isAlt = kickerElAuto.textContent === kickerElAuto.dataset.alt;
+          kickerElAuto.classList.remove('is-decoding');
+          void kickerElAuto.offsetWidth;
+          kickerElAuto.classList.add('is-decoding');
+          kickerElAuto.textContent = isAlt
+            ? (kickerElAuto.dataset.base || 'ASLNS.ONLINE / SESSION / DEPLOY')
+            : (kickerElAuto.dataset.alt || 'RENDER · KOYEB · LINUX VPS · NODE PANEL');
+          setTimeout(function () { kickerElAuto.classList.remove('is-decoding'); }, 380);
+        }, 5400);
+      }
+
+      /* 8. Grounded Hosting Platform Guides (Render, Koyeb, Linux VPS, Panel Hosting) */
+      var HOST_GUIDES = {
+        render: {
+          label: 'RENDER',
+          title: 'Deploy on Render',
+          tag: 'HOST // RENDER',
+          desc: 'Connect your bot repository to Render, configure your build/start commands and SESSION_ID environment variable, and deploy.',
+          docsUrl: 'https://render.com',
+          docsLabel: 'Open Render Dashboard ↗',
+          note: '<strong>Render Tip:</strong> Free Web Services spin down after 15 minutes of inactivity and require binding to <code>process.env.PORT</code>. For always-on background bots without HTTP endpoints, use a Render Background Worker or keep-alive health route.',
+          steps: [
+            {
+              num: 'STEP 01',
+              title: 'Generate Your Session ID First',
+              copy: 'Open ASLNS Session Studio in a new tab, link your WhatsApp account via QR or pairing code, and copy your generated SESSION_ID string.'
+            },
+            {
+              num: 'STEP 02',
+              title: 'Create a New Service on Render',
+              copy: 'Sign in to Render, select New + → Web Service (or Background Worker), and connect your bot GitHub repository.'
+            },
+            {
+              num: 'STEP 03',
+              title: 'Set Build & Start Commands',
+              copy: 'Select the Node runtime and configure standard dependency installation and startup commands:',
+              cmd: 'npm install && npm start'
+            },
+            {
+              num: 'STEP 04',
+              title: 'Add Environment Variables & Deploy',
+              copy: 'Under Environment → Environment Variables, add SESSION_ID (and optional PREFIX, OWNER_NUMBER, MODE, PORT), then trigger Deploy and inspect the runtime logs.'
+            }
+          ]
+        },
+        koyeb: {
+          label: 'KOYEB',
+          title: 'Deploy on Koyeb',
+          tag: 'HOST // KOYEB',
+          desc: 'Deploy your bot from GitHub or a container registry on Koyeb with regional edge instances and environment secrets.',
+          docsUrl: 'https://www.koyeb.com',
+          docsLabel: 'Open Koyeb Console ↗',
+          note: '<strong>Koyeb Tip:</strong> If deploying as a Web Service on Koyeb, ensure your bot server listens on the configured <code>PORT</code> (default <code>8000</code> or <code>3000</code>) so health checks pass cleanly.',
+          steps: [
+            {
+              num: 'STEP 01',
+              title: 'Generate & Copy Your SESSION_ID',
+              copy: 'Create your active WhatsApp session credentials on /session and keep the SESSION_ID string ready.'
+            },
+            {
+              num: 'STEP 02',
+              title: 'Create a New Service in Koyeb',
+              copy: 'Open the Koyeb Control Panel, click Create Service, choose GitHub (or Docker), and pick your bot repository and branch.'
+            },
+            {
+              num: 'STEP 03',
+              title: 'Configure Buildpack / Run Command',
+              copy: 'Use Node.js buildpack defaults or specify your build and run commands explicitly:',
+              cmd: 'npm install && npm start'
+            },
+            {
+              num: 'STEP 04',
+              title: 'Set Environment Variables & Region',
+              copy: 'Add SESSION_ID and any custom bot variables under Environment Variables, select an instance region close to your users, and click Deploy.'
+            }
+          ]
+        },
+        vps: {
+          label: 'LINUX VPS',
+          title: 'Deploy on a Linux VPS',
+          tag: 'HOST // UBUNTU / DEBIAN',
+          desc: 'Self-host your bot 24/7 on an Ubuntu or Debian VPS using Node.js LTS, a local .env file, and PM2 process supervision.',
+          docsUrl: 'https://pm2.keymetrics.io/docs/usage/quick-start/',
+          docsLabel: 'PM2 Process Docs ↗',
+          note: '<strong>VPS Tip:</strong> Always store <code>SESSION_ID</code> inside a restricted <code>.env</code> file (<code>chmod 600 .env</code>) rather than committing secrets into Git.',
+          steps: [
+            {
+              num: 'STEP 01',
+              title: 'Connect via SSH & Install Node.js LTS + Git',
+              copy: 'Log into your Ubuntu/Debian server and install Node.js (v18+ or v20 LTS), Git, and PM2 globally:',
+              cmd: 'sudo apt update && sudo apt install -y git curl && sudo npm install -g pm2'
+            },
+            {
+              num: 'STEP 02',
+              title: 'Clone Your Bot Repository & Install Packages',
+              copy: 'Clone your bot repository onto the server and install its Node dependencies:',
+              cmd: 'git clone <YOUR_BOT_REPO_URL> bot && cd bot && npm install'
+            },
+            {
+              num: 'STEP 03',
+              title: 'Create Your .env Configuration File',
+              copy: 'Use the Local .env Helper on the right to generate your .env file, then write it into the bot directory:',
+              cmd: 'nano .env'
+            },
+            {
+              num: 'STEP 04',
+              title: 'Start & Persist with PM2',
+              copy: 'Launch the bot under PM2 so it restarts automatically on crashes or server reboots:',
+              cmd: 'pm2 start index.js --name aslns-bot && pm2 save && pm2 logs aslns-bot'
+            }
+          ]
+        },
+        panel: {
+          label: 'NODE PANEL',
+          title: 'Deploy on Node Panel Hosting',
+          tag: 'HOST // PTERODACTYL / PANEL',
+          desc: 'Run your bot on Pterodactyl or managed Node.js control panels using archive upload or Git pull and panel startup variables.',
+          docsUrl: 'https://www.aslns.online/session',
+          docsLabel: 'Generate Session ID ↗',
+          note: '<strong>Panel Tip:</strong> Select Node.js 18 or Node.js 20 in your panel Startup / Docker Image selector so modern WhatsApp socket dependencies install without native build errors.',
+          steps: [
+            {
+              num: 'STEP 01',
+              title: 'Upload Bot Files or Configure Git Pull',
+              copy: 'In your panel File Manager, upload your bot source archive and unarchive it into the root container directory (or set your Git repo URL in Startup settings).'
+            },
+            {
+              num: 'STEP 02',
+              title: 'Verify Node.js Runtime & Startup File',
+              copy: 'Open the Startup tab, choose Node.js 18/20, and confirm the main startup entry file matches your repository (typically index.js or main.js):',
+              cmd: 'node index.js'
+            },
+            {
+              num: 'STEP 03',
+              title: 'Add .env or Panel Environment Variables',
+              copy: 'Paste your generated .env file into the File Manager root (or fill in the panel Startup variable fields including SESSION_ID).'
+            },
+            {
+              num: 'STEP 04',
+              title: 'Start Server & Monitor Console Logs',
+              copy: 'Click Start in the Console tab. Wait for npm packages to finish installing and verify that your WhatsApp session connects cleanly.'
+            }
+          ]
+        }
+      };
+
+      var activeHost = 'render';
+      var statusBanner = document.getElementById('status-banner');
+      var statusText = document.getElementById('status-text');
+
+      function setStatus(state, msg) {
+        if (!statusBanner || !statusText) return;
+        statusBanner.classList.remove('is-success', 'is-warn', 'is-error');
+        if (state) statusBanner.classList.add('is-' + state);
+        statusText.textContent = msg;
+      }
+
+      function renderHostGuide(hostKey) {
+        var guide = HOST_GUIDES[hostKey] || HOST_GUIDES.render;
+        activeHost = hostKey in HOST_GUIDES ? hostKey : 'render';
+
+        document.querySelectorAll('.host-select-card').forEach(function (card) {
+          card.classList.toggle('active', card.dataset.hostCard === activeHost);
+        });
+        document.querySelectorAll('.preset-chip[data-host-tab]').forEach(function (chip) {
+          chip.classList.toggle('active', chip.dataset.hostTab === activeHost);
+        });
+
+        ['render', 'koyeb', 'vps', 'panel'].forEach(function (k) {
+          var dot = document.getElementById('rail-host-' + k);
+          if (dot) dot.classList.toggle('is-lit', k === activeHost);
+        });
+
+        var hostReadout = document.getElementById('active-host-readout');
+        var stepHostVal = document.getElementById('step-val-host');
+        if (hostReadout) hostReadout.textContent = guide.label;
+        if (stepHostVal) stepHostVal.textContent = guide.label;
+
+        var titleEl = document.getElementById('guide-panel-title');
+        var tagEl = document.getElementById('guide-panel-tag');
+        var descEl = document.getElementById('guide-panel-desc');
+        var stepsEl = document.getElementById('guide-steps-container');
+        var noteEl = document.getElementById('guide-host-note');
+        var docsBtn = document.getElementById('btn-open-host-docs');
+
+        if (titleEl) titleEl.textContent = guide.title;
+        if (tagEl) tagEl.textContent = guide.tag;
+        if (descEl) descEl.textContent = guide.desc;
+        if (noteEl) noteEl.innerHTML = guide.note;
+        if (docsBtn) {
+          docsBtn.href = guide.docsUrl;
+          docsBtn.textContent = guide.docsLabel;
+        }
+
+        if (stepsEl) {
+          stepsEl.innerHTML = '';
+          guide.steps.forEach(function (st) {
+            var item = document.createElement('div');
+            item.className = 'guide-step-item';
+
+            var head = document.createElement('div');
+            head.className = 'guide-step-head';
+            var tSpan = document.createElement('span');
+            tSpan.className = 'guide-step-title';
+            tSpan.textContent = st.title;
+            var nSpan = document.createElement('span');
+            nSpan.className = 'guide-step-num';
+            nSpan.textContent = st.num;
+            head.appendChild(tSpan);
+            head.appendChild(nSpan);
+
+            var copyP = document.createElement('p');
+            copyP.className = 'guide-step-copy';
+            copyP.textContent = st.copy;
+
+            item.appendChild(head);
+            item.appendChild(copyP);
+
+            if (st.cmd) {
+              var cmdBox = document.createElement('div');
+              cmdBox.className = 'cmd-block';
+              var codeEl = document.createElement('code');
+              codeEl.textContent = st.cmd;
+              var cpBtn = document.createElement('button');
+              cpBtn.type = 'button';
+              cpBtn.className = 'copy-mini-btn';
+              cpBtn.textContent = 'Copy';
+              cpBtn.addEventListener('click', function () {
+                copyTextSafe(st.cmd, 'Copied command: ' + st.cmd);
+              });
+              cmdBox.appendChild(codeEl);
+              cmdBox.appendChild(cpBtn);
+              item.appendChild(cmdBox);
+            }
+
+            stepsEl.appendChild(item);
+          });
+        }
+      }
+
+      document.querySelectorAll('.host-select-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          renderHostGuide(card.dataset.hostCard || 'render');
+        });
+      });
+
+      document.querySelectorAll('.preset-chip[data-host-tab]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          renderHostGuide(chip.dataset.hostTab || 'render');
+        });
+      });
+
+      /* 9. Local .env Configuration Helper & Readiness Checklist */
+      var envSessionInput = document.getElementById('env-session-id');
+      var envPrefixInput = document.getElementById('env-prefix');
+      var envModeSelect = document.getElementById('env-mode');
+      var envOwnerInput = document.getElementById('env-owner');
+      var envPortInput = document.getElementById('env-port');
+      var envOutputArea = document.getElementById('env-output-area');
+      var checklistInputs = document.querySelectorAll('.deploy-chk');
+
+      function buildEnvText() {
+        var sid = envSessionInput ? envSessionInput.value.trim() : '';
+        var prefix = envPrefixInput && envPrefixInput.value.trim() ? envPrefixInput.value.trim() : '.';
+        var mode = envModeSelect ? envModeSelect.value : 'public';
+        var owner = envOwnerInput ? envOwnerInput.value.replace(/[^0-9]/g, '') : '';
+        var port = envPortInput && envPortInput.value ? envPortInput.value.trim() : '3000';
+
+        var lines = [
+          '# ASLNS Bot Environment Configuration',
+          'SESSION_ID="' + (sid || 'YOUR_SESSION_ID_FROM_ASLNS_SESSION') + '"',
+          'PREFIX="' + prefix.replace(/"/g, '\\"') + '"',
+          'MODE="' + mode + '"',
+          'PORT=' + (port || '3000')
+        ];
+        if (owner) {
+          lines.splice(3, 0, 'OWNER_NUMBER="' + owner + '"');
+        }
+        return lines.join('\n');
+      }
+
+      function syncHelperState() {
+        var sid = envSessionInput ? envSessionInput.value.trim() : '';
+        var hasSid = sid.length >= 8;
+        var envStr = buildEnvText();
+        if (envOutputArea) envOutputArea.value = envStr;
+
+        var chipSession = document.getElementById('step-chip-session');
+        var valSession = document.getElementById('step-val-session');
+        if (chipSession) chipSession.classList.toggle('is-done', hasSid);
+        if (valSession) valSession.textContent = hasSid ? 'PROVIDED' : 'NEEDED';
+
+        var chipEnv = document.getElementById('step-chip-env');
+        var valEnv = document.getElementById('step-val-env');
+        if (chipEnv) chipEnv.classList.toggle('is-done', hasSid);
+        if (valEnv) valEnv.textContent = hasSid ? 'READY' : 'DRAFT';
+
+        var checkedCount = 0;
+        checklistInputs.forEach(function (chk) {
+          if (chk.checked) checkedCount++;
+        });
+        var chipLaunch = document.getElementById('step-chip-launch');
+        var valLaunch = document.getElementById('step-val-launch');
+        if (chipLaunch) chipLaunch.classList.toggle('is-done', checkedCount === checklistInputs.length && checkedCount > 0);
+        if (valLaunch) valLaunch.textContent = checkedCount + ' / ' + checklistInputs.length;
+      }
+
+      [envSessionInput, envPrefixInput, envModeSelect, envOwnerInput, envPortInput].forEach(function (el) {
+        if (!el) return;
+        var evName = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evName, syncHelperState);
+      });
+
+      if (envOwnerInput) {
+        envOwnerInput.addEventListener('input', function () {
+          envOwnerInput.value = envOwnerInput.value.replace(/[^0-9]/g, '');
+          syncHelperState();
+        });
+      }
+
+      checklistInputs.forEach(function (chk) {
+        chk.addEventListener('change', function () {
+          syncHelperState();
+          var doneCount = 0;
+          checklistInputs.forEach(function (c) { if (c.checked) doneCount++; });
+          if (doneCount === checklistInputs.length) {
+            setStatus('success', 'All 4 self-verified pre-launch checklist items marked complete. Verify your host console logs to confirm your bot is online.');
+          }
+        });
+      });
+
+      var btnCopyEnv = document.getElementById('btn-copy-env');
+      if (btnCopyEnv) {
+        btnCopyEnv.addEventListener('click', function () {
+          var sid = envSessionInput ? envSessionInput.value.trim() : '';
+          if (!sid) {
+            setStatus('warn', 'Copied .env template, but SESSION_ID is still empty. Generate one at aslns.online/session before deploying.');
+          } else {
+            setStatus('success', 'Copied .env configuration to clipboard.');
+          }
+          copyTextSafe(buildEnvText(), 'Copied .env configuration');
+        });
+      }
+
+      var btnDownloadEnv = document.getElementById('btn-download-env');
+      if (btnDownloadEnv) {
+        btnDownloadEnv.addEventListener('click', function () {
+          var sid = envSessionInput ? envSessionInput.value.trim() : '';
+          if (!sid) {
+            setStatus('error', 'Paste your SESSION_ID first so your downloaded .env file is ready for deployment.');
+            if (envSessionInput) envSessionInput.focus();
+            return;
+          }
+          var blob = new Blob([buildEnvText() + '\n'], { type: 'text/plain;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = 'aslns-bot.env';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          setStatus('success', 'Downloaded aslns-bot.env locally (rename to .env on your host or VPS).');
+          showToast('Downloaded aslns-bot.env');
+        });
+      }
+
+      function resetAllHelperInputs(announce) {
+        if (envSessionInput) envSessionInput.value = '';
+        if (envPrefixInput) envPrefixInput.value = '.';
+        if (envModeSelect) envModeSelect.value = 'public';
+        if (envOwnerInput) envOwnerInput.value = '';
+        if (envPortInput) envPortInput.value = '3000';
+        checklistInputs.forEach(function (c) { c.checked = false; });
+        syncHelperState();
+        if (announce) {
+          setStatus('', 'Cleared local .env inputs and checklist from browser memory.');
+          showToast('Setup helper cleared');
+        }
+      }
+
+      var btnClearEnv = document.getElementById('btn-clear-env');
+      var btnResetHelper = document.getElementById('btn-reset-helper');
+      if (btnClearEnv) btnClearEnv.addEventListener('click', function () { resetAllHelperInputs(true); });
+      if (btnResetHelper) btnResetHelper.addEventListener('click', function () { resetAllHelperInputs(true); });
+
+      /* Initial Render */
+      renderHostGuide('render');
+      syncHelperState();
+    })();
+  </script>
+</body>
+</html>
