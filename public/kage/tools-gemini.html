@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ASLNS — Emmanuel Cherian | Code × Cinema · Tools</title>
+  <meta name="description" content="ASLNS Tools by Emmanuel Cherian (@ft.aslns) — WhatsApp Profile Updater, Image Studio, QR Code Studio, Color Lab, and Password Studio." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.84);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.92);
+      --topbar-bg: rgba(5, 5, 7, 0.88);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --backdrop-bg: rgba(3, 3, 5, 0.88);
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.15);
+      --crimson: #D6B26E;
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.90);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.94);
+      --topbar-bg: rgba(243, 240, 232, 0.92);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+    }
+
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.14); --crimson: #E02D3C;
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13); --crimson: #C81E3A;
+    }
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.15); --crimson: #D6B26E;
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13); --crimson: #9A742B;
+    }
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15); --crimson: #F59E0B;
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13); --crimson: #D97706;
+    }
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15); --crimson: #D6B26E;
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13); --crimson: #A87E32;
+    }
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13); --crimson: #E02D3C;
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13); --crimson: #C81E3A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 65% 40% at 50% 0%, var(--accent-soft), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .monogram { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: 0.16em; }
+    .pct-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover { transform: translateX(10px); color: var(--accent); border-bottom-color: var(--accent); }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side {
+      padding: 26px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+    .btn-outline { background: var(--surface); border: 1px solid var(--line-strong); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      flex: 1;
+      padding-top: calc(108px + env(safe-area-inset-top));
+      padding-bottom: 84px;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .kicker {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .page-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.04;
+    }
+    .page-sub {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .tool-card {
+      padding: 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .tool-num {
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tool-path {
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .tool-title {
+      font-family: var(--f-display);
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .tool-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.22;
+      transition: background-color 0.35s ease;
+    }
+
+    .ambient-orb-top {
+      width: 56vw;
+      height: 36vw;
+      min-width: 320px;
+      min-height: 220px;
+      top: -12%;
+      left: 22%;
+      background: var(--accent);
+    }
+
+    .ambient-orb-side {
+      width: 42vw;
+      height: 42vw;
+      min-width: 260px;
+      min-height: 260px;
+      bottom: 8%;
+      right: -8%;
+      background: var(--crimson);
+      opacity: 0.14;
+    }
+
+    .mouse-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, var(--accent-soft) 0%, var(--accent-soft) 28%, transparent 70%);
+      filter: blur(18px);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+
+    body.aura-active .mouse-aura {
+      opacity: 0.95;
+    }
+
+    .tap-glow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+
+    .tap-pulse {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 45%, transparent 72%);
+      box-shadow: 0 0 28px var(--accent-soft);
+      transform: scale(0.35);
+      opacity: 0.85;
+      animation: tapPulseExpand 0.65s var(--ease) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes tapPulseExpand {
+      0% {
+        transform: scale(0.35);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(7.2);
+        opacity: 0;
+      }
+    }
+
+    .topbar,
+    main,
+    footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 200;
+    }
+
+    .tool-card::before,
+    .btn::before,
+    .nav-pill-btn::before,
+    .icon-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .tool-card,
+    .btn,
+    .nav-pill-btn,
+    .icon-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-card:hover::before,
+    .btn:hover::before,
+    .nav-pill-btn:hover::before,
+    .icon-btn:hover::before {
+      opacity: 1;
+    }
+
+    .tool-card:hover {
+      transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 3px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+      box-shadow: var(--shadow-soft), 0 0 32px -8px var(--accent-soft);
+    }
+
+    .btn:hover,
+    .nav-pill-btn:hover,
+    .icon-btn:hover {
+      box-shadow: 0 0 22px -6px var(--accent-soft);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .mouse-aura {
+        display: none !important;
+      }
+      .tool-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mouse-aura,
+      .tap-pulse,
+      .tool-card,
+      .btn,
+      .nav-pill-btn,
+      .icon-btn {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .topbar .swatch-bar { display: none; }
+      .options-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .tools-grid { grid-template-columns: 1fr; }
+      main { padding-top: calc(92px + env(safe-area-inset-top)); }
+      .tool-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-side"></div>
+  </div>
+  <div id="mouse-aura" class="mouse-aura" aria-hidden="true"></div>
+  <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="https://www.aslns.online/" target="_top" class="monogram">ASLNS</a>
+        <span class="pct-pill">TOOLS</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://www.aslns.online/#home" target="_top">Home</a>
+        <a href="https://www.aslns.online/#projects" target="_top">Projects</a>
+        <a href="https://www.aslns.online/tools" target="_top" class="active">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top">Session</a>
+        <a href="https://www.aslns.online/#who" target="_top">Who</a>
+        <a href="https://www.aslns.online/#connect" target="_top">Connect</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <button id="options-btn" class="options-btn" aria-label="Open Options Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="https://www.aslns.online/#home" target="_top" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+        <a href="https://www.aslns.online/#projects" target="_top" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+        <a href="https://www.aslns.online/tools" target="_top" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+        <a href="https://www.aslns.online/session" target="_top" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+        <a href="https://www.aslns.online/#who" target="_top" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">Who</span></a>
+        <a href="https://www.aslns.online/#connect" target="_top" class="opt-item opt-nav"><span class="opt-num">06</span><span class="opt-label">Connect</span></a>
+      </nav>
+
+      <div class="options-side">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="https://www.aslns.online/our-space" target="_top" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;">Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <div>
+          <div class="kicker">ASLNS.ONLINE / TOOLS</div>
+          <h1 class="page-h1">ASLNS <span class="f-serif" style="color:var(--accent);">Tools</span>.</h1>
+          <p class="page-sub">Quick links to each tool on aslns.online.</p>
+        </div>
+        <a href="https://www.aslns.online/" target="_top" class="btn btn-outline">&larr; Back to Homepage</a>
+      </section>
+
+      <section aria-label="Tools" class="tools-grid">
+        <a href="/tools/whatsapp" target="_top" class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="tool-num">01</span>
+              <span class="tool-path">/tools/whatsapp</span>
+            </div>
+            <h2 class="tool-title">WhatsApp Profile Updater</h2>
+            <p class="tool-desc">Update your WhatsApp profile details on its dedicated page.</p>
+          </div>
+          <div class="tool-cta">
+            <span>Open Tool</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a href="/tools/image" target="_top" class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="tool-num">02</span>
+              <span class="tool-path">/tools/image</span>
+            </div>
+            <h2 class="tool-title">Image Studio</h2>
+            <p class="tool-desc">Open Image Studio for image editing and utilities.</p>
+          </div>
+          <div class="tool-cta">
+            <span>Open Tool</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a href="/tools/qr" target="_top" class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="tool-num">03</span>
+              <span class="tool-path">/tools/qr</span>
+            </div>
+            <h2 class="tool-title">QR Code Studio</h2>
+            <p class="tool-desc">Open QR Code Studio to generate QR codes.</p>
+          </div>
+          <div class="tool-cta">
+            <span>Open Tool</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a href="/tools/color" target="_top" class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="tool-num">04</span>
+              <span class="tool-path">/tools/color</span>
+            </div>
+            <h2 class="tool-title">Color Lab</h2>
+            <p class="tool-desc">Open Color Lab to work with colors and palettes.</p>
+          </div>
+          <div class="tool-cta">
+            <span>Open Tool</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a href="/tools/password" target="_top" class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="tool-num">05</span>
+              <span class="tool-path">/tools/password</span>
+            </div>
+            <h2 class="tool-title">Password Studio</h2>
+            <p class="tool-desc">Open Password Studio to generate and check passwords.</p>
+          </div>
+          <div class="tool-cta">
+            <span>Open Tool</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.aslns.online/" target="_top">Home</a>
+        <a href="/tools/whatsapp" target="_top">WhatsApp Profile Updater</a>
+        <a href="/tools/image" target="_top">Image Studio</a>
+        <a href="/tools/qr" target="_top">QR Code Studio</a>
+        <a href="/tools/color" target="_top">Color Lab</a>
+        <a href="/tools/password" target="_top">Password Studio</a>
+        <a href="https://www.aslns.online/session" target="_top">Session</a>
+      </div>
+      <div class="f-mono" style="font-size:0.72rem;color:var(--muted);">
+        &copy; 2026 Emmanuel Cherian (ASLNS) &middot; Kerala, India
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', function () {
+      'use strict';
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+      }
+
+      const icSun = document.getElementById('ic-sun');
+      const icMoon = document.getElementById('ic-moon');
+      const metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+      }
+
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s.dataset.acc === acc));
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+      }
+
+      try {
+        const st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        const sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('opt-theme-btn').addEventListener('click', toggleTheme);
+      document.querySelectorAll('.swatch').forEach((s) => {
+        s.addEventListener('click', () => {
+          applyAccent(s.dataset.acc);
+          showToast('Palette: ' + s.title);
+        });
+      });
+
+      const optionsBtn = document.getElementById('options-btn');
+      const optionsOverlay = document.getElementById('options-overlay');
+
+      function setOptionsOpen(open) {
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('scroll-locked', open);
+      }
+
+      optionsBtn.addEventListener('click', () => setOptionsOpen(!optionsOverlay.classList.contains('open')));
+      optionsOverlay.addEventListener('click', (e) => { if (e.target === optionsOverlay) setOptionsOpen(false); });
+      document.querySelectorAll('.opt-nav').forEach((a) => a.addEventListener('click', () => setOptionsOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOptionsOpen(false); });
+
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const auraEl = document.getElementById('mouse-aura');
+      const tapLayer = document.getElementById('tap-glow-layer');
+
+      let targetX = window.innerWidth * 0.5;
+      let targetY = window.innerHeight * 0.25;
+      let curX = targetX;
+      let curY = targetY;
+      let auraRaf = null;
+
+      function stepAura() {
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        if (auraEl) {
+          auraEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        }
+        if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+          auraRaf = requestAnimationFrame(stepAura);
+        } else {
+          auraRaf = null;
+        }
+      }
+
+      if (isFinePointer && !prefersReduced && auraEl) {
+        document.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          document.body.classList.add('aura-active');
+          if (!auraRaf) {
+            auraRaf = requestAnimationFrame(stepAura);
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+          document.body.classList.remove('aura-active');
+        });
+      }
+
+      const glowTargets = document.querySelectorAll('.tool-card, .btn, .nav-pill-btn, .icon-btn');
+      glowTargets.forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const px = (x / rect.width) - 0.5;
+          const py = (y / rect.height) - 0.5;
+
+          el.style.setProperty('--gx', `${x.toFixed(1)}px`);
+          el.style.setProperty('--gy', `${y.toFixed(1)}px`);
+
+          if (el.classList.contains('tool-card') && isFinePointer && !prefersReduced) {
+            el.style.setProperty('--rx', `${(-py * 4.5).toFixed(2)}deg`);
+            el.style.setProperty('--ry', `${(px * 4.5).toFixed(2)}deg`);
+            el.style.setProperty('--tx', `${(px * 4).toFixed(1)}px`);
+            el.style.setProperty('--ty', `${(py * 3).toFixed(1)}px`);
+          }
+        }, { passive: true });
+
+        el.addEventListener('pointerleave', () => {
+          el.style.removeProperty('--rx');
+          el.style.removeProperty('--ry');
+          el.style.removeProperty('--tx');
+          el.style.removeProperty('--ty');
+        });
+      });
+
+      function spawnTapPulse(clientX, clientY) {
+        if (!tapLayer || prefersReduced) return;
+        const pulse = document.createElement('span');
+        pulse.className = 'tap-pulse';
+        pulse.style.left = `${clientX}px`;
+        pulse.style.top = `${clientY}px`;
+        tapLayer.appendChild(pulse);
+        pulse.addEventListener('animationend', () => {
+          pulse.remove();
+        }, { once: true });
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          curX = e.clientX;
+          curY = e.clientY;
+          if (auraEl && isFinePointer) {
+            auraEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+          }
+          spawnTapPulse(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
