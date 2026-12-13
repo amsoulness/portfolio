@@ -321,6 +321,340 @@
     .btn-outline { background: var(--surface); border: 1px solid var(--line-strong); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      line-height: 1.06;
+      padding-bottom: 0.08em;
+      cursor: pointer;
+      color: var(--ink);
+      transition: letter-spacing 0.32s var(--ease), color 0.25s ease, text-shadow 0.25s ease;
+    }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 42px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.7;
+      transition: width 0.36s var(--ease), background-color 0.25s ease, opacity 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after {
+      width: 100%;
+      opacity: 1;
+    }
+    .interactive-heading.is-accented {
+      letter-spacing: -0.015em;
+      color: var(--accent);
+      text-shadow: 0 0 26px var(--accent-soft);
+    }
+    .interactive-heading.is-accented::after {
+      background: var(--crimson);
+    }
+
+    .h-char {
+      display: inline-block;
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-6px) rotate(-3deg) scale(1.08);
+        color: var(--accent);
+        text-shadow: 0 6px 20px var(--accent-soft);
+      }
+    }
+
+    @keyframes textGlitchShift {
+      0%, 100% { transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      25% { transform: translate3d(2px, -1px, 0); letter-spacing: 0.19em; }
+      75% { transform: translate3d(-2px, 1px, 0); letter-spacing: 0.14em; }
+    }
+    .kicker.is-decoding {
+      animation: textGlitchShift 0.36s var(--ease);
+      color: var(--crimson);
+    }
+
+    .corner-brackets {
+      position: fixed;
+      inset: calc(74px + env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) 16px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+    }
+    .cb {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--accent);
+      border-style: solid;
+      transition: border-color 0.3s ease, transform 0.3s var(--ease);
+    }
+    .cb-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+    .cb-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+    .cb-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+    .cb-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+    @media (max-width: 680px) {
+      .corner-brackets { display: none; }
+    }
+
+    .card-pulse-ring {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent-soft);
+      animation: cardBeacon 2.4s infinite;
+      pointer-events: none;
+    }
+    @keyframes cardBeacon {
+      0% { box-shadow: 0 0 0 0 var(--accent-soft); }
+      70% { box-shadow: 0 0 0 10px rgba(224, 45, 60, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(224, 45, 60, 0); }
+    }
+
+    .shortcut-pill {
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+
+    .studio-marquee {
+      margin-bottom: 28px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .marquee-row {
+      padding: 9px 0;
+      overflow: hidden;
+    }
+    .marquee-row + .marquee-row {
+      border-top: 1px solid var(--line);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      animation: mqScrollLeft 26s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track.alt {
+      animation: mqScrollRight 30s linear infinite;
+    }
+    .marquee-chip {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+    .marquee-chip strong { color: var(--accent); }
+    .marquee-chip em { font-style: normal; color: var(--crimson); }
+    @keyframes mqScrollLeft {
+      to { transform: translateX(-50%); }
+    }
+    @keyframes mqScrollRight {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    .micro-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+    }
+    .micro-eq span {
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: microEqBounce 1.15s ease-in-out infinite alternate;
+    }
+    .micro-eq span:nth-child(2) { height: 100%; animation-delay: 0.18s; background: var(--crimson); }
+    .micro-eq span:nth-child(3) { height: 65%; animation-delay: 0.34s; }
+    .micro-eq span:nth-child(4) { height: 85%; animation-delay: 0.12s; }
+    @keyframes microEqBounce {
+      from { height: 25%; }
+      to { height: 100%; }
+    }
+
+    .loader-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .loader-leaf {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.4%;
+      background: #050507;
+      transition: transform 0.56s var(--ease), background-color 0.35s ease;
+      z-index: 1;
+    }
+    .loader-leaf-top {
+      top: 0;
+      border-bottom: 1px solid rgba(224, 45, 60, 0.32);
+      transform: translate3d(0, 0, 0);
+    }
+    .loader-leaf-bot {
+      bottom: 0;
+      border-top: 1px solid rgba(224, 45, 60, 0.32);
+      transform: translate3d(0, 0, 0);
+    }
+    .loader-gate.done .loader-leaf-top {
+      transform: translate3d(0, -100%, 0);
+    }
+    .loader-gate.done .loader-leaf-bot {
+      transform: translate3d(0, 100%, 0);
+    }
+    .loader-seam {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 760px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      color: #F4F1EA;
+      transition: opacity 0.24s ease, transform 0.32s var(--ease);
+    }
+    .loader-gate.done .loader-seam {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--f-mono);
+    }
+    .loader-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+    .loader-pct {
+      font-family: var(--f-display);
+      font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+      font-weight: 800;
+      line-height: 0.96;
+      color: var(--accent);
+    }
+    .loader-sub {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: var(--crimson);
+    }
+    .loader-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(244, 241, 234, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      box-shadow: 0 0 16px var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    #tools-particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .loader-leaf-top {
+      top: 0;
+      transform: translate3d(0, 0, 0);
+    }
+    .loader-leaf-bot {
+      bottom: 0;
+      transform: translate3d(0, 0, 0);
+    }
+    .loader-gate.done .loader-leaf-top {
+      transform: translate3d(0, -100%, 0);
+    }
+    .loader-gate.done .loader-leaf-bot {
+      transform: translate3d(0, 100%, 0);
+    }
+    .loader-seam {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 760px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px 0;
+      transition: opacity 0.24s ease, transform 0.32s var(--ease);
+    }
+    .loader-gate.done .loader-seam {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    .loader-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--f-mono);
+    }
+    .loader-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+    .loader-pct {
+      font-family: var(--f-display);
+      font-size: clamp(1.35rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .loader-track {
+      width: 100%;
+      height: 2px;
+      background: var(--line-strong);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      box-shadow: 0 0 14px var(--accent);
+      transition: width 0.08s linear;
+    }
+
     main {
       flex: 1;
       padding-top: calc(108px + env(safe-area-inset-top));
@@ -357,6 +691,70 @@
       color: var(--muted);
       font-size: 0.94rem;
       margin-top: 8px;
+    }
+
+    .live-ticker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+    }
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .ticker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: tickerPulse 1.8s infinite;
+    }
+    @keyframes tickerPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .ticker-route {
+      color: var(--accent);
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+    .ticker-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-chip-btn {
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ease);
+    }
+    .mini-chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .mini-chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .tools-grid {
@@ -400,6 +798,27 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .tool-status {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      color: var(--crimson);
+      background: var(--surface-2);
+    }
+    .tool-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
     .tool-path {
       font-family: var(--f-mono);
       font-size: 0.72rem;
@@ -414,6 +833,188 @@
     .tool-desc {
       font-size: 0.88rem;
       color: var(--muted);
+    }
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tool-tag {
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .tool-card:hover .tool-tag {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .tool-copy-btn {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .tool-copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .tool-card.dimmed {
+      opacity: 0.28;
+      filter: grayscale(0.35);
+      transform: scale(0.985);
+    }
+    .tool-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      transition: left 0.55s var(--ease);
+    }
+    .tool-card:hover::after {
+      left: 150%;
+    }
+    .tool-card.is-pinned {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+      box-shadow: var(--shadow-soft), 0 0 0 1px var(--accent), 0 0 36px -6px var(--accent-soft);
+    }
+    .tool-card.is-pinned .tool-status {
+      background: var(--accent);
+      color: #050507;
+      border-color: var(--accent);
+    }
+    [data-theme="light"] .tool-card.is-pinned .tool-status {
+      color: #FFFDF9;
+    }
+    .tool-pin-tag {
+      display: none;
+      font-family: var(--f-mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 2px 7px;
+      border-radius: var(--r-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .tool-card.is-pinned .tool-pin-tag {
+      display: inline-block;
+    }
+    .tool-card-hud-line {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      margin-top: 12px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .tool-card-hud-fill {
+      width: 28%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      transition: width 0.36s var(--ease);
+    }
+    .tool-card:hover .tool-card-hud-fill,
+    .tool-card.is-pinned .tool-card-hud-fill {
+      width: 100%;
+    }
+    @keyframes ambientOrbDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(24px, -18px, 0) scale(1.06);
+      }
+    }
+    @keyframes ambientOrbDriftAlt {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-22px, 16px, 0) scale(1.05);
+      }
+    }
+    .ambient-orb-top {
+      animation: ambientOrbDrift 11s ease-in-out infinite;
+    }
+    .ambient-orb-side {
+      animation: ambientOrbDriftAlt 13s ease-in-out infinite;
+    }
+    .ripple-ring {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--crimson);
+      box-shadow: 0 0 14px var(--accent-soft);
+      pointer-events: none;
+      animation: rippleExpand 0.72s var(--ease) forwards;
+    }
+    @keyframes rippleExpand {
+      0% {
+        transform: scale(0.4);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(5.4);
+        opacity: 0;
+      }
+    }
+    .scroll-telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 12px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .scroll-telemetry-strip strong {
+      color: var(--accent);
+    }
+    .telemetry-meter {
+      flex: 1;
+      min-width: 120px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .telemetry-meter-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      transition: width 0.14s linear;
     }
     .tool-cta {
       display: flex;
@@ -431,6 +1032,12 @@
       border-top: 1px solid var(--line);
       padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
       text-align: center;
+    }
+    .footer-tag {
+      font-family: var(--f-display);
+      font-size: clamp(1.35rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 12px;
     }
     .footer-links {
       display: flex;
@@ -529,6 +1136,30 @@
       pointer-events: none;
       z-index: 450;
       overflow: hidden;
+    }
+
+    .spark-particle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      pointer-events: none;
+      z-index: 455;
+      animation: sparkBurst 0.62s var(--ease) forwards;
+    }
+    @keyframes sparkBurst {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0);
+        opacity: 0;
+      }
     }
 
     .tap-pulse {
@@ -642,9 +1273,56 @@
       main { padding-top: calc(92px + env(safe-area-inset-top)); }
       .tool-card { padding: 20px; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .loader-leaf,
+      .loader-seam,
+      .loader-bar,
+      .mouse-aura,
+      .tap-pulse,
+      .tool-card,
+      .btn,
+      .nav-pill-btn,
+      .icon-btn,
+      .marquee-track,
+      .micro-eq span,
+      .h-char,
+      .ambient-orb-top,
+      .ambient-orb-side,
+      .card-pulse-ring,
+      .ticker-dot,
+      .ripple-ring,
+      .spark-particle {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .icon-btn {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <div id="loader-gate" class="loader-gate" title="Click or tap to skip">
+    <div class="loader-leaf loader-leaf-top"></div>
+    <div class="loader-leaf loader-leaf-bot"></div>
+    <div class="loader-seam">
+      <div class="loader-meta">
+        <span class="loader-tag">ASLNS // TOOLS · 05 ROUTES</span>
+        <span id="loader-pct" class="loader-pct">000%</span>
+      </div>
+      <div class="loader-track">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+      <div class="loader-sub">REC ● 24.00 FPS LOCKED &middot; TAP OR SCROLL TO ENTER</div>
+    </div>
+  </div>
+
+  <canvas id="tools-particle-canvas" aria-hidden="true"></canvas>
 
   <div class="ambient-field" aria-hidden="true">
     <div class="ambient-orb ambient-orb-top"></div>
@@ -654,6 +1332,13 @@
   <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
 
   <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <div class="corner-brackets" aria-hidden="true">
+    <span class="cb cb-tl"></span>
+    <span class="cb cb-tr"></span>
+    <span class="cb cb-bl"></span>
+    <span class="cb cb-br"></span>
+  </div>
 
   <header class="topbar">
     <div class="container topbar-inner">
@@ -728,94 +1413,200 @@
     <div class="container">
       <section class="page-head">
         <div>
-          <div class="kicker">ASLNS.ONLINE / TOOLS</div>
-          <h1 class="page-h1">ASLNS <span class="f-serif" style="color:var(--accent);">Tools</span>.</h1>
+          <div class="kicker" id="tools-kicker" data-base="ASLNS.ONLINE / TOOLS" data-alt="ASLNS.ONLINE // 05 STUDIO ROUTES">ASLNS.ONLINE / TOOLS</div>
+          <h1 id="tools-h1" class="page-h1 interactive-heading" data-kicker="tools-kicker">ASLNS <span class="f-serif" style="color:var(--accent);">Tools</span>.</h1>
           <p class="page-sub">Quick links to each tool on aslns.online.</p>
         </div>
         <a href="https://www.aslns.online/" target="_top" class="btn btn-outline">&larr; Back to Homepage</a>
       </section>
 
+      <div class="studio-marquee" aria-hidden="true">
+        <div class="marquee-row">
+          <div class="marquee-track">
+            <span class="marquee-chip"><strong>/TOOLS/WHATSAPP</strong> &bull; PROFILE UPDATER &bull; <em>24FPS</em> &bull; <strong>/TOOLS/IMAGE</strong> &bull; IMAGE STUDIO &bull; <strong>/TOOLS/QR</strong> &bull; QR CODE STUDIO &bull;</span>
+            <span class="marquee-chip"><strong>/TOOLS/WHATSAPP</strong> &bull; PROFILE UPDATER &bull; <em>24FPS</em> &bull; <strong>/TOOLS/IMAGE</strong> &bull; IMAGE STUDIO &bull; <strong>/TOOLS/QR</strong> &bull; QR CODE STUDIO &bull;</span>
+          </div>
+        </div>
+        <div class="marquee-row">
+          <div class="marquee-track alt">
+            <span class="marquee-chip"><strong>/TOOLS/COLOR</strong> &bull; COLOR LAB &bull; <strong>/TOOLS/PASSWORD</strong> &bull; PASSWORD STUDIO &bull; <em>@FT.ASLNS</em> &bull; ASLNS.ONLINE &bull;</span>
+            <span class="marquee-chip"><strong>/TOOLS/COLOR</strong> &bull; COLOR LAB &bull; <strong>/TOOLS/PASSWORD</strong> &bull; PASSWORD STUDIO &bull; <em>@FT.ASLNS</em> &bull; ASLNS.ONLINE &bull;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-ticker-bar" aria-label="Route Inspector">
+        <div class="ticker-left">
+          <span class="ticker-dot" aria-hidden="true"></span>
+          <span>TARGET ROUTE:</span>
+          <span id="active-route-readout" class="ticker-route">https://www.aslns.online/tools</span>
+        </div>
+        <div class="ticker-actions">
+          <span class="shortcut-pill" title="Press keys 1–5 to spotlight a tool">KEYS 1–5</span>
+          <button id="wave-pulse-btn" type="button" class="mini-chip-btn">✦ Cascade</button>
+          <button id="cycle-highlight-btn" type="button" class="mini-chip-btn">Cycle Spotlight</button>
+          <button id="clear-highlight-btn" type="button" class="mini-chip-btn">Show All</button>
+        </div>
+      </div>
+
       <section aria-label="Tools" class="tools-grid">
-        <a href="/tools/whatsapp" target="_top" class="tool-card">
+        <a href="/tools/whatsapp" target="_top" class="tool-card" data-index="0" data-route="/tools/whatsapp" data-full-url="https://www.aslns.online/tools/whatsapp">
           <div>
             <div class="tool-top">
               <span class="tool-num">01</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tool-pin-tag">PINNED</span>
+                <button type="button" class="tool-copy-btn" data-copy-url="https://www.aslns.online/tools/whatsapp">Copy URL</button>
+                <span class="tool-status">ROUTE // 01</span>
+              </div>
+            </div>
+            <div class="tool-meta-line">
               <span class="tool-path">/tools/whatsapp</span>
+              <span class="micro-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             </div>
             <h2 class="tool-title">WhatsApp Profile Updater</h2>
             <p class="tool-desc">Update your WhatsApp profile details on its dedicated page.</p>
+            <div class="tool-tags" aria-hidden="true">
+              <span class="tool-tag">Profile</span>
+              <span class="tool-tag">WhatsApp</span>
+            </div>
+            <div class="tool-card-hud-line" aria-hidden="true"><div class="tool-card-hud-fill"></div></div>
           </div>
           <div class="tool-cta">
             <span>Open Tool</span>
             <span>&rarr;</span>
           </div>
+          <span class="card-pulse-ring" aria-hidden="true"></span>
         </a>
 
-        <a href="/tools/image" target="_top" class="tool-card">
+        <a href="/tools/image" target="_top" class="tool-card" data-index="1" data-route="/tools/image" data-full-url="https://www.aslns.online/tools/image">
           <div>
             <div class="tool-top">
               <span class="tool-num">02</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tool-pin-tag">PINNED</span>
+                <button type="button" class="tool-copy-btn" data-copy-url="https://www.aslns.online/tools/image">Copy URL</button>
+                <span class="tool-status">24FPS // LAB</span>
+              </div>
+            </div>
+            <div class="tool-meta-line">
               <span class="tool-path">/tools/image</span>
+              <span class="micro-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             </div>
             <h2 class="tool-title">Image Studio</h2>
             <p class="tool-desc">Open Image Studio for image editing and utilities.</p>
+            <div class="tool-tags" aria-hidden="true">
+              <span class="tool-tag">Canvas</span>
+              <span class="tool-tag">Visuals</span>
+            </div>
+            <div class="tool-card-hud-line" aria-hidden="true"><div class="tool-card-hud-fill"></div></div>
           </div>
           <div class="tool-cta">
             <span>Open Tool</span>
             <span>&rarr;</span>
           </div>
+          <span class="card-pulse-ring" aria-hidden="true"></span>
         </a>
 
-        <a href="/tools/qr" target="_top" class="tool-card">
+        <a href="/tools/qr" target="_top" class="tool-card" data-index="2" data-route="/tools/qr" data-full-url="https://www.aslns.online/tools/qr">
           <div>
             <div class="tool-top">
               <span class="tool-num">03</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tool-pin-tag">PINNED</span>
+                <button type="button" class="tool-copy-btn" data-copy-url="https://www.aslns.online/tools/qr">Copy URL</button>
+                <span class="tool-status">SCAN // READY</span>
+              </div>
+            </div>
+            <div class="tool-meta-line">
               <span class="tool-path">/tools/qr</span>
+              <span class="micro-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             </div>
             <h2 class="tool-title">QR Code Studio</h2>
             <p class="tool-desc">Open QR Code Studio to generate QR codes.</p>
+            <div class="tool-tags" aria-hidden="true">
+              <span class="tool-tag">QR</span>
+              <span class="tool-tag">Generator</span>
+            </div>
+            <div class="tool-card-hud-line" aria-hidden="true"><div class="tool-card-hud-fill"></div></div>
           </div>
           <div class="tool-cta">
             <span>Open Tool</span>
             <span>&rarr;</span>
           </div>
+          <span class="card-pulse-ring" aria-hidden="true"></span>
         </a>
 
-        <a href="/tools/color" target="_top" class="tool-card">
+        <a href="/tools/color" target="_top" class="tool-card" data-index="3" data-route="/tools/color" data-full-url="https://www.aslns.online/tools/color">
           <div>
             <div class="tool-top">
               <span class="tool-num">04</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tool-pin-tag">PINNED</span>
+                <button type="button" class="tool-copy-btn" data-copy-url="https://www.aslns.online/tools/color">Copy URL</button>
+                <span class="tool-status">PALETTE // LAB</span>
+              </div>
+            </div>
+            <div class="tool-meta-line">
               <span class="tool-path">/tools/color</span>
+              <span class="micro-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             </div>
             <h2 class="tool-title">Color Lab</h2>
             <p class="tool-desc">Open Color Lab to work with colors and palettes.</p>
+            <div class="tool-tags" aria-hidden="true">
+              <span class="tool-tag">HEX / RGB</span>
+              <span class="tool-tag">Swatches</span>
+            </div>
+            <div class="tool-card-hud-line" aria-hidden="true"><div class="tool-card-hud-fill"></div></div>
           </div>
           <div class="tool-cta">
             <span>Open Tool</span>
             <span>&rarr;</span>
           </div>
+          <span class="card-pulse-ring" aria-hidden="true"></span>
         </a>
 
-        <a href="/tools/password" target="_top" class="tool-card">
+        <a href="/tools/password" target="_top" class="tool-card" data-index="4" data-route="/tools/password" data-full-url="https://www.aslns.online/tools/password">
           <div>
             <div class="tool-top">
               <span class="tool-num">05</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tool-pin-tag">PINNED</span>
+                <button type="button" class="tool-copy-btn" data-copy-url="https://www.aslns.online/tools/password">Copy URL</button>
+                <span class="tool-status">VAULT // GEN</span>
+              </div>
+            </div>
+            <div class="tool-meta-line">
               <span class="tool-path">/tools/password</span>
+              <span class="micro-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             </div>
             <h2 class="tool-title">Password Studio</h2>
             <p class="tool-desc">Open Password Studio to generate and check passwords.</p>
+            <div class="tool-tags" aria-hidden="true">
+              <span class="tool-tag">Entropy</span>
+              <span class="tool-tag">Security</span>
+            </div>
+            <div class="tool-card-hud-line" aria-hidden="true"><div class="tool-card-hud-fill"></div></div>
           </div>
           <div class="tool-cta">
             <span>Open Tool</span>
             <span>&rarr;</span>
           </div>
+          <span class="card-pulse-ring" aria-hidden="true"></span>
         </a>
       </section>
+
+      <div class="scroll-telemetry-strip" aria-label="Scroll & Session Telemetry">
+        <span>SCROLL <strong id="scroll-readout">00%</strong></span>
+        <div class="telemetry-meter" aria-hidden="true"><div id="telemetry-meter-fill" class="telemetry-meter-fill"></div></div>
+        <span>KL TIME <strong id="kl-clock-readout">--:--</strong></span>
+      </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
+      <div class="footer-tag">CODE <span class="f-serif" style="color:var(--accent);">×</span> CINEMA</div>
       <div class="footer-links">
         <a href="https://www.aslns.online/" target="_top">Home</a>
         <a href="/tools/whatsapp" target="_top">WhatsApp Profile Updater</a>
@@ -834,6 +1625,128 @@
   <script>
     window.addEventListener('load', function () {
       'use strict';
+
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const mainHeading = document.getElementById('tools-h1');
+      if (mainHeading && isFinePointer && !prefersReduced) {
+        const walker = document.createTreeWalker(mainHeading, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && node.nodeValue.trim().length > 0) {
+            textNodes.push(node);
+          }
+        }
+        textNodes.forEach((tn) => {
+          const frag = document.createDocumentFragment();
+          const parts = tn.nodeValue.split(/(\s+)/);
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const wordWrap = document.createElement('span');
+              wordWrap.style.display = 'inline-block';
+              wordWrap.style.whiteSpace = 'nowrap';
+              part.split('').forEach((ch) => {
+                const span = document.createElement('span');
+                span.className = 'h-char';
+                span.textContent = ch;
+                wordWrap.appendChild(span);
+              });
+              frag.appendChild(wordWrap);
+            }
+          });
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+      }
+
+      document.querySelectorAll('.interactive-heading').forEach((heading) => {
+        heading.addEventListener('click', (e) => {
+          const active = heading.classList.toggle('is-accented');
+          const kickerId = heading.dataset.kicker;
+          if (kickerId) {
+            const kickerEl = document.getElementById(kickerId);
+            if (kickerEl) {
+              kickerEl.classList.remove('is-decoding');
+              void kickerEl.offsetWidth;
+              kickerEl.classList.add('is-decoding');
+              kickerEl.textContent = active
+                ? (kickerEl.dataset.alt || kickerEl.textContent)
+                : (kickerEl.dataset.base || kickerEl.textContent);
+              setTimeout(() => kickerEl.classList.remove('is-decoding'), 380);
+            }
+          }
+          if (typeof spawnTapPulse === 'function' && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            spawnTapPulse(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      const kickerAutoEl = document.getElementById('tools-kicker');
+      if (kickerAutoEl && !prefersReduced) {
+        setInterval(() => {
+          if (document.hidden || mainHeading.classList.contains('is-accented')) return;
+          const isAlt = kickerAutoEl.textContent === kickerAutoEl.dataset.alt;
+          kickerAutoEl.classList.remove('is-decoding');
+          void kickerAutoEl.offsetWidth;
+          kickerAutoEl.classList.add('is-decoding');
+          kickerAutoEl.textContent = isAlt
+            ? (kickerAutoEl.dataset.base || 'ASLNS.ONLINE / TOOLS')
+            : (kickerAutoEl.dataset.alt || 'ASLNS.ONLINE // 05 STUDIO ROUTES');
+          setTimeout(() => kickerAutoEl.classList.remove('is-decoding'), 380);
+        }, 5200);
+      }
+
+      const loaderGate = document.getElementById('loader-gate');
+      const loaderPct = document.getElementById('loader-pct');
+      const loaderBar = document.getElementById('loader-bar');
+      let loaderDone = false;
+      let loaderTimer = null;
+
+      function setLoaderProgress(val) {
+        const clamped = Math.min(100, Math.max(0, Math.round(val)));
+        if (loaderPct) loaderPct.textContent = String(clamped).padStart(3, '0') + '%';
+        if (loaderBar) loaderBar.style.width = clamped + '%';
+      }
+
+      function dismissLoader() {
+        if (loaderDone) return;
+        loaderDone = true;
+        clearTimeout(loaderTimer);
+        setLoaderProgress(100);
+        if (!loaderGate) return;
+        loaderGate.classList.add('done');
+        loaderGate.style.pointerEvents = 'none';
+        setTimeout(() => {
+          if (loaderGate && loaderGate.parentNode) {
+            loaderGate.style.display = 'none';
+          }
+        }, 600);
+      }
+
+      if (loaderGate) {
+        loaderGate.addEventListener('click', dismissLoader);
+        loaderGate.addEventListener('touchstart', dismissLoader, { passive: true });
+      }
+      window.addEventListener('wheel', dismissLoader, { once: true, passive: true });
+      window.addEventListener('keydown', dismissLoader, { once: true });
+      loaderTimer = setTimeout(dismissLoader, 1050);
+
+      const loaderStart = performance.now();
+      const loaderDuration = 540;
+      (function stepLoader(now) {
+        if (loaderDone) return;
+        const pct = Math.min(100, ((now - loaderStart) / loaderDuration) * 100);
+        setLoaderProgress(pct);
+        if (pct >= 100) {
+          dismissLoader();
+        } else {
+          requestAnimationFrame(stepLoader);
+        }
+      })(loaderStart);
 
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
@@ -902,8 +1815,6 @@
       document.querySelectorAll('.opt-nav').forEach((a) => a.addEventListener('click', () => setOptionsOpen(false)));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOptionsOpen(false); });
 
-      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const auraEl = document.getElementById('mouse-aura');
       const tapLayer = document.getElementById('tap-glow-layer');
 
@@ -981,7 +1892,179 @@
         pulse.addEventListener('animationend', () => {
           pulse.remove();
         }, { once: true });
+
+        const ring = document.createElement('span');
+        ring.className = 'ripple-ring';
+        ring.style.left = `${clientX}px`;
+        ring.style.top = `${clientY}px`;
+        tapLayer.appendChild(ring);
+        ring.addEventListener('animationend', () => {
+          ring.remove();
+        }, { once: true });
+
+        const sparkCount = 8;
+        for (let i = 0; i < sparkCount; i++) {
+          const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.35 - 0.175);
+          const dist = 28 + Math.random() * 34;
+          const spark = document.createElement('span');
+          spark.className = 'spark-particle';
+          spark.style.left = `${clientX}px`;
+          spark.style.top = `${clientY}px`;
+          spark.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+          spark.style.setProperty('--dy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+          tapLayer.appendChild(spark);
+          spark.addEventListener('animationend', () => {
+            spark.remove();
+          }, { once: true });
+        }
       }
+
+      const routeReadout = document.getElementById('active-route-readout');
+      const allToolCards = Array.from(document.querySelectorAll('.tool-card'));
+      let spotlightIndex = -1;
+
+      function updateSpotlightState(idx) {
+        spotlightIndex = idx;
+        allToolCards.forEach((c, i) => {
+          const isMatch = idx < 0 || i === idx;
+          c.classList.toggle('dimmed', idx >= 0 && !isMatch);
+          c.classList.toggle('is-pinned', idx >= 0 && i === idx);
+        });
+        if (routeReadout) {
+          routeReadout.textContent = idx >= 0 && allToolCards[idx]
+            ? allToolCards[idx].dataset.fullUrl
+            : 'https://www.aslns.online/tools';
+        }
+      }
+
+      allToolCards.forEach((card, i) => {
+        card.addEventListener('pointerenter', () => {
+          if (routeReadout && spotlightIndex < 0) {
+            routeReadout.textContent = card.dataset.fullUrl || 'https://www.aslns.online/tools';
+          }
+        });
+        card.addEventListener('pointerleave', () => {
+          if (routeReadout && spotlightIndex < 0) {
+            routeReadout.textContent = 'https://www.aslns.online/tools';
+          }
+        });
+        card.addEventListener('click', () => {
+          showToast(`Opening ${card.dataset.route}`);
+        });
+      });
+
+      document.querySelectorAll('.tool-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const url = btn.dataset.copyUrl || '';
+          if (!url) return;
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(`Copied ${url}`);
+          } catch (err) {
+            showToast('Unable to copy URL');
+          }
+          document.body.removeChild(ta);
+        });
+      });
+
+      const cycleBtn = document.getElementById('cycle-highlight-btn');
+      const clearBtn = document.getElementById('clear-highlight-btn');
+      const waveBtn = document.getElementById('wave-pulse-btn');
+
+      if (waveBtn) {
+        waveBtn.addEventListener('click', () => {
+          allToolCards.forEach((card, idx) => {
+            setTimeout(() => {
+              const r = card.getBoundingClientRect();
+              if (r.width && r.height) {
+                spawnTapPulse(r.left + r.width * 0.5, r.top + r.height * 0.5);
+              }
+            }, idx * 85);
+          });
+          showToast('✦ Cascade pulse across 5 tools');
+        });
+      }
+
+      if (cycleBtn) {
+        cycleBtn.addEventListener('click', () => {
+          const next = (spotlightIndex + 1) % allToolCards.length;
+          updateSpotlightState(next);
+          cycleBtn.classList.add('active');
+          showToast(`Spotlight: ${allToolCards[next].dataset.route}`);
+        });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          updateSpotlightState(-1);
+          if (cycleBtn) cycleBtn.classList.remove('active');
+          showToast('Showing all 5 tools');
+        });
+      }
+
+      const scrollReadoutEl = document.getElementById('scroll-readout');
+      const telemetryMeterFill = document.getElementById('telemetry-meter-fill');
+      function syncScrollTelemetry() {
+        const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / scrollable) * 100)));
+        if (scrollReadoutEl) scrollReadoutEl.textContent = String(pct).padStart(2, '0') + '%';
+        if (telemetryMeterFill) telemetryMeterFill.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', syncScrollTelemetry, { passive: true });
+      syncScrollTelemetry();
+
+      const klClockEl = document.getElementById('kl-clock-readout');
+      function updateKlClock() {
+        if (!klClockEl) return;
+        try {
+          klClockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date());
+        } catch (err) {
+          klClockEl.textContent = new Date().toTimeString().slice(0, 5);
+        }
+      }
+      updateKlClock();
+      setInterval(updateKlClock, 15000);
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
+        if (!isTyping && /^[1-5]$/.test(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (allToolCards[idx]) {
+            updateSpotlightState(idx);
+            if (cycleBtn) cycleBtn.classList.add('active');
+            showToast(`Spotlight #0${idx + 1}: ${allToolCards[idx].dataset.route}`);
+          }
+          return;
+        }
+        if (e.key === 'Escape' && spotlightIndex >= 0) {
+          updateSpotlightState(-1);
+          if (cycleBtn) cycleBtn.classList.remove('active');
+        }
+      });
+
+      allToolCards.forEach((card, i) => {
+        card.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          const nextIdx = spotlightIndex === i ? -1 : i;
+          updateSpotlightState(nextIdx);
+          if (cycleBtn) cycleBtn.classList.toggle('active', nextIdx >= 0);
+          if (typeof spawnTapPulse === 'function') spawnTapPulse(e.clientX, e.clientY);
+          showToast(nextIdx >= 0 ? `Pinned ${card.dataset.route}` : 'Unpinned spotlight');
+        });
+      });
 
       document.addEventListener('pointerdown', (e) => {
         if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
@@ -993,8 +2076,250 @@
             auraEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`;
           }
           spawnTapPulse(e.clientX, e.clientY);
+          spawnParticleBurst(e.clientX, e.clientY, 16);
         }
       }, { passive: true });
+
+      const pCanvas = document.getElementById('tools-particle-canvas');
+      const pCtx = pCanvas ? pCanvas.getContext('2d') : null;
+      const isCompactScreen = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+      let pWidth = window.innerWidth;
+      let pHeight = window.innerHeight;
+      let pLastW = pWidth;
+      let pLastH = pHeight;
+      const ambientParticles = [];
+      const burstParticles = [];
+      const pointerComets = [];
+      let pTime = 0;
+
+      function getCurrentThemePalette() {
+        const st = getComputedStyle(document.documentElement);
+        return {
+          accent: st.getPropertyValue('--accent').trim() || '#E02D3C',
+          crimson: st.getPropertyValue('--crimson').trim() || '#D6B26E',
+          ink: st.getPropertyValue('--ink').trim() || '#F4F1EA'
+        };
+      }
+
+      function resizeParticleCanvas() {
+        if (!pCanvas || !pCtx) return;
+        pWidth = window.innerWidth;
+        pHeight = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, isCompactScreen ? 1.25 : 1.75);
+        pCanvas.width = Math.max(1, Math.floor(pWidth * dpr));
+        pCanvas.height = Math.max(1, Math.floor(pHeight * dpr));
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbientSwarm() {
+        ambientParticles.length = 0;
+        const baseCount = isCompactScreen ? 28 : 68;
+        for (let i = 0; i < baseCount; i++) {
+          ambientParticles.push({
+            x: Math.random() * pWidth,
+            y: Math.random() * pHeight,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.9,
+            r: 1.15 + Math.random() * 1.85,
+            phase: Math.random() * Math.PI * 2,
+            tone: i % 5 === 0 ? 'crimson' : (i % 2 === 0 ? 'accent' : 'ink')
+          });
+        }
+        pointerComets.length = 0;
+        const cometCount = isCompactScreen ? 2 : 4;
+        for (let i = 0; i < cometCount; i++) {
+          pointerComets.push({
+            x: Math.random() * pWidth,
+            y: Math.random() * pHeight,
+            vx: (Math.random() - 0.5) * 2.4,
+            vy: (Math.random() - 0.5) * 2.4,
+            tail: [],
+            tone: i % 2 === 0 ? 'accent' : 'crimson'
+          });
+        }
+      }
+
+      function spawnParticleBurst(px, py, count = 18) {
+        if (prefersReduced) return;
+        const cap = isCompactScreen ? 40 : 110;
+        for (let i = 0; i < count; i++) {
+          if (burstParticles.length >= cap) burstParticles.shift();
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const spd = 2.2 + Math.random() * 4.8;
+          burstParticles.push({
+            x: px,
+            y: py,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.6 + Math.random() * 1.8,
+            life: 1,
+            decay: 0.024 + Math.random() * 0.016,
+            tone: i % 3 === 0 ? 'crimson' : 'accent'
+          });
+        }
+      }
+
+      if (pCanvas && pCtx) {
+        resizeParticleCanvas();
+        initAmbientSwarm();
+
+        if (waveBtn) {
+          waveBtn.addEventListener('click', () => {
+            allToolCards.forEach((card, idx) => {
+              setTimeout(() => {
+                const r = card.getBoundingClientRect();
+                if (r.width && r.height) {
+                  spawnParticleBurst(r.left + r.width * 0.5, r.top + r.height * 0.5, 10);
+                }
+              }, idx * 85);
+            });
+          });
+        }
+
+        document.addEventListener('pointermove', (e) => {
+          if (prefersReduced || isCompactScreen) return;
+          if (Math.random() < 0.38 && burstParticles.length < 110) {
+            burstParticles.push({
+              x: e.clientX + (Math.random() - 0.5) * 8,
+              y: e.clientY + (Math.random() - 0.5) * 8,
+              vx: (Math.random() - 0.5) * 1.4,
+              vy: (Math.random() - 0.5) * 1.4,
+              r: 1.2 + Math.random() * 1.2,
+              life: 0.75,
+              decay: 0.04,
+              tone: Math.random() > 0.35 ? 'accent' : 'crimson'
+            });
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          const dw = Math.abs(window.innerWidth - pLastW);
+          const dh = Math.abs(window.innerHeight - pLastH);
+          if (dw < 2 && dh < 140) return;
+          pLastW = window.innerWidth;
+          pLastH = window.innerHeight;
+          resizeParticleCanvas();
+          initAmbientSwarm();
+        });
+
+        (function renderParticles() {
+          requestAnimationFrame(renderParticles);
+          if (document.hidden) return;
+          pTime += 0.015;
+          const pal = getCurrentThemePalette();
+          pCtx.clearRect(0, 0, pWidth, pHeight);
+
+          for (let i = 0; i < pointerComets.length; i++) {
+            const cm = pointerComets[i];
+            const swirlAng = pTime * 1.4 + i * 1.6;
+            cm.vx = cm.vx * 0.96 + Math.cos(swirlAng) * 0.14;
+            cm.vy = cm.vy * 0.96 + Math.sin(swirlAng) * 0.14;
+            const dx = curX - cm.x;
+            const dy = curY - cm.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 220 && dist > 6) {
+              cm.vx += (-dy / dist) * 0.24;
+              cm.vy += (dx / dist) * 0.24;
+            }
+            cm.x += cm.vx;
+            cm.y += cm.vy;
+            if (cm.x < -20) cm.x = pWidth + 20;
+            if (cm.x > pWidth + 20) cm.x = -20;
+            if (cm.y < -20) cm.y = pHeight + 20;
+            if (cm.y > pHeight + 20) cm.y = -20;
+
+            cm.tail.push({ x: cm.x, y: cm.y });
+            if (cm.tail.length > (isCompactScreen ? 6 : 12)) cm.tail.shift();
+
+            if (cm.tail.length > 1) {
+              pCtx.beginPath();
+              pCtx.moveTo(cm.tail[0].x, cm.tail[0].y);
+              for (let k = 1; k < cm.tail.length; k++) {
+                pCtx.lineTo(cm.tail[k].x, cm.tail[k].y);
+              }
+              pCtx.strokeStyle = cm.tone === 'crimson' ? pal.crimson : pal.accent;
+              pCtx.lineWidth = 1.6;
+              pCtx.globalAlpha = 0.52;
+              pCtx.stroke();
+            }
+            pCtx.fillStyle = pal.ink;
+            pCtx.globalAlpha = 0.85;
+            pCtx.beginPath();
+            pCtx.arc(cm.x, cm.y, 2, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.globalAlpha = 1;
+
+          const linkMax = isCompactScreen ? 0 : 96;
+          for (let i = 0; i < ambientParticles.length; i++) {
+            const pt = ambientParticles[i];
+            const flowAngle = Math.sin(pt.x * 0.003 + pTime) + Math.cos(pt.y * 0.003 - pTime * 0.8);
+            pt.vx += Math.cos(flowAngle) * 0.045;
+            pt.vy += Math.sin(flowAngle) * 0.045;
+
+            const dx = pt.x - curX;
+            const dy = pt.y - curY;
+            const d = Math.hypot(dx, dy);
+            if (d < 165 && d > 1) {
+              const force = (165 - d) / 165;
+              pt.vx += (-dy / d) * force * 0.34 + (dx / d) * force * 0.08;
+              pt.vy += (dx / d) * force * 0.34 + (dy / d) * force * 0.08;
+            }
+
+            pt.vx *= 0.96;
+            pt.vy *= 0.96;
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+
+            if (pt.x < -12) pt.x = pWidth + 12;
+            if (pt.x > pWidth + 12) pt.x = -12;
+            if (pt.y < -12) pt.y = pHeight + 12;
+            if (pt.y > pHeight + 12) pt.y = -12;
+
+            if (linkMax > 0) {
+              for (let j = i - 1; j >= Math.max(0, i - 10); j--) {
+                const other = ambientParticles[j];
+                const pd = Math.hypot(pt.x - other.x, pt.y - other.y);
+                if (pd < linkMax) {
+                  pCtx.beginPath();
+                  pCtx.moveTo(pt.x, pt.y);
+                  pCtx.lineTo(other.x, other.y);
+                  pCtx.strokeStyle = pal.accent;
+                  pCtx.lineWidth = 0.6;
+                  pCtx.globalAlpha = (1 - pd / linkMax) * 0.16;
+                  pCtx.stroke();
+                }
+              }
+            }
+
+            pCtx.globalAlpha = 0.65;
+            pCtx.fillStyle = pt.tone === 'crimson' ? pal.crimson : (pt.tone === 'accent' ? pal.accent : pal.ink);
+            pCtx.beginPath();
+            pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.globalAlpha = 1;
+
+          for (let i = burstParticles.length - 1; i >= 0; i--) {
+            const b = burstParticles[i];
+            b.vx *= 0.95;
+            b.vy *= 0.95;
+            b.x += b.vx;
+            b.y += b.vy;
+            b.life -= b.decay;
+            if (b.life <= 0) {
+              burstParticles.splice(i, 1);
+              continue;
+            }
+            pCtx.globalAlpha = Math.max(0, b.life * 0.85);
+            pCtx.fillStyle = b.tone === 'crimson' ? pal.crimson : pal.accent;
+            pCtx.beginPath();
+            pCtx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.globalAlpha = 1;
+        })();
+      }
     });
   </script>
 </body>
