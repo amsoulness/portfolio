@@ -1692,7 +1692,7 @@
       .four-col-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 960px) {
-      .nav-links, .topbar .swatch-bar { display: none; }
+      .nav-links { display: none; }
       .options-shell { grid-template-columns: 1fr; }
       .lock-grid { grid-template-columns: 1fr; }
     }
@@ -1713,6 +1713,16 @@
       }
       .keep-row { grid-template-columns: 1fr; gap: 6px; }
       .auth-input-row, .bucket-form { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .container.topbar-inner { padding-left: 14px; padding-right: 14px; gap: 8px; }
+      .topbar-right { gap: 6px; }
+      .route-pill { display: none; }
+      .swatch-bar { gap: 3px; padding: 3px 6px; }
+      .swatch { width: 12px; height: 12px; }
+      .options-btn { width: 38px; height: 38px; }
+      .options-overlay { padding-left: 16px; padding-right: 16px; }
+      .options-side { padding: 18px; }
     }
   </style>
 </head>
@@ -1752,11 +1762,40 @@
 <button class="swatch" data-acc="emerald-brass" style="background:#2DD4A0;" title="Emerald Brass" type="button"></button>
 <button class="swatch" data-acc="chrome-noir" style="background:#E2E8F0;" title="Chrome Noir" type="button"></button>
 </div>
-
+<button aria-label="Open site menu" aria-expanded="false" aria-haspopup="dialog" class="options-btn" id="options-btn" type="button" title="Open menu">
+<span></span><span></span>
+</button>
 
 </div>
 </div>
 </header>
+
+<div aria-hidden="true" aria-label="Site menu" aria-modal="true" class="options-overlay" id="options-overlay" inert role="dialog" tabindex="-1">
+<div class="options-shell">
+<nav aria-label="Site menu" class="options-list">
+<a class="opt-item" href="https://www.aslns.online/#home" target="_top"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+<a class="opt-item" href="https://www.aslns.online/#projects" target="_top"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+<a class="opt-item" href="https://www.aslns.online/tools" target="_top"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+<a class="opt-item" href="https://www.aslns.online/session" target="_top"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+<a class="opt-item" href="https://www.aslns.online/#who" target="_top"><span class="opt-num">05</span><span class="opt-label">About</span></a>
+<a class="opt-item" href="https://www.aslns.online/#connect" target="_top"><span class="opt-num">06</span><span class="opt-label">Contact</span></a>
+</nav>
+<div class="options-side">
+<div>
+<div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+<div aria-label="Choose accent color" class="swatch-bar" role="group" style="width:fit-content;">
+<button class="swatch" data-acc="obsidian-gold" style="background:#D6B26E;" title="Obsidian Gold" type="button"></button>
+<button class="swatch active" data-acc="crimson-lab" style="background:#E02D3C;" title="Crimson Lab" type="button"></button>
+<button class="swatch" data-acc="cobalt-amber" style="background:#4F8CFF;" title="Cobalt Amber" type="button"></button>
+<button class="swatch" data-acc="emerald-brass" style="background:#2DD4A0;" title="Emerald Brass" type="button"></button>
+<button class="swatch" data-acc="chrome-noir" style="background:#E2E8F0;" title="Chrome Noir" type="button"></button>
+</div>
+</div>
+<button class="btn btn-outline" id="opt-theme-btn" style="width:100%;" type="button">Switch Dark / Light Theme</button>
+<div class="f-mono" style="font-size:0.66rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--line);">EMMANUEL CHERIAN · @FT.ASLNS<br>KERALA, INDIA</div>
+</div>
+</div>
+</div>
 
 
 <main>
@@ -1841,6 +1880,90 @@
   const isCompact = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
   document.documentElement.classList.add('lock-only');
   if (reduced) document.documentElement.classList.add('motion-paused');
+
+  const accentNames = new Set(['obsidian-gold', 'crimson-lab', 'cobalt-amber', 'emerald-brass', 'chrome-noir']);
+  const menuButton = document.getElementById('options-btn');
+  const menuOverlay = document.getElementById('options-overlay');
+  const menuThemeButton = document.getElementById('opt-theme-btn');
+  const themeMeta = document.getElementById('meta-theme-color');
+  const themeSwatches = Array.from(document.querySelectorAll('.swatch[data-acc]'));
+
+  function applyAccent(name, persist = true) {
+    if (!accentNames.has(name)) return;
+    document.documentElement.setAttribute('data-accent', name);
+    themeSwatches.forEach((swatch) => {
+      const active = swatch.dataset.acc === name;
+      swatch.classList.toggle('active', active);
+      swatch.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (persist) {
+      try { window.localStorage.setItem('aslns-accent', name); } catch (_) {}
+    }
+  }
+
+  function applyTheme(theme, persist = true) {
+    if (theme !== 'dark' && theme !== 'light') return;
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+    if (menuThemeButton) menuThemeButton.textContent = theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme';
+    if (persist) {
+      try { window.localStorage.setItem('aslns-theme', theme); } catch (_) {}
+    }
+  }
+
+  try {
+    const savedAccent = window.localStorage.getItem('aslns-accent');
+    const savedTheme = window.localStorage.getItem('aslns-theme');
+    if (savedAccent) applyAccent(savedAccent, false);
+    if (savedTheme) applyTheme(savedTheme, false);
+  } catch (_) {}
+
+  themeSwatches.forEach((swatch) => swatch.addEventListener('click', () => applyAccent(swatch.dataset.acc)));
+  if (menuThemeButton) menuThemeButton.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  function setMenuOpen(open) {
+    if (!menuButton || !menuOverlay) return;
+    menuButton.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuButton.setAttribute('aria-label', open ? 'Close site menu' : 'Open site menu');
+    menuOverlay.classList.toggle('open', open);
+    menuOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+    menuOverlay.toggleAttribute('inert', !open);
+    document.body.classList.toggle('scroll-locked', open);
+    if (open) menuOverlay.querySelector('a')?.focus();
+    else menuButton.focus();
+  }
+
+  if (menuButton && menuOverlay) {
+    menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+    menuOverlay.addEventListener('click', (event) => {
+      if (event.target === menuOverlay) setMenuOpen(false);
+    });
+    menuOverlay.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+    menuOverlay.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMenuOpen(false);
+        return;
+      }
+      if (event.key === 'Tab') {
+        const focusable = Array.from(menuOverlay.querySelectorAll('a[href], button:not(:disabled)'));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 
   // Restore the lock screen's ambient effects from the supplied page source.
   // This block only drives presentation; authentication remains server-side below.
