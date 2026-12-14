@@ -1,6 +1,6 @@
 # Cinematic film release — 3 December 2026
 
-All seven Blender Cycles camera clips completed: hero 144 frames, six chapters 120 frames each. Desktop H.264, AV1, mobile H.264 and chapter WebP stills are delivered under public/kage/film/v6. The original runtime pages are retained in src/legacy/photoreal-film.
+All seven Blender Cycles camera clips completed: hero 144 frames, six chapters 120 frames each. Desktop H.264, AV1, mobile H.264 and chapter WebP stills are delivered under public/experience/film/v6. The original runtime pages are retained in src/legacy/photoreal-film.
 
 Verification: 21 exports decoded with ffmpeg -xerror; npm run build and npm run lint passed. Eight Playwright checks passed using installed Brave in an isolated profile: 390px and 1920px layout, loaded poster, unclipped heading, no horizontal overflow, reduced motion, scroll video seeking, forced WebGL failure, Tools/Session/Deploy/Plugins portal mounting, private invitation locked after reload. Desktop/mobile screenshots are in local test-results. No home page JavaScript exceptions in those layout checks.
 

@@ -77,5 +77,5 @@ renders/forest/chapter-previews-v6/**/*.png
 renders/forest/chapter-finals-v6/**/*.png
 
 # Local film staging; published delivery is added only after verification.
-public/kage/film-preview/
+public/experience/film-preview/
 renders/forest/final-queue.log

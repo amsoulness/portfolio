@@ -22,12 +22,12 @@ main.site:has(.cinematic-world) .project,main.site:has(.cinematic-world) .skill{
 main.site:has(.cinematic-world) .nav{background:#040b12b0!important}
 @media(max-width:700px){main.site:has(.cinematic-world) .hero{padding-top:120px!important;min-height:105svh!important}main.site:has(.cinematic-world) .hero-content{max-width:320px!important}main.site:has(.cinematic-world) .hero h1{font-size:44px!important}main.site:has(.cinematic-world) .inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main.site:has(.cinematic-world) .inspiration-card:first-child{grid-column:span 2;grid-row:auto}main.site:has(.cinematic-world) .section{padding:78px 6vw!important}}
 main.site:has(.cinematic-world)>:is(.grid-bg,.v8-comets,.v8-ripples){display:none!important}
-.cinematic-world{background: url('/cinematic/kage-sanmon-preview.webp') center/cover no-repeat #05090d}
+.cinematic-world{background: url('/cinematic/garden-sanmon-preview.webp') center/cover no-repeat #05090d}
 .cinematic-world iframe{opacity:0;transition:opacity 1.2s}
 .cinematic-world.scene-ready iframe{opacity:1}
 main.site:has(.cinematic-world) .hero::before{display:none!important}
 main.site .cinematic-world{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important}
 
-.th.th-v13::before{position:fixed!important;background:linear-gradient(#040b13b8,#040b13ed),url('/cinematic/kage-approach.webp') center/cover!important}
-html .as-session{background:linear-gradient(#040b13b8,#040b13ed),url('/cinematic/kage-lantern-court.webp') center/cover fixed!important}
-html .private-page::before{background:linear-gradient(#07111ab8,#07111ae8),url('/cinematic/kage-moonwater.webp') center/cover!important}
+.th.th-v13::before{position:fixed!important;background:linear-gradient(#040b13b8,#040b13ed),url('/cinematic/garden-approach.webp') center/cover!important}
+html .as-session{background:linear-gradient(#040b13b8,#040b13ed),url('/cinematic/garden-lantern-court.webp') center/cover fixed!important}
+html .private-page::before{background:linear-gradient(#07111ab8,#07111ae8),url('/cinematic/garden-moonwater.webp') center/cover!important}

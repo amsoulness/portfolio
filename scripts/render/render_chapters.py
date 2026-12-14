@@ -27,7 +27,7 @@ def pbr(name,prefix,tint,scale):
  m=material(name,tint);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
  uv=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeMapping');mapping.inputs['Scale'].default_value=(scale,scale,scale);l.new(uv.outputs['UV'],mapping.inputs['Vector'])
  for suffix,slot in [('Diffuse','Base Color'),('Rough','Roughness'),('nor_gl','Normal')]:
-  t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(ROOT/f'public/kage/assets/pbr/{prefix}-{suffix}.jpg'),check_existing=True);l.new(mapping.outputs['Vector'],t.inputs['Vector'])
+  t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(ROOT/f'public/experience/assets/pbr/{prefix}-{suffix}.jpg'),check_existing=True);l.new(mapping.outputs['Vector'],t.inputs['Vector'])
   if suffix!='Diffuse':t.image.colorspace_settings.name='Non-Color'
   if suffix=='nor_gl':
    normal=n.new('ShaderNodeNormalMap');normal.inputs['Strength'].default_value=.55;l.new(t.outputs['Color'],normal.inputs['Color']);l.new(normal.outputs['Normal'],p.inputs[slot])
@@ -109,7 +109,7 @@ def import_collection(path,name,limit=None):
 def instance(model,name,x,y,size,lean=0):
  coll,low,h=model;o=bpy.data.objects.new(name,None);o.instance_type='COLLECTION';o.instance_collection=coll;scene.collection.objects.link(o)
  s=size/h;o.scale=(s,s,s);o.location=(x,y,height(x,y)-low*s);o.rotation_euler=(lean,lean*.6,random.uniform(0,6.28));return o
-models=ROOT/'public/kage/assets/models'
+models=ROOT/'public/experience/assets/models'
 pine=import_collection(models/'pine-small.glb','CC0 pine sapling',2)
 fern=import_collection(models/'fern_02/fern_02.gltf','CC0 fern')
 rock=import_collection(models/'rock_moss_set_01/rock_moss_set_01.gltf','CC0 moss rocks',1)

@@ -1,0 +1,46 @@
+/* Fresh controls inside the authored ASLNS document. No legacy stylesheet is loaded here. */
+.workspace-chapter{margin:64px 0;position:relative;z-index:8}
+.experience-workspace{background:rgba(5,10,11,.94);padding:clamp(20px,4vw,64px);border-block:1px solid #eee9de33;color:var(--bone);font-family:Geist,sans-serif;line-height:1.7;overflow-wrap:anywhere}
+.experience-workspace *{box-sizing:border-box;min-width:0}
+.experience-workspace h1,.experience-workspace h2,.experience-workspace h3{font-family:Newsreader,serif;font-weight:400;line-height:1.15;margin:24px 0}
+.experience-workspace h2{font-size:clamp(30px,4vw,54px)}.experience-workspace h3{font-size:28px}
+.experience-workspace p{margin:18px 0;max-width:75ch}
+.experience-workspace label{display:block;margin:18px 0;font-size:14px;letter-spacing:.02em}
+.experience-workspace input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),.experience-workspace select,.experience-workspace textarea{display:block;width:100%;font:inherit;color:var(--bone);background:#0a1112;border:1px solid #eee9de55;padding:14px;border-radius:0;margin-top:8px;min-height:48px}
+.experience-workspace option{background:#0a1112}.experience-workspace textarea{min-height:130px;resize:vertical}
+.experience-workspace input[type=checkbox],.experience-workspace input[type=radio]{accent-color:#2ba89b;width:20px;height:20px;vertical-align:middle;margin-right:12px}
+.experience-workspace button,.experience-workspace a[class*="primary"],.experience-workspace a[class*="secondary"]{font:500 12px/1.4 Geist,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--bone);background:transparent;border:1px solid #eee9de55;border-radius:0;padding:15px 20px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin:6px 8px 6px 0;max-width:100%}
+.experience-workspace button:hover,.experience-workspace button[aria-selected=true]{background:#2ba89b;color:#050a0b;border-color:#2ba89b}
+.experience-workspace button:disabled{opacity:.45;cursor:not-allowed}.experience-workspace :focus-visible{outline:2px solid #65d5bd;outline-offset:4px}
+.experience-workspace svg{vertical-align:middle;flex-shrink:0;max-width:100%}.experience-workspace img,.experience-workspace canvas{max-width:100%;height:auto;object-fit:contain}
+.experience-workspace fieldset{border:0;padding:0;margin:24px 0}.experience-workspace legend{font-size:24px}.experience-workspace details{padding:22px 0;border-block-start:1px solid #eee9de33}.experience-workspace summary{cursor:pointer}.experience-workspace pre,.experience-workspace code{white-space:pre-wrap;overflow-wrap:anywhere}
+.experience-workspace [role=alert]{color:#ffada3}.experience-workspace [role=tablist]{display:flex;flex-wrap:wrap;border-bottom:1px solid #eee9de44;margin:24px 0}
+.experience-workspace .route-list>a,.experience-workspace .as-plugin-card,.experience-workspace dl>div{display:block;padding:28px 0;border-bottom:1px solid #eee9de33}
+.experience-workspace [class*=grid],.experience-workspace [class*=split],.experience-workspace [class*=toolbar]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.experience-workspace .as-plugin-grid{display:block}.experience-workspace .as-plugin-card{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.experience-workspace [class*=heading],.experience-workspace [class*=kicker],.experience-workspace [class*=eyebrow]{letter-spacing:.08em}
+.experience-workspace [class*=panel],.experience-workspace [class*=card]{border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.experience-workspace .as-render-stages{display:flex;flex-wrap:wrap;gap:24px;list-style:none;padding:0}.experience-workspace .as-render-stages li{border-top:1px solid #eee9de44;padding:16px}.experience-workspace .as-render-stages small{display:block}
+.experience-workspace [class*=tabs]{display:flex;flex-wrap:wrap}.experience-workspace .as-session-nav,.experience-workspace .as-session-footer{display:none}
+@media(max-width:700px){.experience-workspace [class*=grid],.experience-workspace [class*=split],.experience-workspace [class*=toolbar],.experience-workspace .as-plugin-card{grid-template-columns:1fr}.experience-workspace{padding:20px}.workspace-chapter{margin-top:32px}}
+
+/* An open chapter, with functional controls laid out as editorial rows. */
+.experience-workspace{background:linear-gradient(90deg,rgba(5,10,11,.96),rgba(5,10,11,.78));padding:clamp(20px,4vw,64px);border:0}
+.as-section-number{display:block;font:12px/1.4 Geist,sans-serif;color:var(--ember);margin-bottom:18px;letter-spacing:.15em}
+.as-panel-title{display:flex;align-items:flex-start;gap:22px}.as-icon-tile{margin-top:30px}.as-pair-panel{max-width:860px}.as-plugin-link-panel{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:32px;border-top:1px solid #eee9de33;padding:36px 0;margin-top:32px}.as-plugin-link-panel a{justify-self:start}
+@media(max-width:700px){.as-plugin-link-panel{grid-template-columns:1fr}.as-panel-title{gap:12px}}
+
+.experience-workspace button{border-radius:0!important;box-shadow:none!important;background:transparent!important;color:var(--bone)!important;border-color:#eee9de55!important}.experience-workspace button:hover,.experience-workspace button[aria-selected=true]{background:#2ba89b!important;color:#050a0b!important}.experience-workspace h2 span,.experience-workspace h3 span{color:var(--ember)!important}
+
+@media(max-width:700px){
+ .experience-workspace input,.experience-workspace select,.experience-workspace textarea{font-size:16px!important}
+ .experience-workspace [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ .experience-workspace [style*="gridTemplateColumns"]{grid-template-columns:minmax(0,1fr)!important}
+ .experience-workspace button{white-space:normal;overflow-wrap:anywhere}
+ .experience-workspace pre{max-width:100%;overflow:auto}
+}
+/* Shared natural material palette for the tool and session controls. */
+.experience-workspace{background:linear-gradient(135deg,#132218f5,#09150ff5);border-color:#c5c3a64d;box-shadow:0 30px 90px #0004}
+.experience-workspace input:not([type=color]),.experience-workspace select,.experience-workspace textarea{background-color:#0b1710!important;border-color:#b8c19d55!important}
+.experience-workspace button:hover,.experience-workspace button[aria-selected=true]{background:#b6be9e;color:#111d14;border-color:#d4d4b4}
+.experience-workspace input[type=checkbox],.experience-workspace input[type=radio]{accent-color:#b6be9e}.experience-workspace :focus-visible{outline-color:#d0c5a2}

@@ -119,7 +119,7 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
   }
 
   return <main className={`private-page ${unlocked ? 'private-page-unlocked' : ''} ${theme === 'light' ? 'private-page-light' : ''} ${smoothMode ? '' : 'private-page-still'}`}>
-    <iframe ref={sceneryRef} className="private-forest" src="/kage/forest.html" title="Forest atmosphere" tabIndex={-1} aria-hidden="true"/>
+    <iframe ref={sceneryRef} className="private-forest" src="/experience/forest.html" title="Forest atmosphere" tabIndex={-1} aria-hidden="true"/>
     <div className="private-sky" aria-hidden="true"><span/><span/><span/><span/><span/><span/><i/><i/><i/></div>
     <div className="private-lock-fx" aria-hidden="true"><span>♡</span><span>✦</span><span>✧</span><span>♥</span></div>
     {unlocked && <div className="private-romance-particles" aria-hidden="true"><span>🌹</span><span>✦</span><span>🌼</span><span>♡</span><span>✧</span><span>🌹</span><span>🦋</span><span>♥</span><span>🌼</span><span>✦</span><span>🌹</span><span>♡</span><span>🌼</span><span>✧</span><span>♥</span><span>🌹</span><span>🦋</span><span>🌼</span></div>}

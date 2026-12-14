@@ -71,7 +71,7 @@
       ]
     },
     {
-      "source": "/kage/:page.html",
+      "source": "/experience/:page.html",
       "headers": [
         {
           "key": "X-Frame-Options",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "source": "/kage/film/v6/:path*",
+      "source": "/experience/film/v6/:path*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "source": "/kage/film-media.json",
+      "source": "/experience/film-media.json",
       "headers": [
         {
           "key": "Cache-Control",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "source": "/kage/film/v7/:path*",
+      "source": "/experience/film/v7/:path*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -107,13 +107,7 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/kage/plugins.html",
-      "destination": "/session/plugins",
-      "permanent": true
-    }
-  ],
+  "redirects": [],
   "rewrites": [
     {
       "source": "/session/plugins",

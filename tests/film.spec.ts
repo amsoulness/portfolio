@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 for(const width of [390,1920]) test(`film layout ${width}`,async({page})=>{
  await page.setViewportSize({width,height:width===390?844:1080});
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/kage/index.html');
+ await page.goto('/experience/index.html');
  await expect(page.locator('#film-world img')).toBeVisible();
  await expect.poll(()=>page.locator('#film-world img').evaluate((e:HTMLImageElement)=>e.naturalWidth)).toBeGreaterThan(0);
  await expect(page.locator('#pre')).toBeHidden();
@@ -18,17 +18,17 @@ for(const width of [390,1920]) test(`film layout ${width}`,async({page})=>{
 });
 test('motion scrubs video and WebGL failure stays still',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto('/kage/index.html');
+ await page.goto('/experience/index.html');
  await page.evaluate(()=>localStorage.setItem('aslns-film-motion','on'));await page.reload();
  await page.mouse.wheel(0,200);
  await expect.poll(()=>page.locator('#film-world video').count()).toBeGreaterThan(0);
  await expect.poll(()=>page.locator('#film-world video').first().evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(0);
- await page.goto('/kage/index.html?webgl=0');await page.mouse.wheel(0,300);
+ await page.goto('/experience/index.html?webgl=0');await page.mouse.wheel(0,300);
  expect(await page.locator('#film-world video').count()).toBe(0);
 });
 for(const route of ['/tools','/session','/deploy','/plugins'])test(`route ${route}`,async({page})=>{
  await page.goto(route);const frame=page.frameLocator('iframe').first();
- await expect(frame.locator('#kage-workspace')).not.toBeEmpty();
+ await expect(frame.locator('#experience-workspace')).not.toBeEmpty();
  await expect(frame.locator('#film-world img')).toBeVisible();
 });
 
@@ -38,7 +38,7 @@ test('private invitation remains locked and scenery loads',async({page})=>{
  await page.reload();await expect(page.locator('input[type=password]')).toBeVisible();
 });
 test('pointer moves scenery and particles; pause stops both',async({page})=>{
- await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/kage/index.html');
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/experience/index.html');
  await page.evaluate(()=>localStorage.setItem('aslns-film-motion','on'));await page.reload();
  await page.mouse.move(1100,500);await expect(page.locator('#film-world canvas')).toBeVisible();
  await expect.poll(()=>page.locator('#film-world').evaluate(e=>e.style.transform)).toContain('translate3d');
@@ -50,7 +50,7 @@ test('pointer moves scenery and particles; pause stops both',async({page})=>{
 
 test('shared interface highlights and progress respect the motion toggle',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto('/kage/index.html');
+ await page.goto('/experience/index.html');
  await expect(page.locator('body')).toHaveClass(/film-ui-motion/);
  const card=page.locator('.card').first();await card.scrollIntoViewIfNeeded();await card.hover();
  await expect(card).toHaveClass(/film-lit/);
@@ -66,7 +66,7 @@ test('shared interface highlights and progress respect the motion toggle',async(
 for(const width of [390,1366])test(`native-height scene and crisp dock ${width}`,async({page})=>{
  await page.setViewportSize({width,height:width===390?844:768});
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto('/kage/index.html');
+ await page.goto('/experience/index.html');
  await page.evaluate(()=>localStorage.setItem('aslns-film-motion','on'));await page.reload();
  await page.mouse.wheel(0,120);
  await expect.poll(()=>page.locator('#film-world video').first().evaluate((v:HTMLVideoElement)=>v.videoHeight)).toBe(1080);

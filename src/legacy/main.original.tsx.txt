@@ -5,7 +5,7 @@ import App from './App.tsx'
 import './responsive.css'
 import './theme-motion.css'
 import './RichTypography.css'
-import './KageFlow.css'
+import './ExperienceFlow.css'
 import './Renovation.css'
 
 createRoot(document.getElementById('root')!).render(
