@@ -35,6 +35,24 @@
       ]
     },
     {
+      "source": "/session/deploy/render.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/session/deploy/render",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/tools/whatsapp.html",
       "headers": [
         {
@@ -192,6 +210,10 @@
     {
       "source": "/tools/whatsapp",
       "destination": "/tools/whatsapp.html"
+    },
+    {
+      "source": "/session/deploy/render",
+      "destination": "/session/deploy/render.html"
     },
     {
       "source": "/((?!api/).*)",

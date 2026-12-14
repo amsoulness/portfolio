@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Render Deployment | AMSOULNESS / ASLNS</title>
+  <meta name="description" content="Connect GitHub, configure Render resources and private bot update settings, and watch your Amsoulness deployment go live." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
+
+  <!-- Load Google Fonts for editorial display, body, serif, and monospace typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ASLNS DESIGN TOKENS & CURATED ACCENT PALETTES
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.86);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.94);
+      --topbar-bg: rgba(5, 5, 7, 0.90);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --backdrop-bg: rgba(3, 3, 5, 0.88);
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.16);
+      --crimson: #D6B26E;
+      --crimson-soft: rgba(214, 178, 110, 0.14);
+      --ok: #2DD4A0;
+      --ok-soft: rgba(45, 212, 160, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --err: #FF5263;
+      --err-soft: rgba(255, 82, 99, 0.14);
+
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.92);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.95);
+      --topbar-bg: rgba(243, 240, 232, 0.92);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+      --crimson-soft: rgba(154, 116, 43, 0.13);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #B91C1C;
+      --err-soft: rgba(185, 28, 28, 0.12);
+    }
+
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.15); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.12);
+    }
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.16); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13); --crimson: #9A742B; --crimson-soft: rgba(154, 116, 43, 0.13);
+    }
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15); --crimson: #F59E0B; --crimson-soft: rgba(245, 158, 11, 0.14);
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13); --crimson: #D97706; --crimson-soft: rgba(217, 119, 6, 0.13);
+    }
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13); --crimson: #A87E32; --crimson-soft: rgba(168, 126, 50, 0.13);
+    }
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Session-matched radial top gradient background */
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-soft), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { color: inherit; background: none; border: none; cursor: pointer; }
+    svg { display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-grotesk { font-family: var(--f-grotesk); letter-spacing: -0.02em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
+
+    /* ==========================================================================
+       SESSION AMBIENT ORBS, CONSTELLATION/COMET CANVAS, CURSOR AURA & TAP FX
+       ========================================================================== */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(96px);
+      opacity: 0.2;
+      transition: background-color 0.35s ease;
+    }
+    .ambient-orb-top {
+      width: 54vw;
+      height: 34vw;
+      min-width: 300px;
+      min-height: 200px;
+      top: -12%;
+      left: 18%;
+      background: var(--accent);
+      animation: sessionOrbFloat 12s ease-in-out infinite;
+    }
+    .ambient-orb-left {
+      width: 38vw;
+      height: 38vw;
+      min-width: 240px;
+      min-height: 240px;
+      bottom: 6%;
+      left: -8%;
+      background: var(--crimson);
+      opacity: 0.14;
+      animation: sessionOrbFloatAlt 14s ease-in-out infinite;
+    }
+    @keyframes sessionOrbFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(20px, -14px, 0) scale(1.05); }
+    }
+    @keyframes sessionOrbFloatAlt {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 16px, 0) scale(1.04); }
+    }
+
+    .mouse-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, var(--accent-soft) 0%, var(--accent-soft) 28%, transparent 72%);
+      filter: blur(18px);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+    body.aura-active .mouse-aura { opacity: 0.9; }
+
+    #rd-particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .tap-glow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+    .tap-pulse {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 45%, transparent 72%);
+      box-shadow: 0 0 26px var(--accent-soft);
+      transform: scale(0.35);
+      opacity: 0.85;
+      animation: sessionTapPulse 0.65s var(--ease) forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes sessionTapPulse {
+      0% { transform: scale(0.35); opacity: 0.85; }
+      100% { transform: scale(6.8); opacity: 0; }
+    }
+    .wave-burst-ring {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      margin-left: -13px;
+      margin-top: -13px;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      transform: scale(0.4);
+      opacity: 0.9;
+      animation: rdWaveRing 0.78s var(--ease) forwards;
+    }
+    @keyframes rdWaveRing {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(8.5); opacity: 0; }
+    }
+    .spark-dot {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      pointer-events: none;
+      z-index: 455;
+      animation: sessionSpark 0.58s var(--ease) forwards;
+    }
+    @keyframes sessionSpark {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.95; }
+      100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0); opacity: 0; }
+    }
+
+    /* Shutter Preloader */
+    .loader-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .loader-leaf {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.4%;
+      background: #050507;
+      transition: transform 0.56s var(--ease);
+      z-index: 1;
+    }
+    .loader-leaf-top { top: 0; border-bottom: 1px solid rgba(224, 45, 60, 0.32); }
+    .loader-leaf-bot { bottom: 0; border-top: 1px solid rgba(224, 45, 60, 0.32); }
+    .loader-gate.done .loader-leaf-top { transform: translate3d(0, -100%, 0); }
+    .loader-gate.done .loader-leaf-bot { transform: translate3d(0, 100%, 0); }
+    .loader-seam {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 680px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #F4F1EA;
+      transition: opacity 0.24s ease, transform 0.32s var(--ease);
+    }
+    .loader-gate.done .loader-seam { opacity: 0; transform: scale(0.96); }
+    .loader-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--f-mono);
+    }
+    .loader-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+    .loader-pct {
+      font-family: var(--f-display);
+      font-size: clamp(1.4rem, 3.6vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--crimson);
+    }
+    .loader-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(244, 241, 234, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      transition: width 0.08s linear;
+    }
+
+    .scroll-progress-bar {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top));
+      left: 0;
+      width: 0%;
+      height: 2px;
+      z-index: 210;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       TOPBAR & FULLSCREEN DRAWER
+       ========================================================================== */
+    .topbar, main, footer { position: relative; z-index: 2; }
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .monogram { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: 0.16em; }
+    .route-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover, .icon-btn:focus-visible { border-color: var(--accent); color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover { transform: translateX(10px); color: var(--accent); border-bottom-color: var(--accent); }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side {
+      padding: 26px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       WIZARD LAYOUT, STAGES, INTERACTIVE DECK & FORMS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding-top: calc(104px + env(safe-area-inset-top));
+      padding-bottom: 76px;
+    }
+
+    .rd-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    @keyframes rdKickerDecode {
+      0%, 100% { transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      35% { transform: translate3d(2px, -1px, 0); letter-spacing: 0.19em; }
+      75% { transform: translate3d(-2px, 1px, 0); letter-spacing: 0.14em; }
+    }
+    .eyebrow.is-decoding {
+      animation: rdKickerDecode 0.36s var(--ease);
+      color: var(--crimson);
+    }
+
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      transition: color 0.25s ease, letter-spacing 0.3s var(--ease), text-shadow 0.25s ease;
+    }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.72;
+      transition: width 0.34s var(--ease), background-color 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after { width: 100%; }
+    .interactive-heading.is-accented {
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      text-shadow: 0 0 24px var(--accent-soft);
+    }
+    .h-char {
+      display: inline-block;
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-5px) rotate(-2.5deg) scale(1.07);
+        color: var(--accent);
+        text-shadow: 0 5px 18px var(--accent-soft);
+      }
+    }
+
+    .rd-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .rd-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 8px;
+    }
+
+    /* Telemetry & Motion Deck */
+    .rd-telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .rd-telemetry-bar strong { color: var(--accent); }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+    .eq-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: rdEqBounce 1.05s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { height: 100%; animation-delay: 0.16s; background: var(--crimson); }
+    .eq-bars span:nth-child(3) { height: 65%; animation-delay: 0.32s; }
+    @keyframes rdEqBounce {
+      from { height: 26%; }
+      to { height: 100%; }
+    }
+    .deck-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .deck-chip {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      transition: transform 0.18s var(--ease), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .deck-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .deck-chip.is-active { background: var(--accent); border-color: var(--accent); color: #050507; }
+    [data-theme="light"] .deck-chip.is-active { color: #FFFDF9; }
+
+    .rd-marquee-strip {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 8px 0;
+      margin-bottom: 14px;
+      border-radius: var(--r-md);
+    }
+    .rd-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      animation: rdMqScroll 28s linear infinite;
+      will-change: transform;
+    }
+    .rd-marquee-track span strong { color: var(--accent); }
+    .rd-marquee-track span em { font-style: normal; color: var(--crimson); }
+    @keyframes rdMqScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .rd-scan-bar {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      margin-bottom: 18px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .rd-scan-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -34%;
+      width: 34%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--crimson), transparent);
+      animation: rdScanSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes rdScanSweep {
+      0% { left: -34%; }
+      100% { left: 100%; }
+    }
+
+    /* Circuit Connection Graphic */
+    .connection-graphic {
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      overflow: hidden;
+    }
+    .connection-graphic svg {
+      width: 100%;
+      max-height: 132px;
+      height: auto;
+    }
+    .wire-flow-dash {
+      stroke-dasharray: 18 14;
+      animation: rdWireFlow 3.2s linear infinite;
+    }
+    @keyframes rdWireFlow {
+      to { stroke-dashoffset: -64; }
+    }
+
+    /* 4-Stage Stepper */
+    .stages-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      list-style: none;
+      margin-bottom: 22px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .stages-list > li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 2px 10px;
+      padding: 14px 14px;
+      border-right: 1px solid var(--line);
+      color: var(--muted);
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    .stages-list > li:last-child { border-right: 0; }
+    .stage-idx {
+      grid-row: span 2;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      align-self: center;
+    }
+    .stages-list strong {
+      font-family: var(--f-grotesk);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .stages-list small {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+    .stages-list > li[aria-current="step"] {
+      background: var(--accent-soft);
+    }
+    .stages-list > li[aria-current="step"] .stage-idx,
+    .stages-list > li.complete .stage-idx {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #050507;
+    }
+    [data-theme="light"] .stages-list > li[aria-current="step"] .stage-idx,
+    [data-theme="light"] .stages-list > li.complete .stage-idx { color: #FFFDF9; }
+    .stages-list > li[aria-current="step"] strong,
+    .stages-list > li.complete strong { color: var(--accent); }
+
+    /* Main Wizard Card */
+    .wizard-card,
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .wizard-card::before,
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .wizard-card:hover::before,
+    .btn:hover::before { opacity: 1; }
+
+    .wizard-card {
+      padding: 32px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+      animation: rdCardSlide 0.34s var(--ease) both;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .wizard-card:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    @keyframes rdCardSlide {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes rdPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
+      50% { box-shadow: 0 0 28px 2px var(--accent-soft); }
+    }
+    .wizard-card.is-pulsing {
+      animation: rdPulseGlow 0.9s var(--ease);
+    }
+
+    .wizard-card h2 {
+      font-family: var(--f-display);
+      font-size: clamp(1.45rem, 3vw, 2.0rem);
+      font-weight: 800;
+      margin: 8px 0 12px;
+    }
+    .wizard-card > p {
+      font-size: 0.90rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .assurances-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .assurance-box {
+      padding: 18px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+    .assurance-box:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .assurance-box strong { font-size: 0.90rem; font-weight: 700; color: var(--ink); }
+    .assurance-box span { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+    .notice-box {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--line-strong);
+      font-size: 0.84rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    details.token-fallback {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-top: 20px;
+    }
+    details.token-fallback summary {
+      font-family: var(--f-grotesk);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--f-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 16px 0 7px;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .text-input:focus, .text-input:focus-visible,
+    .select-input:focus, .select-input:focus-visible {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .help-copy {
+      font-size: 0.80rem;
+      color: var(--muted);
+      line-height: 1.62;
+      margin: 7px 0 14px;
+    }
+    .help-copy a { text-decoration: underline; color: var(--accent); }
+    .help-copy code {
+      font-family: var(--f-mono);
+      font-size: 0.76rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--crimson);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 15px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      margin: 18px 0;
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .connected-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      font-family: var(--f-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .connected-bar button {
+      margin-left: auto;
+      font-size: 0.72rem;
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .key-block {
+      margin: 18px 0;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .key-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .key-row > input { flex: 1; min-width: 0; }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 18px;
+    }
+
+    .session-wrap {
+      display: flex;
+      align-items: center;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      padding-right: 8px;
+    }
+    .session-wrap input {
+      flex: 1;
+      min-width: 0;
+      border: 0 !important;
+      background: transparent !important;
+    }
+    .eye-btn {
+      padding: 6px 10px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .eye-btn:hover { color: var(--accent); background: var(--accent-soft); }
+
+    .review-box {
+      margin: 20px 0;
+      padding: 18px 20px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+    }
+    .review-box strong { display: block; font-size: 0.90rem; margin-bottom: 8px; }
+    .review-box ul { padding-left: 18px; font-size: 0.84rem; color: var(--muted); line-height: 1.85; }
+    .review-box p { font-size: 0.80rem; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, filter 0.2s ease;
+    }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-accent {
+      background: var(--accent);
+      color: #050507;
+      box-shadow: 0 10px 26px -8px var(--accent-soft);
+    }
+    [data-theme="light"] .btn-accent { color: #FFFDF9; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+    /* Deploy Log & Status */
+    .log-list {
+      list-style: none;
+      margin: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+    .log-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+    .working-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .spinner-ring {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2.5px solid var(--line-strong);
+      border-top-color: var(--accent);
+      animation: rdSpin 0.85s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes rdSpin { to { transform: rotate(360deg); } }
+
+    .done-panel {
+      text-align: center;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .done-panel h2 { color: var(--ok); }
+    .done-panel p { max-width: 620px; font-size: 0.88rem; color: var(--muted); }
+
+    .resources-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .resources-row a {
+      padding: 10px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .resources-row a:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .error-banner {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: var(--r-md);
+      background: var(--err-soft);
+      border: 1px solid var(--err);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      display: none;
+    }
+    .error-banner.visible { display: block; }
+
+    .bottom-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 18px 0 28px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 36px 0 calc(36px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 9900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (hover: none), (pointer: coarse) {
+      .mouse-aura { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb-top, .ambient-orb-left, .mouse-aura, .tap-pulse, .wave-burst-ring, .spark-dot,
+      .loader-leaf, .loader-seam, .loader-bar, .scroll-progress-bar, .eq-bars span,
+      .rd-marquee-track, .rd-scan-bar::after, .wire-flow-dash, .wizard-card, .spinner-ring {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .topbar .swatch-bar { display: none; }
+      .options-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .stages-list { grid-template-columns: repeat(2, 1fr); }
+      .stages-list > li:nth-child(2) { border-right: 0; }
+      .stages-list > li:nth-child(1),
+      .stages-list > li:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .assurances-grid, .fields-grid, .key-row { grid-template-columns: 1fr; flex-direction: column; }
+      main { padding-top: calc(92px + env(safe-area-inset-top)); }
+      .wizard-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shutter Preloader -->
+  <div id="loader-gate" class="loader-gate" title="Click or tap to skip">
+    <div class="loader-leaf loader-leaf-top"></div>
+    <div class="loader-leaf loader-leaf-bot"></div>
+    <div class="loader-seam">
+      <div class="loader-meta">
+        <span class="loader-tag">ASLNS // RENDER DEPLOYER</span>
+        <span id="loader-pct" class="loader-pct">000%</span>
+      </div>
+      <div class="loader-track">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Background System: Ambient Orbs, Particle Canvas, Mouse Aura & Tap FX -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-left"></div>
+  </div>
+  <canvas id="rd-particle-canvas" aria-hidden="true"></canvas>
+  <div id="mouse-aura" class="mouse-aura" aria-hidden="true"></div>
+  <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="/" class="monogram">ASLNS</a>
+        <span class="route-pill">RENDER DEPLOY</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/tools">Tools</a>
+        <a href="/session">Session</a>
+        <a href="/session/deploy" class="active">Deploy</a>
+        <a href="/session/plugins">Plugins</a>
+      </nav>
+
+      <div class="topbar-right">
+        <a href="/session/deploy" class="nav-pill-btn">Other hosts</a>
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button type="button" class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button type="button" class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button type="button" class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button type="button" class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button type="button" class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
+
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <button id="options-btn" type="button" class="options-btn" aria-label="Open Options Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="/" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+        <a href="/#projects" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+        <a href="/tools" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+        <a href="/session" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+        <a href="/session/deploy" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">Deploy</span></a>
+        <a href="/session/plugins" class="opt-item opt-nav"><span class="opt-num">06</span><span class="opt-label">Plugins</span></a>
+      </nav>
+
+      <div class="options-side">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button type="button" class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button type="button" class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button type="button" class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button type="button" class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button type="button" class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="/our-space" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;">Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="rd-head">
+        <div>
+          <div id="rd-kicker" class="eyebrow" data-base="YOUR BOT, ON RENDER" data-alt="GITHUB · RENDER · LIVE PIPELINE">YOUR BOT, ON RENDER</div>
+          <h1 id="rd-h1" class="rd-h1 interactive-heading" data-kicker="rd-kicker">Deploy on <span class="f-serif" style="color:var(--accent);">Render.</span></h1>
+          <p class="rd-sub">Connect GitHub. Configure your bot. Watch it go live.</p>
+        </div>
+        <a href="/session/deploy" class="btn btn-outline">&larr; Other hosts</a>
+      </section>
+
+      <!-- Telemetry & Motion Deck -->
+      <div class="rd-telemetry-bar" aria-label="Deployment Telemetry and Motion Deck">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>STAGE: <strong id="rd-stage-readout">01 GITHUB</strong></span>
+          <span>&middot;</span>
+          <span>SWARM: <strong id="rd-swarm-readout">FLOW</strong></span>
+        </div>
+        <div class="deck-controls">
+          <button type="button" class="deck-chip is-active" data-swarm="flow">FLOW</button>
+          <button type="button" class="deck-chip" data-swarm="orbit">ORBIT</button>
+          <button type="button" class="deck-chip" data-swarm="vortex">VORTEX</button>
+          <button type="button" id="btn-rd-burst" class="deck-chip">&#10022; WAVE BURST</button>
+          <button type="button" id="btn-rd-shock" class="deck-chip">&#9678; SHOCKWAVE</button>
+          <span>KL <strong id="rd-kl-clock">--:--</strong></span>
+        </div>
+      </div>
+
+      <div class="rd-marquee-strip" aria-hidden="true">
+        <div class="rd-marquee-track">
+          <span><strong>RENDER PIPELINE</strong> &bull; OAUTH &amp; TOKEN &bull; <em>2 SEPARATE API KEYS</em> &bull; PRIVATE ENV VARS &bull; <strong>LIVE STATUS POLLING</strong> &bull;</span>
+          <span><strong>RENDER PIPELINE</strong> &bull; OAUTH &amp; TOKEN &bull; <em>2 SEPARATE API KEYS</em> &bull; PRIVATE ENV VARS &bull; <strong>LIVE STATUS POLLING</strong> &bull;</span>
+        </div>
+      </div>
+
+      <div class="rd-scan-bar" aria-hidden="true"></div>
+
+      <!-- Decorative Connection Circuit Graphic -->
+      <div class="connection-graphic" aria-hidden="true">
+        <svg viewBox="0 0 640 170" fill="none">
+          <defs>
+            <linearGradient id="as-wire-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+              <stop offset="50%" stop-color="currentColor" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#as-wire-grad)" stroke-width="1.5">
+            <path d="M20 85h150l30-35h70M620 85H470l-30 35h-70M90 140h110l35-35h40M550 30H440l-35 35h-40" />
+            <path class="wire-flow-dash" d="M20 85h150l30-35h70M620 85H470l-30 35h-70M90 140h110l35-35h40M550 30H440l-35 35h-40" />
+          </g>
+          <g stroke="currentColor" stroke-opacity="0.45">
+            <circle cx="320" cy="85" r="62" stroke-dasharray="3 12" />
+            <circle cx="320" cy="85" r="46" stroke-dasharray="80 35" />
+          </g>
+          <circle cx="320" cy="85" r="33" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.45" />
+          <path d="m305 98 15-29 15 29m-24-9h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g fill="currentColor">
+            <circle cx="170" cy="85" r="3.2" />
+            <circle cx="470" cy="85" r="3.2" />
+            <circle cx="200" cy="140" r="3.2" />
+            <circle cx="440" cy="30" r="3.2" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 4 Wizard Stages -->
+      <ol id="stages-list" class="stages-list" aria-label="Deployment progress">
+        <li data-stage-idx="0" aria-current="step">
+          <span class="stage-idx">1</span>
+          <strong>GitHub</strong>
+          <small>Current step</small>
+        </li>
+        <li data-stage-idx="1">
+          <span class="stage-idx">2</span>
+          <strong>Configure</strong>
+          <small>Upcoming</small>
+        </li>
+        <li data-stage-idx="2">
+          <span class="stage-idx">3</span>
+          <strong>Deploy</strong>
+          <small>Upcoming</small>
+        </li>
+        <li data-stage-idx="3">
+          <span class="stage-idx">4</span>
+          <strong>Done</strong>
+          <small>Upcoming</small>
+        </li>
+      </ol>
+
+      <!-- Active Wizard Step Card -->
+      <section id="wizard-card" class="wizard-card" aria-label="GitHub"></section>
+
+      <p class="bottom-note">
+        <span>Setup tokens expire and are cleared from deployer memory. Your update key persists only on your bot’s Render service. Never share keys or sessions in public.</span>
+      </p>
+    </div>
+  </main>
+
+  <footer class="container">
+    <a href="/session/deploy">Other hosting options</a>
+    <a href="https://github.com/amsoulness/amsoulness-md" target="_blank" rel="noopener noreferrer">Amsoulness source</a>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var API = 'https://aslns-pairing-production.up.railway.app';
+      var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      /* 1. Shutter Preloader */
+      var loaderGate = document.getElementById('loader-gate');
+      var loaderPct = document.getElementById('loader-pct');
+      var loaderBar = document.getElementById('loader-bar');
+      var loaderDone = false;
+      var loaderTimer = null;
+
+      function setLoaderPct(val) {
+        var clamped = Math.min(100, Math.max(0, Math.round(val)));
+        if (loaderPct) loaderPct.textContent = String(clamped).padStart(3, '0') + '%';
+        if (loaderBar) loaderBar.style.width = clamped + '%';
+      }
+
+      function dismissLoader() {
+        if (loaderDone) return;
+        loaderDone = true;
+        clearTimeout(loaderTimer);
+        setLoaderPct(100);
+        if (!loaderGate) return;
+        loaderGate.classList.add('done');
+        loaderGate.style.pointerEvents = 'none';
+        setTimeout(function () {
+          if (loaderGate && loaderGate.parentNode) loaderGate.style.display = 'none';
+        }, 600);
+      }
+
+      if (loaderGate) {
+        loaderGate.addEventListener('click', dismissLoader);
+        loaderGate.addEventListener('touchstart', dismissLoader, { passive: true });
+      }
+      window.addEventListener('wheel', dismissLoader, { once: true, passive: true });
+      window.addEventListener('keydown', dismissLoader, { once: true });
+      loaderTimer = setTimeout(dismissLoader, 900);
+
+      var lStart = performance.now();
+      (function stepPre(now) {
+        if (loaderDone) return;
+        var p = Math.min(100, ((now - lStart) / 440) * 100);
+        setLoaderPct(p);
+        if (p >= 100) dismissLoader();
+        else requestAnimationFrame(stepPre);
+      })(lStart);
+
+      /* 2. Theme & Accent Swatches (Never store credentials in storage) */
+      var icSun = document.getElementById('ic-sun');
+      var icMoon = document.getElementById('ic-moon');
+      var metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (icSun) icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        if (icMoon) icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+      }
+
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.classList.toggle('active', s.dataset.acc === acc);
+        });
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+      }
+
+      try {
+        var st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        var sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var optThemeBtn = document.getElementById('opt-theme-btn');
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      if (optThemeBtn) optThemeBtn.addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () {
+          applyAccent(s.dataset.acc);
+          showToast('Palette: ' + s.title);
+        });
+      });
+
+      /* 3. Options Drawer */
+      var optionsBtn = document.getElementById('options-btn');
+      var optionsOverlay = document.getElementById('options-overlay');
+      function setOptionsOpen(open) {
+        if (!optionsBtn || !optionsOverlay) return;
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('scroll-locked', open);
+      }
+      if (optionsBtn) {
+        optionsBtn.addEventListener('click', function () {
+          setOptionsOpen(!optionsOverlay.classList.contains('open'));
+        });
+      }
+      if (optionsOverlay) {
+        optionsOverlay.addEventListener('click', function (e) {
+          if (e.target === optionsOverlay) setOptionsOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOptionsOpen(false);
+      });
+
+      /* 4. Live Kerala (IST) Clock & Scroll Bar */
+      var klClock = document.getElementById('rd-kl-clock');
+      function updateClock() {
+        if (!klClock) return;
+        try {
+          klClock.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date());
+        } catch (e) { klClock.textContent = 'LIVE'; }
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      var scrollBar = document.getElementById('scroll-progress-bar');
+      window.addEventListener('scroll', function () {
+        if (!scrollBar) return;
+        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollBar.style.width = (Math.min(1, Math.max(0, window.scrollY / max)) * 100).toFixed(1) + '%';
+      }, { passive: true });
+
+      /* 5. Cursor Aura, Tap Pulse/Sparks, Wave Rings & Constellation/Comet Particles */
+      var mouseAura = document.getElementById('mouse-aura');
+      var tapLayer = document.getElementById('tap-glow-layer');
+      var targetX = window.innerWidth * 0.5;
+      var targetY = window.innerHeight * 0.25;
+      var curX = targetX;
+      var curY = targetY;
+      var auraRaf = null;
+
+      function stepAura() {
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        if (mouseAura) {
+          mouseAura.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+        }
+        if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+          auraRaf = requestAnimationFrame(stepAura);
+        } else {
+          auraRaf = null;
+        }
+      }
+
+      if (isFinePointer && !prefersReduced && mouseAura) {
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          document.body.classList.add('aura-active');
+          if (!auraRaf) auraRaf = requestAnimationFrame(stepAura);
+        }, { passive: true });
+        document.addEventListener('pointerleave', function () {
+          document.body.classList.remove('aura-active');
+        });
+      }
+
+      function spawnTapPulse(px, py, withWave) {
+        if (prefersReduced || !tapLayer) return;
+        var pulse = document.createElement('span');
+        pulse.className = 'tap-pulse';
+        pulse.style.left = px + 'px';
+        pulse.style.top = py + 'px';
+        tapLayer.appendChild(pulse);
+        pulse.addEventListener('animationend', function () { pulse.remove(); }, { once: true });
+
+        if (withWave) {
+          var waveRing = document.createElement('span');
+          waveRing.className = 'wave-burst-ring';
+          waveRing.style.left = px + 'px';
+          waveRing.style.top = py + 'px';
+          tapLayer.appendChild(waveRing);
+          waveRing.addEventListener('animationend', function () { waveRing.remove(); }, { once: true });
+        }
+
+        for (var i = 0; i < 7; i++) {
+          var ang = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.3;
+          var dist = 24 + Math.random() * 28;
+          var sp = document.createElement('span');
+          sp.className = 'spark-dot';
+          sp.style.left = px + 'px';
+          sp.style.top = py + 'px';
+          sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+          sp.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+          tapLayer.appendChild(sp);
+          sp.addEventListener('animationend', function () { sp.remove(); }, { once: true });
+        }
+      }
+
+      var pCanvas = document.getElementById('rd-particle-canvas');
+      var pCtx = pCanvas ? pCanvas.getContext('2d') : null;
+      var isCompact = window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768);
+      var pW = window.innerWidth;
+      var pH = window.innerHeight;
+      var pLastW = pW;
+      var pLastH = pH;
+      var motes = [];
+      var bursts = [];
+      var comets = [];
+      var swarmMode = 'flow';
+      var pTime = 0;
+
+      function getPal() {
+        var s = getComputedStyle(document.documentElement);
+        return {
+          accent: s.getPropertyValue('--accent').trim() || '#E02D3C',
+          crimson: s.getPropertyValue('--crimson').trim() || '#D6B26E',
+          ink: s.getPropertyValue('--ink').trim() || '#F4F1EA'
+        };
+      }
+
+      function sizeParticles() {
+        if (!pCanvas || !pCtx) return;
+        pW = window.innerWidth;
+        pH = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.75);
+        pCanvas.width = Math.max(1, Math.floor(pW * dpr));
+        pCanvas.height = Math.max(1, Math.floor(pH * dpr));
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        motes.length = 0;
+        var count = isCompact ? 24 : 58;
+        for (var i = 0; i < count; i++) {
+          motes.push({
+            x: Math.random() * pW,
+            y: Math.random() * pH,
+            vx: (Math.random() - 0.5) * 0.82,
+            vy: (Math.random() - 0.5) * 0.82,
+            r: 1.2 + Math.random() * 1.7,
+            tone: i % 4 === 0 ? 'crimson' : (i % 2 === 0 ? 'accent' : 'ink')
+          });
+        }
+        comets.length = 0;
+        var cometCount = isCompact ? 2 : 4;
+        for (var c = 0; c < cometCount; c++) {
+          comets.push({
+            x: Math.random() * pW,
+            y: Math.random() * pH,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: (Math.random() - 0.5) * 2.2,
+            trail: [],
+            tone: c % 2 === 0 ? 'accent' : 'crimson'
+          });
+        }
+      }
+
+      function emitParticleBurst(bx, by, amt) {
+        if (prefersReduced) return;
+        var n = amt || 18;
+        var cap = isCompact ? 42 : 110;
+        for (var i = 0; i < n; i++) {
+          if (bursts.length >= cap) bursts.shift();
+          var a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.35;
+          var spd = 2.0 + Math.random() * 4.4;
+          bursts.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd,
+            r: 1.5 + Math.random() * 1.7,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.014,
+            tone: i % 3 === 0 ? 'crimson' : 'accent'
+          });
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          curX = e.clientX;
+          curY = e.clientY;
+          spawnTapPulse(e.clientX, e.clientY, false);
+          emitParticleBurst(e.clientX, e.clientY, isCompact ? 12 : 18);
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointermove', function (e) {
+        if (prefersReduced || isCompact) return;
+        if (Math.random() < 0.34 && bursts.length < 110) {
+          bursts.push({
+            x: e.clientX + (Math.random() - 0.5) * 8,
+            y: e.clientY + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 1.3,
+            vy: (Math.random() - 0.5) * 1.3,
+            r: 1.2 + Math.random() * 1.1,
+            life: 0.72,
+            decay: 0.038,
+            tone: Math.random() > 0.35 ? 'accent' : 'crimson'
+          });
+        }
+      }, { passive: true });
+
+      if (pCanvas && pCtx) {
+        sizeParticles();
+        initParticles();
+        window.addEventListener('resize', function () {
+          var dw = Math.abs(window.innerWidth - pLastW);
+          var dh = Math.abs(window.innerHeight - pLastH);
+          if (dw < 2 && dh < 140) return;
+          pLastW = window.innerWidth;
+          pLastH = window.innerHeight;
+          sizeParticles();
+          initParticles();
+        });
+
+        (function stepParticles() {
+          requestAnimationFrame(stepParticles);
+          if (document.hidden) return;
+          pTime += 0.015;
+          var pal = getPal();
+          pCtx.clearRect(0, 0, pW, pH);
+
+          for (var cIdx = 0; cIdx < comets.length; cIdx++) {
+            var cm = comets[cIdx];
+            var angC = pTime * 1.3 + cIdx * 1.6;
+            if (swarmMode === 'vortex') {
+              var dxVC = curX - cm.x;
+              var dyVC = curY - cm.y;
+              var dVC = Math.max(20, Math.hypot(dxVC, dyVC));
+              cm.vx = cm.vx * 0.94 + (-dyVC / dVC) * 0.34 + (dxVC / dVC) * 0.14;
+              cm.vy = cm.vy * 0.94 + (dxVC / dVC) * 0.34 + (dyVC / dVC) * 0.14;
+            } else {
+              cm.vx = cm.vx * 0.96 + Math.cos(angC) * 0.13;
+              cm.vy = cm.vy * 0.96 + Math.sin(angC) * 0.13;
+            }
+            var dxC = curX - cm.x;
+            var dyC = curY - cm.y;
+            var dC = Math.hypot(dxC, dyC);
+            if (dC < 210 && dC > 6) {
+              cm.vx += (-dyC / dC) * 0.22;
+              cm.vy += (dxC / dC) * 0.22;
+            }
+            cm.x += cm.vx;
+            cm.y += cm.vy;
+            if (cm.x < -20) cm.x = pW + 20;
+            if (cm.x > pW + 20) cm.x = -20;
+            if (cm.y < -20) cm.y = pH + 20;
+            if (cm.y > pH + 20) cm.y = -20;
+
+            cm.trail.push({ x: cm.x, y: cm.y });
+            if (cm.trail.length > (isCompact ? 6 : 11)) cm.trail.shift();
+
+            if (cm.trail.length > 1) {
+              pCtx.beginPath();
+              pCtx.moveTo(cm.trail[0].x, cm.trail[0].y);
+              for (var tIdx = 1; tIdx < cm.trail.length; tIdx++) {
+                pCtx.lineTo(cm.trail[tIdx].x, cm.trail[tIdx].y);
+              }
+              pCtx.strokeStyle = cm.tone === 'crimson' ? pal.crimson : pal.accent;
+              pCtx.lineWidth = 1.5;
+              pCtx.globalAlpha = 0.48;
+              pCtx.stroke();
+            }
+            pCtx.fillStyle = pal.ink;
+            pCtx.globalAlpha = 0.82;
+            pCtx.beginPath();
+            pCtx.arc(cm.x, cm.y, 1.9, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.globalAlpha = 1;
+
+          var linkDist = isCompact ? 0 : 102;
+          for (var i = 0; i < motes.length; i++) {
+            var m = motes[i];
+            if (swarmMode === 'vortex') {
+              var dxV = curX - m.x;
+              var dyV = curY - m.y;
+              var dV = Math.max(22, Math.hypot(dxV, dyV));
+              var pullV = dV < 340 ? 0.14 : 0.03;
+              m.vx += (-dyV / dV) * 0.16 - (dxV / dV) * pullV;
+              m.vy += (dxV / dV) * 0.16 - (dyV / dV) * pullV;
+            } else if (swarmMode === 'orbit') {
+              var dxO = curX - m.x;
+              var dyO = curY - m.y;
+              var dO = Math.max(24, Math.hypot(dxO, dyO));
+              m.vx += (-dyO / dO) * 0.072 + (dxO / dO) * 0.012;
+              m.vy += (dxO / dO) * 0.072 + (dyO / dO) * 0.012;
+            } else {
+              var wave = Math.sin(m.x * 0.003 + pTime) + Math.cos(m.y * 0.003 - pTime * 0.8);
+              m.vx += Math.cos(wave) * 0.042;
+              m.vy += Math.sin(wave) * 0.042;
+            }
+
+            var dx = m.x - curX;
+            var dy = m.y - curY;
+            var d = Math.hypot(dx, dy);
+            if (d < 160 && d > 1) {
+              var inf = (160 - d) / 160;
+              m.vx += (-dy / d) * inf * 0.30 + (dx / d) * inf * 0.06;
+              m.vy += (dx / d) * inf * 0.30 + (dy / d) * inf * 0.06;
+            }
+
+            m.vx *= 0.96;
+            m.vy *= 0.96;
+            m.x += m.vx;
+            m.y += m.vy;
+
+            if (m.x < -12) m.x = pW + 12;
+            if (m.x > pW + 12) m.x = -12;
+            if (m.y < -12) m.y = pH + 12;
+            if (m.y > pH + 12) m.y = -12;
+
+            if (linkDist > 0) {
+              for (var j = i - 1; j >= Math.max(0, i - 8); j--) {
+                var o = motes[j];
+                var pd = Math.hypot(m.x - o.x, m.y - o.y);
+                if (pd < linkDist) {
+                  pCtx.beginPath();
+                  pCtx.moveTo(m.x, m.y);
+                  pCtx.lineTo(o.x, o.y);
+                  pCtx.strokeStyle = pal.accent;
+                  pCtx.lineWidth = 0.6;
+                  pCtx.globalAlpha = (1 - pd / linkDist) * 0.16;
+                  pCtx.stroke();
+                }
+              }
+            }
+
+            pCtx.globalAlpha = 0.65;
+            pCtx.fillStyle = m.tone === 'crimson' ? pal.crimson : (m.tone === 'accent' ? pal.accent : pal.ink);
+            pCtx.beginPath();
+            pCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+
+          for (var bIdx = bursts.length - 1; bIdx >= 0; bIdx--) {
+            var bp = bursts[bIdx];
+            bp.vx *= 0.95;
+            bp.vy *= 0.95;
+            bp.x += bp.vx;
+            bp.y += bp.vy;
+            bp.life -= bp.decay;
+            if (bp.life <= 0) {
+              bursts.splice(bIdx, 1);
+              continue;
+            }
+            pCtx.globalAlpha = Math.max(0, bp.life * 0.85);
+            pCtx.fillStyle = bp.tone === 'crimson' ? pal.crimson : pal.accent;
+            pCtx.beginPath();
+            pCtx.arc(bp.x, bp.y, bp.r * bp.life, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.globalAlpha = 1;
+        })();
+      }
+
+      document.querySelectorAll('.deck-chip[data-swarm]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          swarmMode = chip.dataset.swarm || 'flow';
+          document.querySelectorAll('.deck-chip[data-swarm]').forEach(function (c) {
+            c.classList.toggle('is-active', c === chip);
+          });
+          var lbl = document.getElementById('rd-swarm-readout');
+          if (lbl) lbl.textContent = swarmMode.toUpperCase();
+          showToast('Swarm mode: ' + swarmMode.toUpperCase());
+        });
+      });
+
+      var rdBurstBtn = document.getElementById('btn-rd-burst');
+      if (rdBurstBtn) {
+        rdBurstBtn.addEventListener('click', function (e) {
+          var r = rdBurstBtn.getBoundingClientRect();
+          var bx = (e && typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (r.left + r.width * 0.5);
+          var by = (e && typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (r.top + r.height * 0.5);
+          spawnTapPulse(bx, by, true);
+          emitParticleBurst(bx, by, 26);
+          showToast('✦ Render Deploy wave burst emitted');
+        });
+      }
+
+      var rdShockBtn = document.getElementById('btn-rd-shock');
+      if (rdShockBtn) {
+        rdShockBtn.addEventListener('click', function (e) {
+          var r = rdShockBtn.getBoundingClientRect();
+          var bx = (e && typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (r.left + r.width * 0.5);
+          var by = (e && typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (r.top + r.height * 0.5);
+          spawnTapPulse(bx, by, true);
+          emitParticleBurst(bx, by, 28);
+          var wCard = document.getElementById('wizard-card');
+          if (wCard && !prefersReduced) {
+            wCard.classList.remove('is-pulsing');
+            void wCard.offsetWidth;
+            wCard.classList.add('is-pulsing');
+          }
+          showToast('◎ Shockwave & card pulse emitted');
+        });
+      }
+
+      document.querySelectorAll('.wizard-card, .btn').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          el.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+          el.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+        }, { passive: true });
+      });
+
+      document.querySelectorAll('.interactive-heading').forEach(function (h) {
+        if (isFinePointer && !prefersReduced) {
+          var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+          var textNodes = [];
+          var currentNode;
+          while ((currentNode = walker.nextNode())) {
+            if (currentNode.nodeValue && currentNode.nodeValue.trim().length > 0) textNodes.push(currentNode);
+          }
+          textNodes.forEach(function (tn) {
+            var frag = document.createDocumentFragment();
+            tn.nodeValue.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                var wrap = document.createElement('span');
+                wrap.style.display = 'inline-block';
+                wrap.style.whiteSpace = 'nowrap';
+                part.split('').forEach(function (ch) {
+                  var sp = document.createElement('span');
+                  sp.className = 'h-char';
+                  sp.textContent = ch;
+                  wrap.appendChild(sp);
+                });
+                frag.appendChild(wrap);
+              }
+            });
+            if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+          });
+        }
+        h.addEventListener('click', function (e) {
+          var on = h.classList.toggle('is-accented');
+          var kid = h.dataset.kicker;
+          if (kid) {
+            var kel = document.getElementById(kid);
+            if (kel) {
+              kel.classList.remove('is-decoding');
+              void kel.offsetWidth;
+              kel.classList.add('is-decoding');
+              kel.textContent = on ? (kel.dataset.alt || kel.textContent) : (kel.dataset.base || kel.textContent);
+              setTimeout(function () { kel.classList.remove('is-decoding'); }, 380);
+            }
+          }
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            spawnTapPulse(e.clientX, e.clientY, true);
+          }
+        });
+      });
+
+      /* ==========================================================================
+         RENDER DEPLOYMENT WIZARD STATE & EXACT API FLOW
+         ========================================================================== */
+      var oauthAvailable = null;
+      var githubToken = '';
+      var renderKey = '';
+      var updateKey = '';
+      var login = '';
+      var workspaces = [];
+      var ownerId = '';
+      var botName = 'aslns-bot-' + Math.random().toString(36).slice(2, 6);
+      var sessionVal = '';
+      var sudoVal = '';
+      var regionVal = 'singapore';
+      var useExistingDb = false;
+      var databaseUrlVal = '';
+      var showSession = false;
+      var confirmed = false;
+      var permission = false;
+
+      var currentStep = 0; // 0: GitHub, 1: Configure, 2: Deploy, 3: Done
+      var busy = ''; // '', 'github', 'render', 'launch'
+      var errorMsg = '';
+      var jobState = null;
+
+      var connectionId = null;
+      var pollTimer = null;
+      var mounted = true;
+
+      var stages = ['GitHub', 'Configure', 'Deploy', 'Done'];
+      var wizardCard = document.getElementById('wizard-card');
+      var stageReadout = document.getElementById('rd-stage-readout');
+
+      function makeTimeoutSignal(ms) {
+        if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+          return AbortSignal.timeout(ms);
+        }
+        var ctrl = new AbortController();
+        setTimeout(function () { ctrl.abort(); }, ms);
+        return ctrl.signal;
+      }
+
+      function apiRequest(path, method, payload) {
+        var headers = { 'Content-Type': 'application/json' };
+        if (connectionId) {
+          headers['Authorization'] = 'Bearer ' + connectionId;
+        }
+        var opts = {
+          method: method || 'GET',
+          signal: makeTimeoutSignal(30000),
+          credentials: 'omit',
+          headers: headers
+        };
+        if (payload !== undefined) {
+          opts.body = JSON.stringify(payload);
+        }
+        return fetch(API + path, opts).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (result) {
+            if (!response.ok) {
+              throw new Error((result && result.error) || 'The deployer could not complete this request.');
+            }
+            return result;
+          });
+        });
+      }
+
+      function updateStepperUI() {
+        var items = document.querySelectorAll('#stages-list > li');
+        items.forEach(function (li, idx) {
+          var isDone = currentStep > idx;
+          var isCur = currentStep === idx;
+          li.classList.toggle('complete', isDone);
+          if (isCur) {
+            li.setAttribute('aria-current', 'step');
+          } else {
+            li.removeAttribute('aria-current');
+          }
+          var idxBadge = li.querySelector('.stage-idx');
+          var smallEl = li.querySelector('small');
+          if (idxBadge) idxBadge.textContent = isDone ? '✓' : String(idx + 1);
+          if (smallEl) smallEl.textContent = isDone ? 'Complete' : (isCur ? 'Current step' : 'Upcoming');
+        });
+        if (stageReadout) {
+          stageReadout.textContent = String(currentStep + 1).padStart(2, '0') + ' ' + stages[currentStep].toUpperCase();
+        }
+      }
+
+      function safeExternalUrl(value) {
+        try {
+          var url = new URL(String(value || ''), window.location.href);
+          return url.protocol === 'https:' ? url.href : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function renderResourcesHtml(job) {
+        if (!job) return '';
+        var repoUrl = safeExternalUrl(job.repoUrl);
+        var databaseUrl = safeExternalUrl(job.databaseDashboard);
+        var dashboardUrl = safeExternalUrl(job.dashboardUrl);
+        if (!repoUrl && !databaseUrl && !dashboardUrl) return '';
+        var parts = ['<div class="resources-row">'];
+        if (repoUrl) {
+          parts.push('<a href="' + escapeAttr(repoUrl) + '" target="_blank" rel="noopener noreferrer">GitHub repository</a>');
+        }
+        if (databaseUrl) {
+          parts.push('<a href="' + escapeAttr(databaseUrl) + '" target="_blank" rel="noopener noreferrer">Database dashboard</a>');
+        }
+        if (dashboardUrl) {
+          parts.push('<a href="' + escapeAttr(dashboardUrl) + '" target="_blank" rel="noopener noreferrer">Service &amp; build logs</a>');
+        }
+        parts.push('</div>');
+        return parts.join('');
+      }
+
+      function escapeAttr(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderWizard() {
+        updateStepperUI();
+        if (!wizardCard) return;
+        wizardCard.setAttribute('aria-label', stages[currentStep]);
+        wizardCard.setAttribute('aria-busy', busy ? 'true' : 'false');
+
+        var html = '<span class="eyebrow">STEP ' + (currentStep + 1) + ' OF 4</span>';
+
+        if (currentStep === 0) {
+          var oauthLinkHref = API + '/api/render/oauth/start?origin=' + encodeURIComponent(window.location.origin);
+          html +=
+            '<h2>Connect GitHub</h2>' +
+            '<p>We’ll create a small public deployment repository in your account when you approve deployment. It contains a Dockerfile for Amsoulness, never your session or API keys.</p>' +
+            '<div class="assurances-grid">' +
+              '<div class="assurance-box"><strong>Your own repository</strong><span>A new deployment wrapper, with no changes to your existing repos.</span></div>' +
+              '<div class="assurance-box"><strong>Temporary credentials</strong><span>Setup credentials expire and are cleared from deployer memory. Your separate update key is saved only on your Render bot service.</span></div>' +
+            '</div>';
+
+          if (oauthAvailable === true) {
+            html += '<a class="btn btn-accent" href="' + escapeAttr(oauthLinkHref) + '">Continue with GitHub</a>';
+          } else if (oauthAvailable === false) {
+            html += '<p class="notice-box">One-click GitHub sign-in is awaiting site configuration. You can use a temporary GitHub token to run the full deployment workflow now.</p>';
+          }
+
+          var detailsOpen = oauthAvailable === false ? ' open' : '';
+          var summaryText = oauthAvailable ? 'Use a temporary GitHub token instead' : 'Connect with a GitHub token';
+
+          html +=
+            '<details class="token-fallback"' + detailsOpen + '>' +
+              '<summary>' + summaryText + '</summary>' +
+              '<form id="rd-github-form">' +
+                '<label for="rd-github" class="field-label">GitHub token</label>' +
+                '<input id="rd-github" type="password" class="text-input" value="' + escapeAttr(githubToken) + '" autocomplete="off" spellcheck="false" required placeholder="ghp_…" />' +
+                '<p class="help-copy">Use a short-lived classic token with only <code>public_repo</code>. That permission can write your public repositories; this wizard only creates the deployment repository you approve. <a href="https://github.com/settings/tokens/new?description=Amsoulness%20Render%20deployment&scopes=public_repo" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a>.</p>' +
+                '<label class="consent-row" for="rd-gh-consent">' +
+                  '<input id="rd-gh-consent" type="checkbox"' + (permission ? ' checked' : '') + ' />' +
+                  '<span>I authorize Amsoulness to use this token to verify my GitHub account and create my public deployment repository.</span>' +
+                '</label>' +
+                '<button type="submit" class="btn btn-accent" id="btn-connect-gh"' + ((!permission || !githubToken || !!busy) ? ' disabled' : '') + '>' +
+                  (busy === 'github' ? 'Connecting…' : 'Connect GitHub') +
+                '</button>' +
+              '</form>' +
+            '</details>';
+        } else if (currentStep === 1) {
+          var wsOptions = '<option value="">' + (workspaces.length ? 'Select a workspace' : 'Connect Render first') + '</option>';
+          workspaces.forEach(function (w) {
+            wsOptions += '<option value="' + escapeAttr(w.id) + '"' + (w.id === ownerId ? ' selected' : '') + '>' + escapeHtml(w.name) + '</option>';
+          });
+
+          var regionPairs = [
+            ['singapore', 'Singapore'],
+            ['oregon', 'Oregon'],
+            ['ohio', 'Ohio'],
+            ['virginia', 'Virginia'],
+            ['frankfurt', 'Frankfurt']
+          ];
+          var regionOpts = '';
+          regionPairs.forEach(function (pair) {
+            regionOpts += '<option value="' + pair[0] + '"' + (pair[0] === regionVal ? ' selected' : '') + '>' + pair[1] + '</option>';
+          });
+
+          html +=
+            '<div class="connected-bar">' +
+              '<span>Connected as @' + escapeHtml(login) + '</span>' +
+              '<button type="button" id="btn-disconnect-top">Disconnect</button>' +
+            '</div>' +
+            '<h2>Configure your bot</h2>' +
+            '<p>Create two separate keys in Render Account Settings → API Keys: “Amsoulness Deploy” for setup and “Amsoulness Updates” for future WhatsApp updates. Both must access the workspace you select. The update key is installed privately during this first deployment; no later .renderkey setup is needed.</p>' +
+            '<div class="key-block">' +
+              '<label for="rd-render" class="field-label">1. Deployment API key — temporary setup</label>' +
+              '<div class="key-row">' +
+                '<input id="rd-render" type="password" class="text-input" autocomplete="off" spellcheck="false" value="' + escapeAttr(renderKey) + '" placeholder="' + (workspaces.length ? 'Render connected — key cleared from this form' : 'rnd_…') + '" />' +
+                '<button type="button" id="btn-verify-render" class="btn btn-outline"' + ((!renderKey || !!busy) ? ' disabled' : '') + '>' +
+                  (busy === 'render' ? 'Checking…' : (workspaces.length ? 'Reconnect' : 'Connect Render')) +
+                '</button>' +
+              '</div>' +
+              '<p class="help-copy"><a href="https://dashboard.render.com/u/settings#api-keys" target="_blank" rel="noopener noreferrer">Get a Render API key</a>. The deployment key creates resources and is cleared from deployer memory when the job finishes. Never paste either key into GitHub or a public chat.</p>' +
+            '</div>' +
+            '<form id="rd-launch-form">' +
+              '<div class="key-block">' +
+                '<label for="rd-update-key" class="field-label">2. Bot update API key — saved privately on Render</label>' +
+                '<input id="rd-update-key" type="password" class="text-input" value="' + escapeAttr(updateKey) + '" autocomplete="off" spellcheck="false" required minlength="20" maxlength="204" pattern="rnd_[A-Za-z0-9_\\-]{16,200}" placeholder="A different rnd_… key" />' +
+                '<p class="help-copy">Create a separate key with permission to deploy services in the same workspace. We verify workspace access, then set it as your bot’s private RENDER_API_KEY environment variable. It stays there for .update start / .update beta and is never committed to GitHub. Revoke it in Render when you no longer need bot updates.</p>' +
+              '</div>' +
+              '<div class="fields-grid">' +
+                '<div>' +
+                  '<label for="rd-owner" class="field-label">Render workspace</label>' +
+                  '<select id="rd-owner" class="select-input"' + (!workspaces.length ? ' disabled' : '') + ' required>' + wsOptions + '</select>' +
+                '</div>' +
+                '<div>' +
+                  '<label for="rd-region" class="field-label">Region</label>' +
+                  '<select id="rd-region" class="select-input">' + regionOpts + '</select>' +
+                '</div>' +
+                '<div>' +
+                  '<label for="rd-name" class="field-label">Bot name on Render</label>' +
+                  '<input id="rd-name" type="text" class="text-input" value="' + escapeAttr(botName) + '" required minlength="3" maxlength="40" pattern="[a-z][a-z0-9\\-]{1,38}[a-z0-9]" />' +
+                  '<p class="help-copy">Repository: ' + escapeHtml(login) + '/' + escapeHtml(botName) + '-deploy</p>' +
+                '</div>' +
+                '<div>' +
+                  '<label for="rd-sudo" class="field-label">Owner WhatsApp number</label>' +
+                  '<input id="rd-sudo" type="tel" inputmode="tel" class="text-input" value="' + escapeAttr(sudoVal) + '" required placeholder="Country code + number" />' +
+                '</div>' +
+              '</div>' +
+              '<label for="rd-session" class="field-label">Your session string</label>' +
+              '<div class="session-wrap">' +
+                '<input id="rd-session" type="' + (showSession ? 'text' : 'password') + '" class="text-input" autocomplete="off" spellcheck="false" value="' + escapeAttr(sessionVal) + '" required placeholder="ASLNS~…" />' +
+                '<button type="button" id="btn-toggle-session" class="eye-btn" aria-label="' + (showSession ? 'Hide session' : 'Show session') + '">' + (showSession ? 'HIDE' : 'SHOW') + '</button>' +
+              '</div>' +
+              '<p class="help-copy"><a href="/session" target="_blank" rel="noopener noreferrer">Generate a session</a>, then paste the complete value here.</p>' +
+              '<label class="consent-row" for="rd-existing-db" style="margin:14px 0;">' +
+                '<input id="rd-existing-db" type="checkbox"' + (useExistingDb ? ' checked' : '') + ' />' +
+                '<span>Use an existing PostgreSQL database</span>' +
+              '</label>';
+
+          if (useExistingDb) {
+            html +=
+              '<label for="rd-database" class="field-label">PostgreSQL connection URL</label>' +
+              '<input id="rd-database" type="password" class="text-input" autocomplete="off" spellcheck="false" value="' + escapeAttr(databaseUrlVal) + '" required placeholder="postgresql://…" />';
+          }
+
+          html +=
+              '<div class="review-box">' +
+                '<strong>What this deployment creates</strong>' +
+                '<ul>' +
+                  '<li>A public GitHub repository: <code>' + escapeHtml(botName) + '-deploy</code></li>' +
+                  '<li>' + (useExistingDb ? 'Uses the PostgreSQL URL you provide' : 'A free Render PostgreSQL database') + '</li>' +
+                  '<li>A free Render web service with private bot settings</li>' +
+                '</ul>' +
+                '<p>Free Render databases expire after 30 days. Free web services can sleep. If a free resource is unavailable, deployment stops; no paid plan is substituted.</p>' +
+              '</div>' +
+              '<label class="consent-row" for="rd-confirm-deploy">' +
+                '<input id="rd-confirm-deploy" type="checkbox"' + (confirmed ? ' checked' : '') + ' />' +
+                '<span>I authorize this repository and these Render resources to be created using my credentials, and my WhatsApp session and separate update API key to be saved as private environment variables on my Render bot service.</span>' +
+              '</label>' +
+              '<button type="submit" id="btn-launch-deploy" class="btn btn-accent"' + ((!confirmed || !workspaces.length || !!busy) ? ' disabled' : '') + '>' +
+                (busy === 'launch' ? 'Starting deployment…' : 'Create and deploy my bot') +
+              '</button>' +
+            '</form>';
+        } else if (currentStep === 2) {
+          var isJobErr = jobState && jobState.phase === 'error';
+          html +=
+            '<h2>' + (isJobErr ? 'Deployment needs attention' : 'Building your Amsoulness bot') + '</h2>' +
+            '<p>' + (isJobErr ? 'Use the resource links below to inspect anything already created. Nothing is deleted automatically.' : 'Keep this page open to follow progress. Your repository, database and service are created in your own accounts.') + '</p>';
+
+          if (jobState && Array.isArray(jobState.steps) && jobState.steps.length) {
+            html += '<ol class="log-list">';
+            jobState.steps.forEach(function (st) {
+              html += '<li><span>✓</span><span>' + escapeHtml(st.message || '') + '</span></li>';
+            });
+            html += '</ol>';
+          }
+
+          if (!isJobErr) {
+            var depStatusLabel = (jobState && jobState.deploymentStatus)
+              ? ('Render status: ' + String(jobState.deploymentStatus).replaceAll('_', ' '))
+              : 'Waiting for Render…';
+            html +=
+              '<div class="working-bar">' +
+                '<div class="spinner-ring" aria-hidden="true"></div>' +
+                '<span>' + escapeHtml(depStatusLabel) + '</span>' +
+              '</div>';
+          }
+
+          if (jobState && jobState.error) {
+            html += '<p class="error-banner visible" role="alert">' + escapeHtml(jobState.error) + '</p>';
+          }
+
+          if (isJobErr) {
+            html += '<div style="margin-top:16px;"><button type="button" id="btn-clear-after-err" class="btn btn-outline">Clear connection and start again</button></div>';
+          }
+
+          html += renderResourcesHtml(jobState);
+        } else if (currentStep === 3) {
+          html +=
+            '<div class="done-panel">' +
+              '<h2>Your bot is live.</h2>' +
+              '<p>Render reports a live deployment. Open WhatsApp and send <code>.ping</code> or <code>.list</code> from your owner account to check your bot.</p>' +
+              '<p class="help-copy">Setup credentials have been cleared from deployer memory. Your separate update key is already configured privately on your Render service. Send .update in WhatsApp to check for future updates; no .renderkey setup is needed.</p>' +
+            '</div>' +
+            renderResourcesHtml(jobState);
+        }
+
+        if (errorMsg) {
+          html += '<p class="error-banner visible" role="alert">' + escapeHtml(errorMsg) + '</p>';
+        }
+
+        wizardCard.innerHTML = html;
+        bindWizardEvents();
+      }
+
+      function bindWizardEvents() {
+        var ghForm = document.getElementById('rd-github-form');
+        var ghInput = document.getElementById('rd-github');
+        var ghConsent = document.getElementById('rd-gh-consent');
+        var connectGhBtn = document.getElementById('btn-connect-gh');
+
+        function syncGhBtn() {
+          if (connectGhBtn) {
+            connectGhBtn.disabled = !permission || !githubToken || !!busy;
+          }
+        }
+
+        if (ghInput) {
+          ghInput.addEventListener('input', function () {
+            githubToken = ghInput.value;
+            syncGhBtn();
+          });
+        }
+        if (ghConsent) {
+          ghConsent.addEventListener('change', function () {
+            permission = !!ghConsent.checked;
+            syncGhBtn();
+          });
+        }
+        if (ghForm) {
+          ghForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!permission || busy) return;
+            busy = 'github';
+            errorMsg = '';
+            renderWizard();
+
+            apiRequest('/api/render/connect', 'POST', { token: githubToken })
+              .then(function (d) {
+                if (!mounted) return;
+                connectionId = d.id;
+                githubToken = '';
+                login = d.login || '';
+                currentStep = 1;
+              })
+              .catch(function (err) {
+                if (!mounted) return;
+                errorMsg = (err && err.message) || 'GitHub connection failed.';
+              })
+              .finally(function () {
+                if (!mounted) return;
+                busy = '';
+                renderWizard();
+              });
+          });
+        }
+
+        var discTop = document.getElementById('btn-disconnect-top');
+        if (discTop) {
+          discTop.addEventListener('click', function () { void disconnectAll(); });
+        }
+
+        var clearAfterErr = document.getElementById('btn-clear-after-err');
+        if (clearAfterErr) {
+          clearAfterErr.addEventListener('click', function () { void disconnectAll(); });
+        }
+
+        var rdKeyInput = document.getElementById('rd-render');
+        var verifyRdBtn = document.getElementById('btn-verify-render');
+        var launchForm = document.getElementById('rd-launch-form');
+        var updateKeyInput = document.getElementById('rd-update-key');
+        var ownerSelect = document.getElementById('rd-owner');
+        var regionSelect = document.getElementById('rd-region');
+        var nameInput = document.getElementById('rd-name');
+        var sudoInput = document.getElementById('rd-sudo');
+        var sessionInput = document.getElementById('rd-session');
+        var toggleSessBtn = document.getElementById('btn-toggle-session');
+        var existingDbChk = document.getElementById('rd-existing-db');
+        var dbUrlInput = document.getElementById('rd-database');
+        var confirmChk = document.getElementById('rd-confirm-deploy');
+        var launchBtn = document.getElementById('btn-launch-deploy');
+
+        function syncLaunchBtn() {
+          if (launchBtn) {
+            launchBtn.disabled = !confirmed || !workspaces.length || !!busy;
+          }
+        }
+
+        if (rdKeyInput) {
+          rdKeyInput.addEventListener('input', function () {
+            renderKey = rdKeyInput.value;
+            if (verifyRdBtn) verifyRdBtn.disabled = !renderKey || !!busy;
+          });
+        }
+        if (verifyRdBtn) {
+          verifyRdBtn.addEventListener('click', function () {
+            if (!renderKey || busy) return;
+            busy = 'render';
+            errorMsg = '';
+            renderWizard();
+
+            apiRequest('/api/render/workspaces', 'POST', { apiKey: renderKey })
+              .then(function (d) {
+                if (!mounted) return;
+                workspaces = Array.isArray(d.workspaces) ? d.workspaces : [];
+                ownerId = workspaces[0] ? workspaces[0].id : '';
+                renderKey = '';
+              })
+              .catch(function (err) {
+                if (!mounted) return;
+                errorMsg = (err && err.message) || 'Render connection failed.';
+              })
+              .finally(function () {
+                if (!mounted) return;
+                busy = '';
+                renderWizard();
+              });
+          });
+        }
+
+        if (updateKeyInput) {
+          updateKeyInput.addEventListener('input', function () { updateKey = updateKeyInput.value; });
+        }
+        if (ownerSelect) {
+          ownerSelect.addEventListener('change', function () { ownerId = ownerSelect.value; });
+        }
+        if (regionSelect) {
+          regionSelect.addEventListener('change', function () { regionVal = regionSelect.value; });
+        }
+        if (nameInput) {
+          nameInput.addEventListener('input', function () {
+            botName = nameInput.value.toLowerCase();
+            nameInput.value = botName;
+          });
+        }
+        if (sudoInput) {
+          sudoInput.addEventListener('input', function () { sudoVal = sudoInput.value; });
+        }
+        if (sessionInput) {
+          sessionInput.addEventListener('input', function () { sessionVal = sessionInput.value; });
+        }
+        if (toggleSessBtn) {
+          toggleSessBtn.addEventListener('click', function () {
+            showSession = !showSession;
+            renderWizard();
+          });
+        }
+        if (existingDbChk) {
+          existingDbChk.addEventListener('change', function () {
+            useExistingDb = !!existingDbChk.checked;
+            renderWizard();
+          });
+        }
+        if (dbUrlInput) {
+          dbUrlInput.addEventListener('input', function () { databaseUrlVal = dbUrlInput.value; });
+        }
+        if (confirmChk) {
+          confirmChk.addEventListener('change', function () {
+            confirmed = !!confirmChk.checked;
+            syncLaunchBtn();
+          });
+        }
+
+        if (launchForm) {
+          launchForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!confirmed || busy) return;
+            busy = 'launch';
+            errorMsg = '';
+            renderWizard();
+
+            var bodyPayload = {
+              confirm: true,
+              configureUpdates: true,
+              updateApiKey: updateKey.trim(),
+              name: botName,
+              session: sessionVal.trim(),
+              sudo: sudoVal.replace(/[^0-9]/g, ''),
+              ownerId: ownerId,
+              region: regionVal,
+              existingDatabaseUrl: useExistingDb ? databaseUrlVal.trim() : ''
+            };
+
+            apiRequest('/api/render/deploy', 'POST', bodyPayload)
+              .then(function (jobData) {
+                if (!mounted) return;
+                sessionVal = '';
+                databaseUrlVal = '';
+                updateKey = '';
+                jobState = jobData;
+                currentStep = 2;
+                busy = '';
+                renderWizard();
+
+                function pollStatus() {
+                  apiRequest('/api/render/status', 'GET')
+                    .then(function (current) {
+                      if (!mounted) return;
+                      errorMsg = '';
+                      jobState = current;
+                      if (current && current.phase === 'live') {
+                        currentStep = 3;
+                        renderWizard();
+                        return;
+                      }
+                      if (current && current.phase === 'error') {
+                        renderWizard();
+                        return;
+                      }
+                      renderWizard();
+                      pollTimer = setTimeout(pollStatus, 3000);
+                    })
+                    .catch(function (err) {
+                      if (!mounted) return;
+                      errorMsg = (err && err.message) || 'Status unavailable. Retrying automatically; keep this page open.';
+                      renderWizard();
+                      pollTimer = setTimeout(pollStatus, 3000);
+                    });
+                }
+
+                pollStatus();
+              })
+              .catch(function (err) {
+                if (!mounted) return;
+                busy = '';
+                errorMsg = (err && err.message) || 'Deployment could not start.';
+                renderWizard();
+              });
+          });
+        }
+      }
+
+      function disconnectAll() {
+        clearTimeout(pollTimer);
+        pollTimer = null;
+        var p = Promise.resolve();
+        if (connectionId) {
+          p = apiRequest('/api/render/connection', 'DELETE').catch(function () {});
+        }
+        return p.finally(function () {
+          connectionId = null;
+          login = '';
+          workspaces = [];
+          ownerId = '';
+          renderKey = '';
+          updateKey = '';
+          githubToken = '';
+          sessionVal = '';
+          databaseUrlVal = '';
+          currentStep = 0;
+          errorMsg = '';
+          jobState = null;
+          confirmed = false;
+          permission = false;
+          busy = '';
+          renderWizard();
+          showToast('Disconnected and cleared session state');
+        });
+      }
+
+      fetch(API + '/api/render/config', {
+        method: 'GET',
+        signal: makeTimeoutSignal(30000),
+        credentials: 'omit'
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!mounted) return;
+          oauthAvailable = Boolean(d && d.githubOAuthAvailable);
+          renderWizard();
+        })
+        .catch(function () {
+          if (!mounted) return;
+          oauthAvailable = false;
+          renderWizard();
+        });
+
+      var hashParams = new URLSearchParams(window.location.hash.slice(1));
+      var ticket = hashParams.get('ticket');
+      if (ticket) {
+        window.history.replaceState({}, '', window.location.pathname);
+        busy = 'github';
+        renderWizard();
+        apiRequest('/api/render/ticket', 'POST', { ticket: ticket })
+          .then(function (d) {
+            if (!mounted) return;
+            connectionId = d.id;
+            login = d.login || '';
+            currentStep = 1;
+          })
+          .catch(function (err) {
+            if (!mounted) return;
+            errorMsg = (err && err.message) || 'Could not exchange GitHub OAuth ticket.';
+          })
+          .finally(function () {
+            if (!mounted) return;
+            busy = '';
+            renderWizard();
+          });
+      }
+
+      renderWizard();
+
+      window.addEventListener('pagehide', function () {
+        mounted = false;
+        clearTimeout(pollTimer);
+      });
+    })();
+  </script>
+</body>
+</html>
