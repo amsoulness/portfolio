@@ -23,7 +23,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    const result = await get(PAGE_PATH, { access: 'private' })
+    // The private page can be replaced independently of the app deployment.
+    // Bypass Blob's cache so authenticated visitors receive the latest HTML.
+    const result = await get(PAGE_PATH, { access: 'private', useCache: false })
     if (!result || result.statusCode !== 200 || !result.stream) return unavailable(res, 404)
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     if (Number.isSafeInteger(result.blob.size)) res.setHeader('Content-Length', String(result.blob.size))
