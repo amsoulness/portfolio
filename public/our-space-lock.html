@@ -1892,8 +1892,10 @@
       cipherStream.textContent = `0x${a}${b}·${c}${d}`;
     }
   }
+  // Keep one decorative readout when motion is reduced; avoid continuously
+  // changing glyphs for visitors who asked for a calmer interface.
   scrambleLockCipher();
-  window.setInterval(scrambleLockCipher, 280);
+  if (!reduced) window.setInterval(scrambleLockCipher, 280);
 
   const canvas = document.getElementById('session-particle-canvas');
   const ctx = canvas?.getContext('2d', { alpha: true });
