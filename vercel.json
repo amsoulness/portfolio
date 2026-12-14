@@ -114,6 +114,10 @@
       "destination": "/session/plugins.html"
     },
     {
+      "source": "/our-space",
+      "destination": "/our-space-lock.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
