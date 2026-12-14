@@ -1,9 +1,20 @@
 import { Readable } from 'node:stream'
-import { pipeline } from 'node:stream/promises'
 import { get } from '@vercel/blob'
 import { hasPrivateSession } from './_private-session.js'
 
 const PAGE_PATH = 'our-space/private-page.html'
+const MAX_PAGE_BYTES = 5 * 1024 * 1024
+
+async function readPage(stream) {
+  const chunks = []
+  let size = 0
+  for await (const chunk of Readable.fromWeb(stream)) {
+    size += chunk.length
+    if (size > MAX_PAGE_BYTES) throw new Error('Private page exceeded the response size limit')
+    chunks.push(chunk)
+  }
+  return Buffer.concat(chunks, size).toString('utf8')
+}
 
 function unavailable(res, statusCode) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -28,12 +39,24 @@ export default async function handler(req, res) {
     // Bypass Blob's cache so authenticated visitors receive the latest HTML.
     const result = await get(PAGE_PATH, { access: 'private', useCache: false })
     if (!result || result.statusCode !== 200 || !result.stream) return unavailable(res, 404)
+    let html = await readPage(result.stream)
+    html = html
+      .replace('saved permanently in this browser.', 'saved securely in our private space and shared across devices.')
+      .replace('SAVED IN BROWSER', 'SYNCING SHARED KEEPSAKE…')
+      .replace('if (Array.isArray(parsedKeepsakes) && parsedKeepsakes.length > 0)', 'if (Array.isArray(parsedKeepsakes))')
+
+    if (!html.includes('/our-space-keepsakes.js')) {
+      const clientScript = '<script src="/our-space-keepsakes.js" defer></script>'
+      html = /<\/body\s*>/i.test(html)
+        ? html.replace(/<\/body\s*>/i, `${clientScript}</body>`)
+        : `${html}${clientScript}`
+    }
+
+    const responseBody = Buffer.from(html)
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
-    // Private Blob reads can report a zero size even while their stream has
-    // data. A Content-Length: 0 header makes browsers discard the whole page.
-    if (Number.isSafeInteger(result.blob.size) && result.blob.size > 0) res.setHeader('Content-Length', String(result.blob.size))
+    res.setHeader('Content-Length', String(responseBody.byteLength))
     res.status(200)
-    await pipeline(Readable.fromWeb(result.stream), res)
+    res.end(responseBody)
     return
   } catch {
     if (res.headersSent) {
