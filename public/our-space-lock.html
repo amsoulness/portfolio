@@ -349,6 +349,15 @@
       pointer-events: none;
     }
 
+    /* The public lock keeps the original scene effects without its private-page code. */
+    html.lock-only #session-particle-canvas { opacity: 0.72; }
+    html.lock-only .mouse-aura {
+      width: 300px;
+      height: 300px;
+      filter: none;
+      background: radial-gradient(circle, rgba(224, 45, 60, 0.14) 0%, rgba(214, 178, 110, 0.08) 30%, transparent 72%);
+    }
+
     
     .h-char {
       display: inline-block;
@@ -1818,6 +1827,224 @@
 </footer>
 
 <script>(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isCompact = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+  document.documentElement.classList.add('lock-only');
+  if (reduced) document.documentElement.classList.add('motion-paused');
+
+  // Restore the lock screen's ambient effects from the supplied page source.
+  // This block only drives presentation; authentication remains server-side below.
+  const auraEl = document.getElementById('mouse-aura');
+  const tapLayer = document.getElementById('tap-glow-layer');
+  let targetX = window.innerWidth * 0.5;
+  let targetY = window.innerHeight * 0.25;
+  let curX = targetX;
+  let curY = targetY;
+  let auraRaf = 0;
+
+  function stepAura() {
+    curX += (targetX - curX) * 0.14;
+    curY += (targetY - curY) * 0.14;
+    if (auraEl) auraEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+    if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) auraRaf = requestAnimationFrame(stepAura);
+    else auraRaf = 0;
+  }
+
+  function spawnTapGlow(x, y) {
+    if (!tapLayer || reduced) return;
+    const pulse = document.createElement('span');
+    pulse.className = 'tap-pulse';
+    pulse.style.left = `${x}px`;
+    pulse.style.top = `${y}px`;
+    tapLayer.appendChild(pulse);
+    pulse.addEventListener('animationend', () => pulse.remove(), { once: true });
+    for (let i = 0; i < 7; i++) {
+      const angle = Math.PI * 2 * i / 7 + (Math.random() - 0.5) * 0.3;
+      const distance = 24 + Math.random() * 28;
+      const spark = document.createElement('span');
+      spark.className = 'spark-particle';
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      spark.style.setProperty('--dx', `${(Math.cos(angle) * distance).toFixed(1)}px`);
+      spark.style.setProperty('--dy', `${(Math.sin(angle) * distance).toFixed(1)}px`);
+      tapLayer.appendChild(spark);
+      spark.addEventListener('animationend', () => spark.remove(), { once: true });
+    }
+  }
+
+  const canvas = document.getElementById('session-particle-canvas');
+  const ctx = canvas?.getContext('2d', { alpha: true });
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let motes = [];
+  let comets = [];
+  let bursts = [];
+  let time = 0;
+  let frameId = 0;
+  let lastFrame = 0;
+  const saveData = Boolean(navigator.connection?.saveData);
+
+  function palette() {
+    const styles = getComputedStyle(document.documentElement);
+    return {
+      accent: styles.getPropertyValue('--accent').trim() || '#E02D3C',
+      gold: styles.getPropertyValue('--crimson').trim() || '#D6B26E',
+      ink: styles.getPropertyValue('--ink').trim() || '#F4F1EA'
+    };
+  }
+
+  function sizeCanvas() {
+    if (!canvas || !ctx) return;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.5);
+    canvas.width = Math.max(1, Math.floor(width * dpr));
+    canvas.height = Math.max(1, Math.floor(height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const moteCount = saveData ? 16 : (isCompact ? 26 : 64);
+    motes = Array.from({ length: moteCount }, (_, i) => ({
+      x: Math.random() * width, y: Math.random() * height,
+      z: 0.55 + Math.random() * 0.9,
+      vx: (Math.random() - 0.5) * 0.85, vy: (Math.random() - 0.5) * 0.85,
+      r: 1.1 + Math.random() * 1.8,
+      tone: i % 4 === 0 ? 'gold' : (i % 2 === 0 ? 'accent' : 'ink')
+    }));
+    comets = Array.from({ length: isCompact ? 2 : 4 }, (_, i) => ({
+      x: Math.random() * width, y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 2.2, vy: (Math.random() - 0.5) * 2.2,
+      trail: [], tone: i % 2 === 0 ? 'accent' : 'gold'
+    }));
+  }
+
+  function addBurst(x, y, amount) {
+    if (reduced) return;
+    for (let i = 0; i < amount; i++) {
+      if (bursts.length >= (isCompact ? 42 : 90)) bursts.shift();
+      const angle = Math.PI * 2 * i / amount + (Math.random() - 0.5) * 0.35;
+      const speed = 2 + Math.random() * 4.5;
+      bursts.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        r: 1.5 + Math.random() * 1.7, life: 1, decay: 0.025 + Math.random() * 0.015,
+        tone: i % 3 === 0 ? 'gold' : 'accent' });
+    }
+  }
+
+  function drawScene(now = performance.now()) {
+    if (!canvas || !ctx) return;
+    if (!reduced && document.hidden) { frameId = 0; return; }
+    const frameGap = isCompact ? 40 : 24;
+    if (!reduced && now - lastFrame < frameGap) { frameId = requestAnimationFrame(drawScene); return; }
+    lastFrame = now;
+    time += 0.015;
+    const colors = palette();
+    ctx.clearRect(0, 0, width, height);
+
+    for (const comet of comets) {
+      if (!reduced) {
+        const angle = time * 1.3 + comets.indexOf(comet) * 1.6;
+        comet.vx = comet.vx * 0.96 + Math.cos(angle) * 0.13;
+        comet.vy = comet.vy * 0.96 + Math.sin(angle) * 0.13;
+        const dx = curX - comet.x, dy = curY - comet.y, distance = Math.hypot(dx, dy);
+        if (distance < 210 && distance > 6) { comet.vx += (-dy / distance) * 0.22; comet.vy += (dx / distance) * 0.22; }
+        comet.x += comet.vx; comet.y += comet.vy;
+        if (comet.x < -20) comet.x = width + 20;
+        if (comet.x > width + 20) comet.x = -20;
+        if (comet.y < -20) comet.y = height + 20;
+        if (comet.y > height + 20) comet.y = -20;
+        comet.trail.push({ x: comet.x, y: comet.y });
+        if (comet.trail.length > (isCompact ? 6 : 11)) comet.trail.shift();
+      }
+      if (comet.trail.length > 1) {
+        ctx.beginPath(); ctx.moveTo(comet.trail[0].x, comet.trail[0].y);
+        for (let i = 1; i < comet.trail.length; i++) ctx.lineTo(comet.trail[i].x, comet.trail[i].y);
+        ctx.strokeStyle = comet.tone === 'gold' ? colors.gold : colors.accent;
+        ctx.lineWidth = 1.2; ctx.globalAlpha = 0.34; ctx.stroke();
+      }
+      ctx.fillStyle = colors.ink; ctx.globalAlpha = 0.72;
+      ctx.beginPath(); ctx.arc(comet.x, comet.y, 1.7, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    const maxLink = isCompact ? 0 : 92;
+    for (let i = 0; i < motes.length; i++) {
+      const mote = motes[i];
+      if (!reduced) {
+        const field = Math.sin(mote.x * 0.003 + time) + Math.cos(mote.y * 0.003 - time * 0.8);
+        mote.vx += Math.cos(field) * 0.042; mote.vy += Math.sin(field) * 0.042;
+        const dx = mote.x - curX, dy = mote.y - curY, distance = Math.hypot(dx, dy);
+        if (distance < 175 && distance > 1) {
+          const force = (175 - distance) / 175;
+          mote.vx += (-dy / distance) * force * 0.34 + (dx / distance) * force * 0.07;
+          mote.vy += (dx / distance) * force * 0.34 + (dy / distance) * force * 0.07;
+        }
+        mote.vx *= 0.96; mote.vy *= 0.96; mote.x += mote.vx; mote.y += mote.vy;
+        if (mote.x < -12) mote.x = width + 12;
+        if (mote.x > width + 12) mote.x = -12;
+        if (mote.y < -12) mote.y = height + 12;
+        if (mote.y > height + 12) mote.y = -12;
+      }
+      if (maxLink > 0) {
+        for (let j = i - 1; j >= Math.max(0, i - 9); j--) {
+          const other = motes[j], distance = Math.hypot(mote.x - other.x, mote.y - other.y);
+          if (distance < maxLink) {
+            ctx.beginPath(); ctx.moveTo(mote.x, mote.y); ctx.lineTo(other.x, other.y);
+            ctx.strokeStyle = colors.accent; ctx.lineWidth = 0.6;
+            ctx.globalAlpha = (1 - distance / maxLink) * 0.13; ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 0.52 * mote.z;
+      ctx.fillStyle = mote.tone === 'gold' ? colors.gold : (mote.tone === 'accent' ? colors.accent : colors.ink);
+      ctx.beginPath(); ctx.arc(mote.x, mote.y, mote.r * mote.z, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const burst = bursts[i];
+      burst.vx *= 0.95; burst.vy *= 0.95; burst.x += burst.vx; burst.y += burst.vy; burst.life -= burst.decay;
+      if (burst.life <= 0) { bursts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, burst.life * 0.8);
+      ctx.fillStyle = burst.tone === 'gold' ? colors.gold : colors.accent;
+      ctx.beginPath(); ctx.arc(burst.x, burst.y, burst.r * burst.life, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduced) frameId = requestAnimationFrame(drawScene);
+  }
+
+  if (canvas && ctx) {
+    sizeCanvas();
+    if (reduced) drawScene();
+    else if (!document.hidden) frameId = requestAnimationFrame(drawScene);
+    window.addEventListener('resize', () => { sizeCanvas(); if (reduced) drawScene(); }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && frameId) { cancelAnimationFrame(frameId); frameId = 0; }
+      else if (!document.hidden && !reduced && !frameId) frameId = requestAnimationFrame(drawScene);
+    });
+  }
+
+  if (isFinePointer && !reduced) {
+    document.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      targetX = event.clientX; targetY = event.clientY;
+      document.body.classList.add('aura-active');
+      if (!auraRaf) auraRaf = requestAnimationFrame(stepAura);
+      if (!isCompact && Math.random() < 0.35 && bursts.length < 90) {
+        bursts.push({ x: event.clientX, y: event.clientY,
+          vx: (Math.random() - 0.5) * 1.3, vy: (Math.random() - 0.5) * 1.3,
+          r: 1.2 + Math.random() * 1.1, life: 0.7, decay: 0.04,
+          tone: Math.random() > 0.35 ? 'accent' : 'gold' });
+      }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => document.body.classList.remove('aura-active'));
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (typeof event.clientX !== 'number' || typeof event.clientY !== 'number') return;
+    targetX = curX = event.clientX; targetY = curY = event.clientY;
+    spawnTapGlow(event.clientX, event.clientY);
+    addBurst(event.clientX, event.clientY, isCompact ? 12 : 18);
+  }, { passive: true });
+
   const form = document.getElementById('unlock-form');
   const input = document.getElementById('passkey-input');
   const submit = document.getElementById('unlock-submit-btn');
@@ -1847,8 +2074,5 @@
   const clock = document.getElementById('lock-kl-clock');
   const updateClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date()); };
   updateClock(); window.setInterval(updateClock, 1000);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) document.documentElement.classList.add('motion-paused');
-  document.documentElement.classList.add('lock-only');
 })();</script></body>
 </html>
