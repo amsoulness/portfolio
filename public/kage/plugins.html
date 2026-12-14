@@ -1,1066 +1,2161 @@
 <!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ASLNS — Emmanuel Cherian | Code × Cinema · Bot Plugins Catalog</title>
+  <meta name="description" content="ASLNS Bot Plugins Catalog by Emmanuel Cherian (@ft.aslns) — browse, search, and copy install links for all 54 Raganork bot plugins." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
 
-<html lang="en">
-<head><script>function __threeuiStorageImage(...args){const image=new Image(...args);const property=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");Object.defineProperty(image,"src",{configurable:true,get(){return property.get.call(this)},set(value){try{const url=new URL(value,document.baseURI);if(this.crossOrigin===null&&(url.href.startsWith("https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/")||url.origin===new URL(document.baseURI).origin))this.crossOrigin="anonymous"}catch{}property.set.call(this,value)}});return image;}
-</script>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Plugins for your bot. | ASLNS</title>
-<meta content="Copy an install command and send it to your bot from your owner account." name="description"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-<style>
-/* ============================================================= tokens */
-:root{
-  --ink:#05070a;          /* page black */
-  --ink-2:#0a0e12;        /* raised black */
-  --bone:#dfe7e0;         /* the pale sage white of the wordmark */
-  --bone-dim:#aab4ad;
-  --muted:#78837c;
-  --line:rgba(223,231,224,.13);
-  --line-soft:rgba(223,231,224,.07);
-  --vermilion:#e0231c;
-  --ember:#ff5a3c;
-  --gold:#c9a24a;
-  --pad:clamp(20px, 3.4vw, 56px);
-  --nav-h:84px;
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --ease-out:cubic-bezier(.16,1,.3,1);
-  --ease-io:cubic-bezier(.65,0,.35,1);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{ -webkit-text-size-adjust:100%; scroll-behavior:auto; }
-body{
-  margin:0; background:var(--ink); color:var(--bone);
-  font-family:'Onest',system-ui,-apple-system,'Helvetica Neue',sans-serif;
-  font-weight:300; font-size:16px; line-height:1.6;
-  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-body.is-locked{ overflow:hidden; height:100vh; }
-::selection{ background:var(--vermilion); color:#fff; }
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  <style>
+    /* ==========================================================================
+       ASLNS DESIGN TOKENS & CURATED PALETTES (DEFAULT: DARK + CRIMSON-LAB)
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.86);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.94);
+      --topbar-bg: rgba(5, 5, 7, 0.90);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --backdrop-bg: rgba(3, 3, 5, 0.88);
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.16);
+      --crimson: #D6B26E;
+      --crimson-soft: rgba(214, 178, 110, 0.14);
+      --ok: #2DD4A0;
+      --ok-soft: rgba(45, 212, 160, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --err: #FF5263;
+      --err-soft: rgba(255, 82, 99, 0.14);
 
-/* ============================================================= layers */
-#gl{
-  position:fixed; inset:0; width:100%; height:100%;
-  display:block; z-index:0; background:#05070a;
-}
-#grain{
-  position:fixed; inset:-1px; z-index:60; pointer-events:none;
-  opacity:.055; mix-blend-mode:overlay;
-  background-repeat:repeat; background-size:180px 180px;
-}
-#vignette{
-  position:fixed; inset:0; z-index:55; pointer-events:none;
-  background:radial-gradient(125% 95% at 50% 42%, transparent 40%, rgba(2,4,6,.55) 100%);
-}
-.page{ position:relative; z-index:10; }
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* ============================================================= type */
-.eyebrow{
-  font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
-  color:var(--bone-dim); text-shadow:0 1px 16px rgba(3,6,8,.9);
-}
-.jp{ font-family:'NotoJP','Onest',sans-serif; font-weight:400; }
-h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
-.display{
-  text-transform:uppercase; line-height:1.055; letter-spacing:-.012em;
-  font-weight:400; text-shadow:0 2px 34px rgba(3,6,8,.72);
-}
-.h-hero{ font-size:clamp(26px,3.05vw,46px); }
-.h-sec{ font-size:clamp(30px,4.0vw,60px); }
-.body-lg{ font-size:clamp(14px,1.02vw,17px); line-height:1.72; color:#b4bfb7; font-weight:300; text-shadow:0 1px 20px rgba(3,6,8,.88); }
-.body{ font-size:14px; line-height:1.68; color:#9aa5a0; font-weight:300; text-shadow:0 1px 18px rgba(3,6,8,.85); }
-.num{ font-size:clamp(26px,2.5vw,36px); font-weight:300; letter-spacing:-.02em; color:var(--bone); font-variant-numeric:tabular-nums; }
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.92);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.95);
+      --topbar-bg: rgba(243, 240, 232, 0.92);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+      --crimson-soft: rgba(154, 116, 43, 0.13);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #B91C1C;
+      --err-soft: rgba(185, 28, 28, 0.12);
+    }
 
-/* ============================================================= reveal */
-[data-rv]{ opacity:0; }
-[data-rv="up"]{ transform:translate3d(0,26px,0); }
-[data-rv="fade"]{ transform:none; }
-[data-rv].rv-in{ opacity:1; transform:none;
-  transition:opacity .9s var(--ease-out), transform 1.05s var(--ease-out); }
-.mask-line{ display:block; overflow:hidden; }
-.mask-line:not(.word-reveal) > span{ display:block; transform:translate3d(0,110%,0); }
-.rv-in .mask-line:not(.word-reveal) > span, .mask-line:not(.word-reveal).rv-in > span{ transform:none; }
-.mask-line:not(.word-reveal) > span{ transition:transform 1.05s var(--ease-out); }
-.word-mask{ display:inline-block; overflow:hidden; vertical-align:top; }
-.word{
-  display:inline-block; opacity:0; transform:translate3d(0,112%,0); will-change:transform,opacity;
-  transition:transform .82s var(--ease-out), opacity .5s var(--ease-out);
-  transition-delay:var(--word-delay,0ms);
-}
-.word-reveal.rv-in .word{ opacity:1; transform:none; }
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.15); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.12);
+    }
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.16); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13); --crimson: #9A742B; --crimson-soft: rgba(154, 116, 43, 0.13);
+    }
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15); --crimson: #F59E0B; --crimson-soft: rgba(245, 158, 11, 0.14);
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13); --crimson: #D97706; --crimson-soft: rgba(217, 119, 6, 0.13);
+    }
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13); --crimson: #A87E32; --crimson-soft: rgba(168, 126, 50, 0.13);
+    }
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.13);
+    }
 
-/* ============================================================= preloader */
-#pre{
-  position:fixed; inset:0; z-index:100; background:#05070a;
-  display:flex; align-items:center; justify-content:center;
-  transition:opacity .8s var(--ease), visibility .8s;
-}
-#pre.done{ opacity:0; visibility:hidden; pointer-events:none; }
-.pre-in{ width:min(420px,74vw); text-align:center; }
-.pre-mark{ margin:0 auto 26px; width:44px; height:44px; opacity:.9; }
-.pre-mark svg{ width:100%; height:100%; display:block; }
-.pre-jp{ font-size:12px; letter-spacing:.5em; color:var(--bone-dim); margin-bottom:20px; }
-.pre-bar{ position:relative; height:1px; background:rgba(223,231,224,.14); overflow:hidden; }
-.pre-bar i{ position:absolute; inset:0 100% 0 0; background:var(--bone); transition:right .35s linear; }
-.pre-meta{ display:flex; justify-content:space-between; margin-top:12px;
-  font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
-.pre-meta b{ font-weight:500; color:var(--bone-dim); font-variant-numeric:tabular-nums; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ============================================================= nav */
-.nav{
-  /* Width comes from --vw, not from right:0. A fixed element resolves its
-     inset against the initial containing block, and the page's own horizontal
-     overflow makes that block wider than the screen — 437 against a 390 phone,
-     860 against a 768 tablet — which carried the burger off the right edge.
-     --vw is the layout viewport, written on every resize. */
-  position:fixed; top:0; left:0; width:var(--vw, 100%); height:var(--nav-h); z-index:50;
-  display:flex; align-items:center; gap:24px; padding:0 var(--pad);
-  transition:transform .55s var(--ease);
-}
-/* The sticky wash sits on its own layer rather than on the bar. A
-   backdrop-filter promotes its element to the containing block for any
-   position:fixed descendant, and the bar holds the mobile menu sheet — put the
-   blur here and the sheet was measured against an 84px bar instead of the
-   frame, for as long as the blur took to fade. */
-.nav::before{
-  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:rgba(5,7,10,.62);
-  backdrop-filter:blur(14px) saturate(1.1); -webkit-backdrop-filter:blur(14px) saturate(1.1);
-  opacity:0; transition:opacity .5s linear;
-}
-.nav.stuck::before{ opacity:1; }
-.nav::after{
-  content:''; position:absolute; left:var(--pad); right:var(--pad); bottom:0; height:1px;
-  background:var(--line-soft); opacity:0; transition:opacity .5s;
-}
-.nav.stuck::after{ opacity:1; }
-.nav.hide{ transform:translate3d(0,-101%,0); }
-.brand{ display:flex; align-items:center; gap:11px; flex:0 0 auto; }
-.brand svg{ width:34px; height:34px; display:block; }
-.brand-tx{ display:flex; flex-direction:column; line-height:1; gap:3px; }
-.brand-tx b{ font-size:12px; font-weight:500; letter-spacing:.26em; }
-.brand-tx i{ font-style:normal; font-size:8px; letter-spacing:.34em; color:var(--muted); }
-.nav-links{ display:flex; gap:clamp(18px,2.6vw,46px); margin-left:auto; }
-.nav-link{
-  position:relative; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--bone-dim); display:block; height:15px; line-height:15px; overflow:hidden;
-}
-.nav-link span{ display:block; height:15px; line-height:15px; transition:transform .55s var(--ease-out), color .3s; }
-.nav-link .alt{ position:absolute; inset:0; transform:translate3d(0,100%,0); color:var(--bone); letter-spacing:.32em; }
-.nav-link:hover span{ transform:translate3d(0,-100%,0); }
-.nav-link:hover .alt{ transform:none; }
-.nav-link.on{ color:var(--bone); }
-.nav-link.on::after{ content:''; position:absolute; left:0; bottom:0; width:100%; height:1px; background:var(--vermilion); }
-.nav-burger{ margin-left:clamp(18px,2.6vw,42px); width:26px; height:16px; position:relative; flex:0 0 auto; }
-.nav-burger i{ position:absolute; right:0; height:1.5px; background:var(--bone); transition:width .45s var(--ease-out), transform .45s var(--ease-out); }
-.nav-burger i:nth-child(1){ top:4px; width:26px; }
-.nav-burger i:nth-child(2){ top:11px; width:17px; }
-.nav-burger:hover i:nth-child(2){ width:26px; }
-.nav-burger:hover i:nth-child(1){ width:17px; }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
 
-/* ============================================================= hero */
-.hero{ position:relative; min-height:100svh; padding:0 var(--pad); display:flex; flex-direction:column; }
-.hero::before{ content:''; position:absolute; left:0; right:0; top:0; height:46%; pointer-events:none;
-  background:linear-gradient(rgba(3,6,9,.72), rgba(3,6,9,.34) 46%, transparent); }
-.hero-top{ padding-top:calc(var(--nav-h) + clamp(12px,2.6vh,34px)); max-width:min(560px,46vw); position:relative; z-index:2; }
-.hero-top .eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:20px; }
-.hero-top .eyebrow .dot{ width:5px; height:5px; border-radius:50%; background:var(--vermilion); box-shadow:0 0 10px var(--vermilion); }
-.hero h1{ margin-bottom:18px; }
-.hero-sub{ max-width:322px; text-shadow:0 1px 26px rgba(3,6,8,.95); }
-.hero-spacer{ flex:1 1 auto; min-height:clamp(140px,26vh,300px); }
-.hero-foot{ padding-bottom:clamp(22px,4.2vh,42px); position:relative; z-index:2; }
-.hero-cue{ display:flex; align-items:center; justify-content:flex-end; gap:12px; margin-bottom:14px;
-  font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
-.hero-cue .track{ width:54px; height:1px; background:var(--line); position:relative; overflow:hidden; }
-.hero-cue .track i{ position:absolute; inset:0; background:var(--bone); transform-origin:left;
-  animation:cue 2.8s var(--ease-io) infinite; }
-.chapters{
-  display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(14px,2.4vw,40px);
-  border-top:1px solid var(--line-soft); padding-top:18px;
-}
-.chip{ display:flex; gap:14px; align-items:flex-start; cursor:pointer; }
-.chip .num{ line-height:1; flex:0 0 auto; transition:color .4s, transform .5s var(--ease-out); }
-.chip .tx{ min-width:0; padding-top:3px; }
-.chip b{ display:block; font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--bone-dim); margin-bottom:6px; transition:color .4s;
-  text-shadow:0 1px 16px rgba(3,6,8,.9); }
-.chip p{ margin:0; font-size:11px; line-height:1.5; color:#7d8781; max-width:22ch;
-  transition:color .4s; }
-.chip:hover .num{ color:var(--ember); transform:translate3d(0,-2px,0); }
-.chip:hover b{ color:var(--bone); }
-.chip:hover p{ color:var(--bone-dim); }
-.chip.on .num{ color:var(--ember); }
-.chip.on b{ color:var(--bone); }
-/* the floating window: a generated Sanmon still carried over the hero */
-.peek{
-  position:absolute; z-index:2; right:clamp(78px,11vw,190px); top:clamp(132px,25vh,238px);
-  width:clamp(150px,16vw,262px); display:block;
-  transition:transform .8s var(--ease-out);
-}
-.peek-fr{ display:block; aspect-ratio:16/10;
-  background:linear-gradient(180deg, rgba(3,6,9,.04) 24%, rgba(3,6,9,.48) 100%),
-    url('assets/kage-sanmon-preview.webp') center / cover no-repeat;
-  outline:1px solid rgba(223,231,224,.16); outline-offset:-1px;
-  box-shadow:0 34px 70px -30px rgba(0,0,0,.9); transition:outline-color .5s; }
-.peek:hover{ transform:translate3d(0,-5px,0); }
-.peek:hover .peek-fr{ outline-color:rgba(223,231,224,.42); }
-.peek-play{ position:absolute; top:0; right:0; left:0; bottom:auto; aspect-ratio:16/10;
-  display:grid; place-items:center; pointer-events:none; }
-.peek-play svg{ width:clamp(30px,3.2vw,46px); height:auto; filter:drop-shadow(0 2px 12px rgba(0,0,0,.7));
-  transition:transform .55s var(--ease-out); }
-.peek:hover .peek-play svg{ transform:scale(1.14); }
-.peek-cap{ display:flex; align-items:baseline; gap:9px; margin-top:9px; }
-.peek-cap b{ font-size:11px; font-weight:400; letter-spacing:.24em; color:var(--bone-dim); }
-.peek-cap i{ font-style:normal; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
-@media (max-width:820px){ .peek{ display:none; } }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 0%, var(--accent-soft), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
 
-.hero-side{
-  position:absolute; z-index:2; right:var(--pad); top:50%; transform:translateY(-50%);
-  display:flex; flex-direction:column; align-items:center; gap:14px; pointer-events:none;
-}
-.hero-side .v{ writing-mode:vertical-rl; font-size:13px; letter-spacing:.62em; color:rgba(223,231,224,.5); }
-@keyframes cue{ 0%{transform:scaleX(0)} 42%{transform:scaleX(1)} 100%{transform:scaleX(1) translateX(100%)} }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { color: inherit; background: none; border: none; cursor: pointer; }
 
-/* ============================================================= sections */
-.sec{ position:relative; padding:clamp(88px,15vh,190px) var(--pad); }
-.sec::before{
-  content:''; position:absolute; inset:-22% -4%; z-index:-1; pointer-events:none;
-  background:radial-gradient(110% 62% at 30% 50%, rgba(4,7,10,.88), rgba(4,7,10,.62) 42%, rgba(4,7,10,.18) 74%, rgba(4,7,10,0));
-  /* A chapter's scrim is there to hold its own copy off the sanctuary, and it
-     is inset -22% so its edges never land as a seam. That overshoot, plus the
-     section's top padding, means it was washing most of a screen of scene
-     above the chapter — the frame stayed masked long after the hero had let
-     go of it. The mask takes the top of it back off: nothing at the very top,
-     full strength by the time the chapter's own first line arrives. */
-  -webkit-mask-image:linear-gradient(transparent, #000 44%);
-          mask-image:linear-gradient(transparent, #000 44%);
-}
-#pathways::before{ background:radial-gradient(108% 64% at 50% 50%, rgba(4,7,10,.70), rgba(4,7,10,.44) 50%, rgba(4,7,10,0)); }
-#eternity::before{ background:radial-gradient(82% 58% at 50% 46%, rgba(4,7,10,.26), rgba(4,7,10,.66) 56%, rgba(4,7,10,.90) 82%, rgba(4,7,10,0)); }
-.foot::before{
-  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(rgba(4,7,10,.55), rgba(4,7,10,.94) 40%, rgba(4,7,10,.98));
-}
-.sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:clamp(30px,5vh,66px); }
-.sec-head .k{ font-size:10px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
-.sec-head .k b{ color:var(--vermilion); font-weight:500; }
-.rule{ flex:1 1 auto; height:1px; background:var(--line-soft); }
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-/* — chapter I: the gate */
-.gate-grid{ display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); gap:clamp(28px,5vw,90px); align-items:start; }
-.gate-grid h2{ max-width:11ch; }
-.gate-copy{ padding-top:6px; }
-.gate-copy .lead{ font-size:clamp(15px,1.16vw,19px); line-height:1.66; color:#c2cdc5; text-shadow:0 1px 20px rgba(3,6,8,.9); }
-.gate-copy .lead + p{ margin-top:20px; }
-.arrowlink{ display:inline-flex; align-items:center; gap:12px; margin-top:34px;
-  font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--bone); }
-.arrowlink .ar{ width:34px; height:34px; border:1px solid var(--line); border-radius:50%;
-  display:grid; place-items:center; transition:background .45s var(--ease), border-color .45s, transform .5s var(--ease-out); }
-.arrowlink .ar svg{ width:13px; height:13px; transition:transform .5s var(--ease-out); }
-.arrowlink:hover .ar{ background:var(--bone); border-color:var(--bone); }
-.arrowlink:hover .ar svg{ transform:translate3d(2px,-2px,0); }
-.arrowlink:hover .ar svg path{ stroke:#05070a; }
-.gate-stats{ display:flex; gap:clamp(24px,4vw,62px); margin-top:clamp(46px,8vh,96px); border-top:1px solid var(--line-soft); padding-top:24px; }
-.gate-stats div b{ display:block; font-size:clamp(22px,2.1vw,32px); font-weight:300; letter-spacing:-.02em; }
-.gate-stats div span{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-grotesk { font-family: var(--f-grotesk); letter-spacing: -0.02em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
 
-/* — chapter II: pathways cards */
-.cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1.4vw,22px); align-items:start; }
-.card{ position:relative; cursor:pointer; }
-.card:nth-child(1){ transform:translateY(0); }
-.card:nth-child(2){ transform:translateY(clamp(26px,5vw,74px)); }
-.card:nth-child(3){ transform:translateY(clamp(52px,10vw,148px)); }
-/* the frame is a hole punched in the page — the scene is rendered straight
-   into this rectangle with a scissored viewport, so each card is a live
-   window onto a different corner of the sanctuary */
-.card-fr{
-  position:relative; aspect-ratio:4/5; background:transparent;
-  outline:1px solid var(--line-soft); outline-offset:-1px;
-  transition:outline-color .5s var(--ease);
-}
-.card:hover .card-fr{ outline-color:rgba(223,231,224,.30); }
-.card:nth-child(1) .card-fr{
-  background:
-    linear-gradient(180deg,rgba(3,6,9,.04) 36%,rgba(3,6,9,.72) 100%),
-    url('assets/kage-approach.webp') center / cover no-repeat;
-}
-.card:nth-child(2) .card-fr{
-  background:
-    linear-gradient(180deg,rgba(3,6,9,.06) 36%,rgba(3,6,9,.74) 100%),
-    url('assets/kage-lantern-court.webp') center / cover no-repeat;
-}
-.card:nth-child(3) .card-fr{
-  background:
-    linear-gradient(180deg,rgba(3,6,9,.05) 36%,rgba(3,6,9,.74) 100%),
-    url('assets/kage-moonwater.webp') center / cover no-repeat;
-}
-.card-fr::after{ content:''; position:absolute; inset:0;
-  background:linear-gradient(transparent 46%, rgba(4,6,9,.80)); pointer-events:none; }
-/* The fabric overdraws its card by CL_BLEED on every side so the billow and
-   the contact shadow have somewhere to go, so the frame cannot clip it. The
-   card's outline is not here at all: it is drawn in the cloth shader, where it
-   can follow the folds instead of tracing the flat box behind them. */
-.cloth-out{ position:absolute; pointer-events:none; z-index:1; }
-.on-cloth{ background:none !important; outline:0 !important; overflow:visible; }
-.on-cloth::after{ display:none; }
+    /* ==========================================================================
+       DISTINCT PRELOADER: MODULAR NODE-LATTICE ASSEMBLER
+       ========================================================================== */
+    .lattice-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: #050507;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease), transform 0.5s var(--ease);
+    }
+    .lattice-loader.opening {
+      opacity: 0;
+      transform: scale(1.02);
+    }
+    .lattice-loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lattice-box {
+      width: min(86vw, 340px);
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(14, 14, 18, 0.94);
+      border: 1px solid rgba(244, 241, 234, 0.16);
+      box-shadow: 0 0 38px rgba(224, 45, 60, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lattice-grid-icons {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .lattice-tile {
+      height: 14px;
+      border-radius: 4px;
+      background: rgba(244, 241, 234, 0.1);
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .lattice-tile.is-on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .lattice-tile.is-gold {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+    }
+    .lattice-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-family: var(--f-mono);
+    }
+    .lattice-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+    .lattice-pct {
+      font-family: var(--f-display);
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #F4F1EA;
+    }
 
-/* ------------------------------------------------- the lights in the stills
-   The three plates each have one source in them — two blood moons and a lit
-   stone lantern — and they are the only warm thing in an otherwise cold set of
-   images. A glow laid over each one, screened so it adds light rather than
-   painting over it, is enough to make a flat still look like it is burning.
+    /* ==========================================================================
+       AMBIENT GLOW ORBS, LATTICE CURSOR AURA & PARTICLE CANVAS
+       ========================================================================== */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(96px);
+      opacity: 0.2;
+      transition: background-color 0.35s ease;
+    }
+    .ambient-orb-top {
+      width: 52vw;
+      height: 34vw;
+      min-width: 300px;
+      min-height: 200px;
+      top: -10%;
+      right: 16%;
+      background: var(--accent);
+      animation: plugOrbDrift 12s ease-in-out infinite;
+    }
+    .ambient-orb-bottom {
+      width: 40vw;
+      height: 40vw;
+      min-width: 240px;
+      min-height: 240px;
+      bottom: 4%;
+      left: -6%;
+      background: var(--crimson);
+      opacity: 0.14;
+      animation: plugOrbDriftAlt 15s ease-in-out infinite;
+    }
+    @keyframes plugOrbDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-22px, 16px, 0) scale(1.06); }
+    }
+    @keyframes plugOrbDriftAlt {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(20px, -16px, 0) scale(1.04); }
+    }
 
-   Two tracks per light, at durations that do not divide into each other: the
-   wrapper swells, the gradient inside it pulses. One track on its own reads as
-   a loop within a couple of seconds; two beating against each other do not
-   come back around inside the time anyone looks at a card.
+    .lattice-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 68%);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+      display: grid;
+      place-items: center;
+    }
+    .lattice-aura::before {
+      content: '';
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--accent);
+      opacity: 0.55;
+    }
+    .lattice-aura::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--crimson);
+      opacity: 0.7;
+    }
+    body.aura-active .lattice-aura { opacity: 0.92; }
 
-   The moon and the lantern are not the same event. A flame gutters — short,
-   irregular, deep — so the lantern's track is written unevenly by hand. A moon
-   only breathes through moving air, so the moons get a slow, shallow swell and
-   nothing more. Giving them both a flicker is what makes this kind of thing
-   look like a novelty; the difference is the whole effect. */
-.card-fr{ isolation:isolate; }        /* keep the screen blend inside the card */
-.glow{
-  position:absolute; z-index:1; pointer-events:none;
-  left:var(--gx); top:var(--gy); width:calc(var(--gr) * 2); aspect-ratio:1;
-  translate:-50% -50%;                /* leaves transform free for the swell */
-  mix-blend-mode:screen;
-  animation:glow-swell var(--gt2) var(--ease-io) infinite alternate;
-}
-.glow::before{
-  content:''; position:absolute; inset:0; border-radius:50%;
-  background:radial-gradient(closest-side, var(--gc1), var(--gc2) 40%, transparent 72%);
-  animation:glow-pulse var(--gt) var(--ease-io) infinite;
-}
-@keyframes glow-swell{ from{ transform:scale(.93); } to{ transform:scale(1.07); } }
-@keyframes glow-pulse{ from{ opacity:.78; } 50%{ opacity:1; } to{ opacity:.78; } }
-/* a flame does not breathe, it gutters */
-@keyframes glow-flame{
-  0%{ opacity:.74 }   6%{ opacity:.97 }  12%{ opacity:.63 }  19%{ opacity:.90 }
-  27%{ opacity:.55 }  34%{ opacity:.94 } 42%{ opacity:.71 }  51%{ opacity:1 }
-  58%{ opacity:.60 }  66%{ opacity:.88 } 74%{ opacity:.67 }  83%{ opacity:.96 }
-  91%{ opacity:.72 } 100%{ opacity:.74 }
-}
-.glow--flame::before{ animation-name:glow-flame; }
-.glow--flame{ animation-duration:var(--gt2); }
-@media (prefers-reduced-motion:reduce){
-  .glow, .glow::before{ animation:none; }
-}
-.no-webgl .card-fr{ background:linear-gradient(150deg,#101a1d,#0a0d10 62%,#1a0c0b); }
-/* If WebGL will not start, the page stays a page: the scene simply becomes a
-   still, and the wordmark moves from the 3-D layer into the document. */
-.word-fb{ display:none; }
-.no-webgl #gl, .no-webgl .peek-play{ display:none; }
-/* fixed, or the gradient is measured against a 6000-pixel body box and the
-   moon ends up somewhere around the curriculum table */
-.no-webgl body{ background:
-  radial-gradient(11vw 11vw at 73% 17%, rgba(232,52,28,.95), rgba(158,20,16,.62) 44%, rgba(96,12,12,.20) 64%, transparent 72%),
-  radial-gradient(38vw 32vw at 50% 46%, rgba(228,104,24,.40), rgba(122,42,10,.18) 54%, transparent 74%),
-  radial-gradient(120% 80% at 50% 0%, rgba(120,150,158,.16), transparent 60%), #05070a;
-  background-attachment:fixed; }
-.no-webgl .peek-fr{ background:linear-gradient(160deg,#162326,#0b1013 55%,#241010); }
-.no-webgl .word-fb{
-  display:block; position:absolute; left:0; right:0; bottom:16%; z-index:1;
-  font-family:'Wordmark','Onest',sans-serif; font-weight:600; font-size:21.4vw; line-height:.78;
-  letter-spacing:.052em; text-align:center; pointer-events:none;
-  background:linear-gradient(#e2ece5, #97a89c); -webkit-background-clip:text; background-clip:text;
-  color:transparent;
-}
-/* The live hero has no foot scrim, but the fallback still needs one: there it
-   stands on a bright CSS sky rather than a night scene, and the chips and the
-   wordmark have nothing else holding them off it. So this carries the whole
-   declaration now rather than re-colouring one it used to inherit. */
-.no-webgl .hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:34%;
-  pointer-events:none; background:linear-gradient(transparent, rgba(3,5,8,.72) 52%, rgba(3,5,8,.96)); }
-.no-webgl .sec::before, .no-webgl #pathways::before, .no-webgl #eternity::before{ background:none; }
-.card-lab{ position:absolute; left:16px; right:16px; bottom:14px; z-index:2;
-  display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
-.card-lab b{ font-size:clamp(13px,1.15vw,17px); font-weight:400; letter-spacing:.02em; text-transform:uppercase; }
-.card-lab .jp{ font-size:11px; letter-spacing:.3em; color:rgba(223,231,224,.62); }
-.card-ar{ position:absolute; top:14px; right:14px; z-index:2; width:26px; height:26px;
-  opacity:0; transform:translate3d(-4px,4px,0); transition:.5s var(--ease-out); }
-.card:hover .card-ar{ opacity:1; transform:none; }
-.card-meta{ display:flex; justify-content:space-between; margin-top:12px;
-  font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+    #plugin-mesh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-/* — chapter III: curriculum */
-.cur-head{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.72fr); gap:clamp(28px,5vw,90px); align-items:end; margin-bottom:clamp(34px,6vh,72px); }
-.cur-head h2{ max-width:13ch; }
-.cur{ border-top:1px solid var(--line-soft); }
-.les{
-  position:relative; display:grid; align-items:center;
-  grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.25fr) 86px;
-  gap:clamp(14px,2.4vw,40px);
-  padding:clamp(20px,2.4vw,30px) 0; border-bottom:1px solid var(--line-soft);
-  cursor:pointer; transition:padding .5s var(--ease-out);
-}
-.les::before{ content:''; position:absolute; left:calc(var(--pad) * -1); right:0; top:0; bottom:0;
-  background:linear-gradient(90deg, rgba(224,35,28,.09), transparent 46%);
-  opacity:0; transition:opacity .55s var(--ease); pointer-events:none; }
-.les:hover::before{ opacity:1; }
-.les:hover{ padding-left:clamp(8px,1.2vw,18px); }
-.les .k{ font-size:11px; letter-spacing:.16em; color:var(--muted); font-variant-numeric:tabular-nums; transition:color .4s; }
-.les:hover .k{ color:var(--vermilion); }
-.les h3{ font-size:clamp(16px,1.5vw,23px); font-weight:400; letter-spacing:-.005em; }
-.les h3 em{ font-style:normal; font-family:'NotoJP',sans-serif; font-size:.72em; color:var(--muted); margin-left:12px; letter-spacing:.24em; }
-.les p{ margin:0; font-size:13px; line-height:1.6; color:#909b95; text-shadow:0 1px 16px rgba(3,6,8,.92); }
-.les .t{ text-align:right; font-size:11px; letter-spacing:.14em; color:#8b958f; font-variant-numeric:tabular-nums; text-shadow:0 1px 16px rgba(3,6,8,.92); }
-.les .bar{ position:absolute; left:0; bottom:-1px; height:1px; width:100%; background:var(--vermilion);
-  transform:scaleX(0); transform-origin:left; transition:transform .7s var(--ease-out); }
-.les:hover .bar{ transform:scaleX(1); }
+    .tap-glow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+    .plug-pulse-ring {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 22px var(--accent-soft);
+      transform: scale(0.35);
+      opacity: 0.9;
+      animation: plugPulseOut 0.65s var(--ease) forwards;
+    }
+    @keyframes plugPulseOut {
+      0% { transform: scale(0.35) rotate(0deg); opacity: 0.9; }
+      100% { transform: scale(4.8) rotate(45deg); opacity: 0; }
+    }
+    .plug-spark {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+      border-radius: 2px;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      pointer-events: none;
+      z-index: 455;
+      animation: plugSparkFly 0.58s var(--ease) forwards;
+    }
+    @keyframes plugSparkFly {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.95; }
+      100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0); opacity: 0; }
+    }
 
-/* — chapter IV: eternity */
-.fin{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
-.fin .eyebrow{ margin-bottom:26px; }
-.fin h2{ font-size:clamp(38px,7.4vw,124px); line-height:.94; letter-spacing:-.03em; text-transform:uppercase; }
-.fin p{ max-width:44ch; margin:26px auto 0; }
-.cta{
-  position:relative; display:inline-flex; align-items:center; gap:14px; margin-top:44px;
-  padding:17px 30px; border:1px solid var(--line); border-radius:100px; overflow:hidden;
-  font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
-  transition:color .45s var(--ease), border-color .45s;
-}
-.cta i{ position:absolute; inset:0; background:var(--bone); transform:translate3d(0,101%,0);
-  transition:transform .62s var(--ease-out); z-index:-1; }
-.cta span,.cta svg{ position:relative; z-index:1; }
-.cta:hover{ color:#05070a; border-color:var(--bone); }
-.cta:hover i{ transform:none; }
-.cta:hover svg path{ stroke:#05070a; }
+    /* ==========================================================================
+       TOPBAR & OPTIONS OVERLAY
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .monogram { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: 0.16em; }
+    .route-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
 
-/* — footer */
-.foot{ position:relative; padding:clamp(50px,8vh,96px) var(--pad) clamp(26px,4vh,40px);
-  border-top:1px solid var(--line-soft); }
-.foot-grid,.foot-base{ position:relative; }
-.foot-grid{ display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.6fr)); gap:clamp(22px,4vw,60px); }
-.foot h4{ margin:0 0 16px; font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
-.foot ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
-.foot li a{ font-size:13px; color:#8f9a93; transition:color .35s; }
-.foot li a:hover{ color:var(--bone); }
-.foot-brand p{ margin:16px 0 0; max-width:34ch; font-size:13px; color:#79847e; }
-.foot-base{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
-  margin-top:clamp(38px,6vh,74px); padding-top:20px; border-top:1px solid var(--line-soft);
-  font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 
-/* ============================================================= progress rail */
-.rail{ position:fixed; right:calc(var(--pad) - 4px); top:50%; transform:translateY(-50%); z-index:45;
-  display:flex; flex-direction:column; gap:12px; align-items:center; }
-.rail button{ width:22px; height:10px; display:grid; place-items:center; }
-.rail i{ display:block; width:14px; height:1px; background:rgba(223,231,224,.26); transition:.5s var(--ease-out); }
-.rail button.on i{ width:22px; background:var(--bone); }
-.rail button:hover i{ width:22px; background:var(--bone-dim); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
 
-/* ============================================================= cursor */
-.cur-dot{ position:fixed; z-index:80; top:0; left:0; width:26px; height:26px; margin:-13px 0 0 -13px;
-  border:1px solid rgba(223,231,224,.42); border-radius:50%; pointer-events:none;
-  transition:width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out),
-             background .35s, border-color .35s, opacity .3s; opacity:0; }
-.cur-dot.act{ width:52px; height:52px; margin:-26px 0 0 -26px; background:rgba(223,231,224,.07); border-color:rgba(223,231,224,.6); }
-@media (hover:hover) and (pointer:fine){ .cur-dot{ opacity:1 } }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ============================================================= responsive */
-@media (max-width:1080px){
-  .hero-top{ max-width:none; }
-  .gate-grid{ grid-template-columns:1fr; gap:26px; }
-  .cur-head{ grid-template-columns:1fr; gap:18px; }
-  .les{ grid-template-columns:44px minmax(0,1fr) 74px; }
-  .les p{ display:none; }
-  .foot-grid{ grid-template-columns:1fr 1fr; }
-}
-@media (max-width:820px){
-  .nav-links{
-    display:flex; position:fixed; top:0; right:0; bottom:0; width:min(84vw,360px);
-    padding:calc(var(--nav-h) + 28px) var(--pad) 34px; flex-direction:column; align-items:flex-start; gap:0;
-    background:rgba(3,6,9,.98); border-left:1px solid var(--line-soft);
-    transform:translate3d(100%,0,0); opacity:0; visibility:hidden; pointer-events:none;
-    transition:transform .65s var(--ease-out), opacity .4s, visibility 0s linear .65s;
-  }
-  .nav.menu-open .nav-links{
-    transform:none; opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s;
-  }
-  .nav-links .nav-link{
-    width:100%; height:auto; padding:17px 0; overflow:visible; border-bottom:1px solid var(--line-soft);
-    font-size:17px; line-height:1.2;
-  }
-  .nav-links .nav-link span{ height:auto; line-height:1.2; transform:none !important; }
-  .nav-links .nav-link .alt{ position:static; margin-top:6px; font-size:10px; color:var(--muted); }
-  /* The links panel leaves the flow to become the slide-in sheet, taking its
-     margin-left:auto with it, so without this the burger sits tucked against
-     the wordmark instead of out at the edge where a thumb reaches. */
-  /* A transform *or* a backdrop-filter makes an element the containing block
-     for its position:fixed descendants. This panel is a child of the bar, so
-     once the bar went sticky and started hiding on scroll the open panel was
-     measured against the bar instead of the viewport: 146px tall, dragged off
-     the top, with the page showing through beside it. Neither may apply while
-     the sheet is open — it covers the frame, so there is nothing left to blur. */
-  /* A hide transform still promotes the bar, so drop it the instant the sheet
-     opens. Without transition:none it eases out over .55s and the sheet spends
-     that whole time measured against the bar. */
-  .nav.menu-open{ transform:none; transition:none; }
-  .nav-burger{ margin-left:auto; }
-  .nav-burger.active i:nth-child(1){ top:7px; width:26px; transform:rotate(45deg); }
-  .nav-burger.active i:nth-child(2){ top:7px; width:26px; transform:rotate(-45deg); }
-  html.nav-open,html.nav-open body{ overflow:hidden; }
-  .rail{ display:none; }
-  .hero-side{ display:none; }
-  .chapters{ grid-template-columns:repeat(2,1fr); gap:18px 14px; }
-  .chip p{ font-size:10px; }
-  .cards{ grid-template-columns:1fr; gap:14px; }
-  .card:nth-child(2),.card:nth-child(3){ transform:none; }
-  .gate-stats{ flex-wrap:wrap; gap:20px 34px; }
-  .foot-grid{ grid-template-columns:1fr; }
-  .hero-cue{ display:none; }
-}
-/* ================================================== section layouts (B set)
-   The six sections ship their B compositions — hero split, story spread,
-   gardens mosaic, chapter atlas, gallery closing, manifesto footer. They are
-   keyed off stable body data attributes so the rules above keep reading as
-   the plain grammar of the page and every B override stays in one block.   */
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* — hero B · split: an editorial reading column holds the left, a compact
-     numbered index sits under it, and the live scene window becomes a low,
-     right-hand counterweight. The scene itself remains untouched.
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 
-     The column carried a 90° scrim over the left three-quarters of the frame.
-     It has gone: the sanctuary is already near-black behind the reading, and
-     measured against it the copy loses almost nothing without it — the
-     headline 15.98:1 to 15.47:1, the standfirst 7.94:1 to 7.75:1, the index
-     16.11:1 to 16.08:1, all far past what either needs. It was darkening the
-     approach, the gate and the lower steps to buy half a point of contrast
-     nobody was short of. */
-body[data-layout-hero="b"] .hero-top{ margin-left:0; max-width:min(590px,46vw); }
-body[data-layout-hero="b"] .hero-foot{ width:min(480px,40vw); margin-left:0; }
-body[data-layout-hero="b"] .hero-cue{ justify-content:flex-start; }
-body[data-layout-hero="b"] .chapters{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-body[data-layout-hero="b"] .chip{ position:relative; flex-direction:column; gap:0; }
-body[data-layout-hero="b"] .chip .num{ font-size:clamp(29px,3.1vw,48px); }
-body[data-layout-hero="b"] .chip .tx{
-  position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);
-  clip-path:inset(50%); white-space:nowrap;
-}
-/* the live window drops into the open right corner, away from the reading
-   column and the oversized 3-D wordmark */
-body[data-layout-hero="b"] .peek{
-  left:auto; right:var(--pad); top:auto; bottom:clamp(38px,7vh,96px);
-}
-body[data-layout-hero="b"] .peek-cap b.jp{ font-size:clamp(20px,2.2vw,34px); letter-spacing:.18em; }
-/* The Japanese title reads down the right edge, hung under the navigation —
-   the one mark on that side of the frame now that the romanization has gone. */
-body[data-layout-hero="b"] .hero-side{
-  left:auto; right:var(--pad); top:calc(var(--nav-h) + clamp(14px,3vh,42px));
-  bottom:auto; transform:none; display:block;
-}
-body[data-layout-hero="b"] .hero-side .v{
-  position:static; transform:none;
-  font-size:clamp(30px,3.2vw,54px); letter-spacing:.12em; color:rgba(223,231,224,.62);
-}
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover { transform: translateX(10px); color: var(--accent); border-bottom-color: var(--accent); }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side {
+      padding: 26px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
-/* — story B · spread: the title crosses two columns, the reading column is
-     held to the right, and the figures become a ruled band. */
-body[data-layout-story="b"] .gate-grid{
-  grid-template-columns:minmax(120px,.38fr) minmax(0,1.08fr) minmax(280px,.88fr);
-  gap:clamp(20px,3vw,54px);
-}
-body[data-layout-story="b"] .gate-grid h2{ grid-column:1 / 3; max-width:13ch; }
-body[data-layout-story="b"] .gate-copy{ grid-column:3; }
-body[data-layout-story="b"] .gate-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
-body[data-layout-story="b"] .gate-stats div{ min-height:108px; padding:18px; border-left:1px solid var(--line-soft); }
-body[data-layout-story="b"] .gate-stats div:last-child{ border-right:1px solid var(--line-soft); }
+    /* ==========================================================================
+       MAIN HEADER, STATS, SEARCH & FILTER CONTROLS
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding-top: calc(104px + env(safe-area-inset-top));
+      padding-bottom: 76px;
+    }
 
-/* — gardens B · mosaic: one immersive live window beside two stacked ones.
-     The cards stretch to their rows and the frames flex, so the two small
-     viewports meet the tall one exactly instead of drifting apart. */
-body[data-layout-gallery="b"] .cards{
-  grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);
-  grid-template-rows:repeat(2,minmax(0,1fr));
-  gap:14px; align-items:stretch;
-}
-body[data-layout-gallery="b"] .card{ transform:none; display:flex; flex-direction:column; min-height:0; }
-body[data-layout-gallery="b"] .card-fr{ aspect-ratio:auto; flex:1 1 auto; min-height:0; }
-body[data-layout-gallery="b"] .card:first-child{ grid-row:1 / 3; }
-body[data-layout-gallery="b"] .card:first-child .card-fr{ flex:0 0 auto; height:min(72vh,760px); }
-body[data-layout-gallery="b"] .card:not(:first-child) .card-fr{ min-height:200px; }
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .kicker {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    @keyframes plugKickerDecode {
+      0%, 100% { transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      35% { transform: translate3d(2px, -1px, 0); letter-spacing: 0.19em; }
+      75% { transform: translate3d(-2px, 1px, 0); letter-spacing: 0.14em; }
+    }
+    .kicker.is-decoding {
+      animation: plugKickerDecode 0.36s var(--ease);
+      color: var(--crimson);
+    }
 
-/* — chapters B · atlas: a two-then-three plate grid instead of a syllabus.
-     Number and title sit at the top of each plate, the running time drops to
-     the foot of it. */
-body[data-layout-curriculum="b"] .cur-head{ grid-template-columns:minmax(0,.72fr) minmax(0,1.2fr); align-items:start; }
-body[data-layout-curriculum="b"] .cur{
-  display:grid; grid-template-columns:repeat(6,1fr); gap:1px;
-  background:var(--line-soft); border:1px solid var(--line-soft);
-}
-body[data-layout-curriculum="b"] .les{
-  display:flex; flex-direction:column; align-items:flex-start; min-height:250px;
-  padding:24px; gap:14px; border:0; background:rgba(5,7,10,.84); overflow:hidden;
-}
-body[data-layout-curriculum="b"] .les:nth-child(-n+2){ grid-column:span 3; }
-body[data-layout-curriculum="b"] .les:nth-child(n+3){ grid-column:span 2; }
-body[data-layout-curriculum="b"] .les::before{ left:0; background:linear-gradient(145deg,rgba(224,35,28,.13),transparent 58%); }
-body[data-layout-curriculum="b"] .les:hover{ padding-left:32px; }
-body[data-layout-curriculum="b"] .les h3{ font-size:clamp(20px,2vw,30px); }
-body[data-layout-curriculum="b"] .les p{ display:block; max-width:34ch; }
-body[data-layout-curriculum="b"] .les .t{ text-align:left; margin-top:auto; }
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      transition: color 0.25s ease, letter-spacing 0.3s var(--ease), text-shadow 0.25s ease;
+    }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.72;
+      transition: width 0.34s var(--ease), background-color 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after {
+      width: 100%;
+    }
+    .interactive-heading.is-accented {
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      text-shadow: 0 0 24px var(--accent-soft);
+    }
+    .page-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.0rem, 4.6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .h-char {
+      display: inline-block;
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-5px) rotate(-2.5deg) scale(1.07);
+        color: var(--accent);
+        text-shadow: 0 5px 18px var(--accent-soft);
+      }
+    }
+    .page-sub {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
 
-/* — closing B · gallery: the title hangs vertically on the right while the
-     chapter mark, the last line and the call to action run down the left. */
-body[data-layout-closing="b"] .fin{
-  display:grid; grid-template-columns:minmax(260px,.7fr) minmax(0,1.3fr); grid-template-rows:auto auto auto;
-  align-content:center; align-items:end; text-align:left;
-  column-gap:clamp(40px,7vw,120px); row-gap:clamp(16px,2.6vh,30px);
-}
-body[data-layout-closing="b"] .fin .eyebrow{ grid-column:1; grid-row:1; margin:0; }
-body[data-layout-closing="b"] .fin h2{
-  grid-column:2; grid-row:1 / 4; align-self:center; justify-self:end;
-  font-size:clamp(52px,6vw,82px); writing-mode:vertical-rl;
-}
-body[data-layout-closing="b"] .fin p{ grid-column:1; grid-row:2; margin:0; }
-body[data-layout-closing="b"] .fin .cta{ grid-column:1; grid-row:3; justify-self:start; margin-top:4px; }
+    /* Catalog Stats Strip */
+    .catalog-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-chip {
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stat-chip-k {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stat-chip-v {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-chip.is-ok .stat-chip-v { color: var(--ok); }
+    .stat-chip.is-warn .stat-chip-v { color: var(--warn); }
+    @media (max-width: 720px) {
+      .catalog-stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
 
-/* — footer B · manifesto: the statement leads, the navigation becomes a
-     compact ruled index beneath it. */
-body[data-layout-footer="b"] .foot-grid{ grid-template-columns:repeat(3,1fr); }
-body[data-layout-footer="b"] .foot-brand{
-  grid-column:1 / -1; display:grid; grid-template-columns:70px minmax(0,1fr); align-items:center;
-  padding-bottom:34px; margin-bottom:8px; border-bottom:1px solid var(--line-soft);
-}
-body[data-layout-footer="b"] .foot-brand svg{ width:54px; height:54px; }
-body[data-layout-footer="b"] .foot-brand p{
-  margin:0; max-width:48ch; font-size:clamp(18px,2vw,30px); line-height:1.35; color:var(--bone-dim);
-}
-body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
-  padding-left:clamp(18px,2.2vw,34px); border-left:1px solid var(--line-soft);
-}
-body[data-layout-footer="b"] .foot-base{ display:grid; grid-template-columns:1fr auto 1fr; }
-body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
+    /* Scan-Sweep Laser Bar */
+    .plug-scan-bar {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      margin-bottom: 16px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .plug-scan-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -32%;
+      width: 32%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--crimson), transparent);
+      animation: plugScanSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes plugScanSweep {
+      0% { left: -32%; }
+      100% { left: 100%; }
+    }
 
-/* ================================================= foreground layers (ASLNS)
-   The transparent PNG library in secret-pathways-assets/foreground/png is
-   introduced as a near plane. Each section carries one .fg box holding a few
-   cut-outs that stand between the live sanctuary and the reading: the scene
-   itself is untouched, this is only the garden that grows in front of it.
+    /* Telemetry & Install Banner */
+    .telemetry-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--crimson);
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .telemetry-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .telemetry-left code {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .telemetry-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
 
-   The cut-outs are the nearest plane on the page, so they sit in front of the
-   reading rather than behind it. Inside .page — itself z-index:10, above the
-   #gl canvas at 0:
-     -1   .sec::before / .foot::before   the section scrims
-      2   headings, copy, links, cards, stats, CTA
-      3   .fg                            the cut-outs: aria-hidden, inert
-   .page caps everything it holds at tier 10, which is under the fixed
-   furniture (rail 45, nav 50), so the chapter's live near plane is moved out
-   to #fg-sky at 52 — over the layout and the navigation both, and still under
-   the passes that treat the frame as one image: vignette 55, grain 60,
-   cursor 80.
+    /* Search & Filter Toolbar */
+    .filter-toolbar {
+      padding: 18px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.80rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
 
-   A stage is only ever shown while its own chapter holds the viewport, and
-   only in the fixed bottom-anchored form. Parked back in its section it is
-   inert and invisible: a near plane that scrolls with the page reads as
-   wallpaper printed on the document rather than as something standing between
-   the camera and the scene, so there is no second, section-owned appearance.
-   Every piece is therefore placed from the bottom edge of that fixed plane —
-   left/right and bottom, never top.
+    .status-select {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+    .status-select:focus { border-color: var(--accent); }
 
-   The entrance is driven by the chapter, not by the scroll observer: each
-   [data-fg-in] piece rises from the edge it is anchored to when its stage goes
-   live, one every 90ms in DOM order, and the reduced-motion block at the foot
-   of this sheet flattens it. The wrapper owns the entrance and animates
-   opacity and transform only; the artwork itself remains at full opacity, with
-   the reading protected by the layer order rather than a translucent
-   foreground treatment. */
-.fg{
-  position:absolute; inset:0; z-index:3;
-  overflow:visible; pointer-events:none;
-}
-/* Nothing inside a section may widen the document. The foreground cut-outs and
-   the cloth canvases are placed to hang past the frame edges on purpose, and as
-   ordinary in-flow descendants they dragged the page box out with them — 194px
-   past a 1440 frame. Clip the horizontal axis at the section, which is exactly
-   viewport-wide, so each overhang is cut precisely where it leaves the screen.
-   `clip` pairs with `visible` without coercing it, so no scroll container is
-   created and every bit of vertical bleed survives. */
-.sec, .foot{ overflow-x:clip; overflow-y:visible; }
-/* the host for whichever chapter currently owns the near plane — no box of
-   its own, since every stage it holds is position:fixed to the viewport */
-#fg-sky{
-  position:fixed; left:0; top:0; width:0; height:0;
-  z-index:52; pointer-events:none;
-}
-.sec > *:not(.fg), .foot > *:not(.fg){ position:relative; z-index:2; }
-.fg-el{ position:absolute; display:block; opacity:0; }
-.fg-el > img{
-  width:100%; height:auto;   /* the width/height attrs hold the box before the lazy image lands */
-  opacity:1;
-  filter:saturate(.88) brightness(.86);
-}
-.fg-el--flip > img{ transform:scaleX(-1); }
-/* each piece waits off the edge it is anchored to until its chapter is called */
-[data-fg-in="up"]   { transform:translate3d(0,13%,0); }
-[data-fg-in="left"] { transform:translate3d(-11%,6%,0); }
-[data-fg-in="right"]{ transform:translate3d(11%,6%,0); }
-/* one slow breath, on the two lightest layers only */
-@keyframes fg-sway{
-  from{ transform:rotate(-.45deg) translate3d(0,2px,0); }
-  to  { transform:rotate(.45deg)  translate3d(0,-6px,0); }
-}
-.fg-el--sway > img{ animation:fg-sway 21s var(--ease-io) infinite alternate; transform-origin:0% 45%; }
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-pill {
+      padding: 6px 13px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .cat-count {
+      font-size: 0.60rem;
+      opacity: 0.85;
+    }
 
-/* The active chapter owns a bottom-anchored near plane. Its former stage is
-   retained only long enough to dissolve into the next chapter's scene. */
-.fg.fg-active,.fg.fg-retiring{
-  position:fixed; left:0; right:0; top:auto; bottom:0; height:min(56svh,680px);
-  z-index:1; overflow:visible; pointer-events:none;
-}
-.fg.fg-active .fg-el{
-  opacity:1; transform:none;
-  transition:opacity 1.2s var(--ease-out), transform 1.5s var(--ease-out);
-  transition-delay:var(--fg-delay,0ms);
-}
-.fg .fg-el:nth-child(2){ --fg-delay:90ms; }
-.fg .fg-el:nth-child(3){ --fg-delay:180ms; }
-.fg .fg-el:nth-child(4){ --fg-delay:270ms; }
-.fg.fg-retiring .fg-el{
-  opacity:0; transform:translate3d(0,8vh,0) scale(.98); filter:blur(18px);
-  transition:opacity .68s var(--ease-out),transform .78s var(--ease-out),filter .78s var(--ease-out);
-}
+    /* ==========================================================================
+       PLUGINS GRID & CARDS
+       ========================================================================== */
+    .plugins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
 
-/* Placement is keyed off [data-fg] rather than the section id, because the
-   stage of the live chapter is re-parented into #fg-sky and stops being a
-   descendant of its own section for as long as it holds the near plane.
+    .plugin-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .plugin-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .plugin-card:hover::before { opacity: 1; }
+    .plugin-card:hover {
+      transform: translateY(-3px);
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
 
-   Every piece is anchored from the bottom of that plane, which is the bottom
-   of the viewport. The cut-outs in png/ are trimmed flush to their own lowest
-   opaque row, so a negative bottom here is a real amount of artwork buried off
-   the foot of the frame, not slack in the file — the ground-sitting pieces
-   carry enough of it that their base line never lifts off the edge. */
+    .plugin-card.is-pinned {
+      border-color: var(--crimson);
+    }
+    .plugin-card.is-deprecated {
+      opacity: 0.78;
+      border-color: var(--warn);
+      background: var(--surface);
+    }
+    .plugin-card.is-deprecated:hover {
+      transform: none;
+      border-color: var(--warn);
+    }
 
-/* — I · the gate: the wall runs along the lower-left frame, a pine holds the
-     far edge, and one bank of grass closes the foot of the chapter */
-/* Wall against the left edge, pine against the right: the chapter is framed
-   by the two of them with the court open between.
+    .card-top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-cat {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-pinned {
+      font-family: var(--f-mono);
+      font-size: 0.60rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson);
+    }
+    .badge-deprecated {
+      font-family: var(--f-mono);
+      font-size: 0.60rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn);
+    }
+    .badge-active {
+      font-family: var(--f-mono);
+      font-size: 0.60rem;
+      font-weight: 700;
+      color: var(--ok);
+    }
 
-   left:0, not a negative offset — the plate is trimmed to its own artwork, so
-   pulling it off-frame cuts the gate itself rather than trimming empty margin.
-   Its left edge sits on the viewport's. */
-[data-fg="gate"] .fg-wall  { left:0; bottom:-30px; width:clamp(430px,47vw,780px); }
-[data-fg="gate"] .fg-pine  { right:-4%; bottom:-46px; width:clamp(190px,21vw,370px); }
-[data-fg="gate"] .fg-grass { left:3%;   bottom:-150px; width:clamp(420px,60vw,1050px); }
+    .plugin-name {
+      font-family: var(--f-display);
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .plugin-author {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .plugin-author strong { color: var(--crimson); }
 
-/* — II · still gardens: sakura and maple sweep in from the two lower corners
-     and carry their whole length, a lit lantern and a low bush hold the edges */
-[data-fg="pathways"] .fg-sakura { left:-6%;  bottom:-86px;  width:clamp(430px,50vw,880px); }
-[data-fg="pathways"] .fg-leaves { right:-6%; bottom:-62px;  width:clamp(330px,38vw,670px); }
-[data-fg="pathways"] .fg-lantern{ left:-1%;  bottom:-96px;  width:clamp(120px,13vw,215px); }
-[data-fg="pathways"] .fg-bush   { right:-4%; bottom:-38px;  width:clamp(250px,30vw,530px); }
-/* the lantern is the one lit object in the library — it keeps its ember */
-[data-fg="pathways"] .fg-lantern > img{ filter:saturate(.96) brightness(1); }
-[data-fg="pathways"] .fg-leaves > img{ transform-origin:100% 40%; }
+    .plugin-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 10px;
+    }
 
-/* — III · sacred craft: basalt and a low wall fragment bracket the atlas and
-     a stand of grass ties them together, all three below the plate grid */
-[data-fg="lessons"] .fg-wall   { right:-8%; bottom:-78px; width:clamp(390px,50vw,870px); }
-[data-fg="lessons"] .fg-stones { left:-4%;  bottom:-48px; width:clamp(250px,30vw,530px); }
-[data-fg="lessons"] .fg-grass  { left:24%;  bottom:-84px; width:clamp(280px,33vw,580px); }
+    .plugin-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .action-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .plug-btn {
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .plug-btn-primary {
+      background: var(--accent);
+      color: #050507;
+    }
+    [data-theme="light"] .plug-btn-primary { color: #FFFDF9; }
+    .plug-btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
 
-/* — IV · afterlight: a far hill closes the horizon, the shrine ruins stand at
-     the left of it, grass banks the right, one branch hangs into the corner */
-[data-fg="eternity"] .fg-hill   { left:-8%; width:min(150vh,116%); bottom:calc(-1 * min(20vh,15.5vw)); }
-[data-fg="eternity"] .fg-ruins  { left:-5%;  bottom:-32px; width:clamp(240px,28vw,500px); }
-[data-fg="eternity"] .fg-grass  { right:-7%; bottom:-60px; width:clamp(300px,37vw,670px); }
-[data-fg="eternity"] .fg-sakura { left:-15%; bottom:-70px; width:clamp(280px,33vw,580px); }
+    .plug-btn-outline {
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+    .plug-btn-outline:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .plug-btn:disabled,
+    .plug-btn-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .deprecated-notice {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      color: var(--warn);
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
 
-/* — colophon: one restrained planting along the lower edge, nothing above it */
-[data-fg="foot"] .fg-bush   { left:-6%;  bottom:-110px; width:clamp(230px,28vw,480px); }
-[data-fg="foot"] .fg-grass  { right:-5%; bottom:-98px;  width:clamp(255px,30vw,530px); }
-[data-fg="foot"] .fg-stones { left:36%;  bottom:-104px; width:clamp(190px,22vw,370px); }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 36px 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
 
-@media (max-width:1080px){
-  /* the columns have collapsed and the copy has taken the width back, so the
-     framing layers step down rather than crowd it */
-  [data-fg="gate"] .fg-wall      { width:clamp(390px,42vw,600px); }
-  [data-fg="pathways"] .fg-sakura{ width:clamp(400px,46vw,660px); }
-  [data-fg="pathways"] .fg-leaves{ width:clamp(310px,35vw,500px); }
-  [data-fg="lessons"] .fg-wall   { width:clamp(360px,45vw,640px); }
-  [data-fg="eternity"] .fg-sakura{ width:clamp(260px,30vw,430px); }
-}
-@media (max-width:820px){
-  /* one or two anchors per section: the stacked cards, the atlas plates and
-     the call to action own the whole width here, so every duplicated piece
-     of ornament goes and what stays is smaller */
-  [data-fg="gate"] .fg-pine, [data-fg="pathways"] .fg-sakura,
-  [data-fg="pathways"] .fg-leaves, [data-fg="lessons"] .fg-wall,
-  [data-fg="eternity"] .fg-sakura, [data-fg="foot"] .fg-stones{ display:none; }
-  [data-fg="gate"] .fg-wall     { left:-14%; bottom:-22px; width:min(82vw,440px); }
-  [data-fg="gate"] .fg-grass    { left:auto; right:-10%; bottom:-76px; width:min(94vw,530px); }
-  [data-fg="pathways"] .fg-lantern{ left:-4%;   bottom:-58px; width:clamp(80px,20vw,128px); }
-  [data-fg="pathways"] .fg-bush   { right:-10%; bottom:-38px; width:min(72vw,400px); }
-  [data-fg="lessons"] .fg-stones  { left:-8%; bottom:-34px; width:min(66vw,360px); }
-  [data-fg="lessons"] .fg-grass   { left:auto; right:-8%; bottom:-44px; width:min(70vw,380px); }
-  [data-fg="eternity"] .fg-ruins  { left:-8%;   bottom:-25px; width:min(54vw,300px); }
-  [data-fg="eternity"] .fg-grass  { right:-12%; bottom:-34px; width:min(80vw,440px); }
-  [data-fg="foot"] .fg-bush  { left:-12%;  bottom:-26px; width:min(68vw,340px); }
-  [data-fg="foot"] .fg-grass { right:-12%; bottom:-30px; width:min(74vw,380px); }
-}
-@media (prefers-reduced-motion:reduce){
-  .fg-el--sway > img{ animation:none; }
-  .fg.fg-retiring .fg-el{ transition:none !important; filter:none !important; }
-}
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, filter 0.2s ease;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #050507;
+    }
+    [data-theme="light"] .btn-accent { color: #FFFDF9; }
+    .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-@media (max-width:1080px){
-  body[data-layout-hero="b"] .chapters{ gap:16px 20px; }
-  body[data-layout-story="b"] .gate-grid{ grid-template-columns:1fr; }
-  body[data-layout-story="b"] .gate-grid h2,
-  body[data-layout-story="b"] .gate-copy{ grid-column:auto; }
-  body[data-layout-story="b"] .gate-grid h2{ max-width:16ch; }
-  body[data-layout-curriculum="b"] .les:nth-child(n){ grid-column:span 3; }
-  body[data-layout-curriculum="b"] .les:last-child{ grid-column:span 6; }
-}
-@media (max-width:820px){
-  /* the split collapses and the copy takes the page back */
-  body[data-layout-hero="b"] .hero-top{ margin-left:0; max-width:none; }
-  body[data-layout-hero="b"] .hero-foot{ width:100%; }
-  /* The four-column strip is set on a selector specific enough to survive the
-     plain .chapters override below 820, so it has to be unset here by name or
-     the chips stay four across on a phone and wrap a word to a line. */
-  body[data-layout-hero="b"] .chapters{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px; }
-  body[data-layout-hero="b"] .chip{ flex-direction:row; gap:14px; }
-  /* Same shape of bug: the layout selector outranks the plain single-column
-     rule, so the heading kept a 37% column while its words are set at 30px —
-     "CHAPTERS." alone is wider than that, and it spilled over the paragraph. */
-  body[data-layout-curriculum="b"] .cur-head{ grid-template-columns:1fr; gap:18px; align-items:start; }
-  body[data-layout-hero="b"] .chip .num{ font-size:clamp(26px,8vw,36px); }
-  body[data-layout-hero="b"] .chip .tx{
-    position:static; width:auto; height:auto; overflow:visible; clip:auto;
-    clip-path:none; white-space:normal;
-  }
+    /* Route Links Row */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .route-card {
+      padding: 20px 22px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .route-card:hover {
+      transform: translateY(-3px);
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .route-path {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .route-name {
+      font-family: var(--f-display);
+      font-size: 1.16rem;
+      font-weight: 800;
+    }
 
-  body[data-layout-story="b"] .gate-stats{ grid-template-columns:repeat(2,1fr); border-right:1px solid var(--line-soft); }
-  body[data-layout-story="b"] .gate-stats div{ min-height:86px; padding:14px; }
-  body[data-layout-story="b"] .gate-stats div:nth-child(-n+2){ border-bottom:1px solid var(--line-soft); }
-  body[data-layout-story="b"] .gate-stats div:last-child{ border-right:0; }
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
 
-  /* the mosaic unstacks, but the rhythm survives: the lead window stays the
-     tall one and the two field notes stay letterbox */
-  body[data-layout-gallery="b"] .cards{ grid-template-columns:1fr; grid-template-rows:auto; }
-  body[data-layout-gallery="b"] .card:first-child{ grid-row:auto; }
-  body[data-layout-gallery="b"] .card-fr{ flex:0 0 auto; height:auto; }
-  body[data-layout-gallery="b"] .card:first-child .card-fr{ height:auto; aspect-ratio:4 / 5; }
-  body[data-layout-gallery="b"] .card:not(:first-child) .card-fr{ aspect-ratio:16 / 10; min-height:0; }
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 9900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-  body[data-layout-curriculum="b"] .cur{ grid-template-columns:1fr; }
-  body[data-layout-curriculum="b"] .les:nth-child(n){ grid-column:auto; min-height:0; padding:20px; }
-  body[data-layout-curriculum="b"] .les:hover{ padding-left:20px; }
+    @media (hover: none), (pointer: coarse) {
+      .lattice-aura { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lattice-loader, .lattice-tile, .ambient-orb-top, .ambient-orb-bottom,
+      .lattice-aura, .plug-pulse-ring, .plug-spark, .plug-scan-bar::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
 
-  body[data-layout-closing="b"] .fin{ display:flex; align-items:center; text-align:center; gap:0; }
-  body[data-layout-closing="b"] .fin .eyebrow{ margin:0 0 26px; }
-  body[data-layout-closing="b"] .fin h2{ writing-mode:horizontal-tb; font-size:clamp(38px,7.4vw,124px); }
-  body[data-layout-closing="b"] .fin p{ margin:26px auto 0; }
-  body[data-layout-closing="b"] .fin .cta{ margin-top:40px; }
+    @media (max-width: 980px) {
+      .nav-links, .topbar .swatch-bar { display: none; }
+      .options-shell { grid-template-columns: 1fr; }
+      .plugins-grid { grid-template-columns: repeat(2, 1fr); }
+      .routes-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .plugins-grid { grid-template-columns: 1fr; }
+      .search-row { grid-template-columns: 1fr; }
+      main { padding-top: calc(92px + env(safe-area-inset-top)); }
+      .plugin-card, .route-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
 
-  body[data-layout-footer="b"] .foot-grid{ grid-template-columns:1fr; }
-  body[data-layout-footer="b"] .foot-brand{ grid-column:auto; grid-template-columns:minmax(0,1fr); row-gap:16px; }
-  body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){ padding-left:0; border-left:0; }
-  body[data-layout-footer="b"] .foot-base{ display:flex; }
-  body[data-layout-footer="b"] .foot-base span:last-child{ text-align:left; }
-}
+  <!-- Modular Node-Lattice Assembler Preloader -->
+  <div id="lattice-loader" class="lattice-loader" title="Click or tap to skip">
+    <div class="lattice-box">
+      <div class="lattice-grid-icons" aria-hidden="true">
+        <span class="lattice-tile"></span><span class="lattice-tile"></span><span class="lattice-tile"></span>
+        <span class="lattice-tile"></span><span class="lattice-tile"></span><span class="lattice-tile"></span>
+        <span class="lattice-tile"></span><span class="lattice-tile"></span><span class="lattice-tile"></span>
+        <span class="lattice-tile"></span><span class="lattice-tile"></span><span class="lattice-tile"></span>
+      </div>
+      <div class="lattice-footer">
+        <span class="lattice-label">ASLNS // 54 BOT PLUGINS</span>
+        <span id="lattice-pct" class="lattice-pct">00%</span>
+      </div>
+    </div>
+  </div>
 
-/* On a phone two columns leave the chip's copy about 110px once the numeral
-   and its gutter are taken out, which is narrow enough to wrap a single word
-   to a line. Standing the numeral above the label gives the copy the whole
-   column back. */
-@media (max-width:560px){
-  body[data-layout-hero="b"] .chip{ flex-direction:column; gap:4px; }
-  body[data-layout-hero="b"] .chip .num{ font-size:clamp(22px,7.4vw,30px); }
-  body[data-layout-hero="b"] .chip .tx{ padding-top:0; }
-  body[data-layout-hero="b"] .chip p{ max-width:none; }
-}
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-bottom"></div>
+  </div>
+  <canvas id="plugin-mesh-canvas" aria-hidden="true"></canvas>
+  <div id="lattice-aura" class="lattice-aura" aria-hidden="true"></div>
+  <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
 
-@media (prefers-reduced-motion:reduce){
-  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
-  [data-rv]{ opacity:1 !important; transform:none !important; }
-  .mask-line > span,.word{ opacity:1 !important; transform:none !important; }
-}
-</style>
-<link href="assets/favicon.svg" rel="icon"/><link href="custom-fonts.css" rel="stylesheet"/><link href="customization.css" rel="stylesheet"/><link href="https://www.aslns.online/session/plugins" rel="canonical"/><meta content="Plugins for your bot. | ASLNS" property="og:title"/><meta content="Copy an install command and send it to your bot from your owner account." property="og:description"/><meta content="website" property="og:type"/><meta content="https://www.aslns.online/session/plugins" property="og:url"/><link href="garden-layout.css" rel="stylesheet"/><link href="photoreal-layout.css" rel="stylesheet"/><link href="workbench.css" rel="stylesheet"/><link href="photoreal-layout.css" rel="stylesheet"/><link href="/kage/film-player.css" rel="stylesheet"/></head>
-<body data-film-scene="session" data-layout-closing="b" data-layout-curriculum="b" data-layout-footer="b" data-layout-gallery="b" data-layout-hero="b" data-layout-story="b"><div aria-hidden="true" id="film-world"><img alt="" fetchpriority="high" sizes="100vw" src="/kage/film/v6/session-poster.webp" srcset="/kage/film/v6/session-poster-mobile.webp 960w, /kage/film/v6/session-poster.webp 1920w"/></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
 
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="monogram">ASLNS</a>
+        <span class="route-pill">PLUGINS</span>
+      </div>
 
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer">Projects</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer">Who</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </nav>
 
+      <div class="topbar-right">
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
 
-<!-- ============================================================ preloader -->
-<div id="pre">
-<div class="pre-in">
-<div class="pre-mark">
-<svg aria-hidden="true" fill="none" viewbox="0 0 44 44">
-<circle cx="22" cy="24" r="9.5" stroke="#e0231c" stroke-width="1.2"></circle>
-<path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"></path>
-</svg>
-</div>
-<div class="pre-jp jp">ASLNS</div>
-<div class="pre-bar"><i id="pre-fill"></i></div>
-<div class="pre-meta">
-<span>Lighting the moon garden</span><b><span id="pre-pct">0</span>%</b>
-</div>
-</div>
-</div>
-<!-- ============================================================ nav -->
-<header class="nav" id="nav">
-<a class="brand" data-cursor="" href="/#top" target="_top">
-<svg aria-hidden="true" fill="none" viewbox="0 0 44 44">
-<circle cx="22" cy="25" fill="#e0231c" fill-opacity=".9" r="8.6"></circle>
-<path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"></path>
-<path d="M14 35.5h16" stroke="#dfe7e0" stroke-opacity=".6" stroke-width="1.2"></path>
-</svg>
-<span class="brand-tx"><b>ASLNS</b><i>AMSOULNESS / ASLNS</i></span>
-</a>
-<nav class="nav-links" id="navlinks">
-<a class="nav-link" data-cursor="" href="/tools" target="_top"><span>Tools Lab</span><span class="alt">Tools Lab</span></a>
-<a class="nav-link" data-cursor="" href="/session" target="_top"><span>Session</span><span class="alt">Session</span></a>
-<a class="nav-link" data-cursor="" href="/session/deploy" target="_top"><span>Deploy</span><span class="alt">Deploy</span></a>
-<a class="nav-link" data-cursor="" href="/session/plugins" target="_top"><span>Plugins</span><span class="alt">Plugins</span></a>
-</nav>
-<button aria-label="Menu" class="nav-burger" data-cursor=""><i></i><i></i></button>
-</header>
-<div class="page" id="top">
-<!-- ============================================================ hero -->
-<section class="hero" data-cam="0" id="hero">
-<div class="hero-top">
-<div class="eyebrow" data-rv="fade">AMSOULNESS / ASLNS</div>
-<h1 class="display h-hero"><span class="mask-line"><span>Plugins for your bot.</span></span></h1>
-<p class="hero-sub body" data-rv="up">Copy an install command and send it to your bot from your owner account.</p>
-</div>
-<div class="hero-spacer"></div>
-<div class="hero-foot">
-<div class="hero-cue" data-rv="fade"><span>Scroll to enter</span><span class="track"><i></i></span></div>
-<div class="chapters" id="chips">
-<div class="chip" data-chip="0" data-cursor="" data-rv="up"><span class="num">01</span>
-<span class="tx"><b>Tools Lab</b><p></p></span></div>
-<div class="chip" data-chip="1" data-cursor="" data-rv="up"><span class="num">02</span>
-<span class="tx"><b>Session</b><p></p></span></div>
-<div class="chip" data-chip="2" data-cursor="" data-rv="up"><span class="num">03</span>
-<span class="tx"><b>Deploy</b><p></p></span></div>
-<div class="chip" data-chip="3" data-cursor="" data-rv="up"><span class="num">04</span>
-<span class="tx"><b>Plugins</b><p></p></span></div>
-</div>
-</div>
-<a aria-label="Preview: Sanmon, before the bell" class="peek" data-cursor="" data-rv="fade" data-view="3" href="#pathways">
-<!-- data-frame, or the live view is blitted over the whole anchor and
-         runs on down behind the caption instead of stopping at the frame -->
-<span class="peek-fr" data-frame=""></span>
-<span class="peek-play"><svg fill="none" viewbox="0 0 22 22"><path d="M8 5.6 16.4 11 8 16.4z" fill="#dfe7e0"></path></svg></span>
-<span class="peek-cap"><b class="jp">ASLNS</b><i>AMSOULNESS / ASLNS</i></span>
-</a>
-<div aria-hidden="true" class="word-fb">ASLNS</div>
-<div class="hero-side" data-rv="up">
-<span class="v jp">ASLNS</span>
-</div>
-</section>
-<!-- ============================================================ chapter I -->
-<section class="sec" data-cam="1" id="gate">
-<!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
 
-<div class="sec-head" data-rv="fade">
-<span class="k">Plugins for your bot.</span><span class="rule"></span><span class="k jp">ASLNS</span>
-</div>
-<div class="workspace-chapter"><div aria-label="Plugins for your bot." class="kage-workspace" id="kage-workspace"><p role="status">Loading…</p></div></div>
-<div class="gate-stats" data-rv="up"><div><a href="/tools" target="_top">TOOLS LAB</a></div><div><a href="/session/deploy" target="_top">Deploy bot ↗</a></div><div><a href="/session/plugins" target="_top">Plugins ↗</a></div></div>
-</section>
-<!-- ============================================================ chapter II -->
-<section class="sec" data-cam="2" id="pathways">
-<!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
+        <button id="options-btn" class="options-btn" aria-label="Open Options Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="sec-head" data-rv="fade">
-<span class="k">TOOLS LAB</span><span class="rule"></span><span class="k jp">ASLNS</span>
-</div>
-<div class="cards" id="cards"><article class="card" data-cursor="" data-rv="up" data-view="0">
-<div class="card-fr" data-frame=""><img alt="" class="film-card-image" loading="lazy" src="/kage/film/v6/edits-poster-mobile.webp"/>
-<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
-<i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-<div class="card-lab"><b>WhatsApp Profile Updater</b><span class="jp">ASLNS</span></div>
-</div>
-<div class="card-meta"><span>TOOLS LAB</span><span>01 / 05</span></div>
-<p class="body">Preview the whole photo, link your account, and update your profile picture.</p><a class="arrowlink" href="/tools/whatsapp" target="_top">Open WhatsApp Profile Updater ↗</a></article><article class="card" data-cursor="" data-rv="up" data-view="1">
-<div class="card-fr" data-frame=""><img alt="" class="film-card-image" loading="lazy" src="/kage/film/v6/skills-poster-mobile.webp"/>
-<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
-<i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-<div class="card-lab"><b>Image Studio</b><span class="jp">ASLNS</span></div>
-</div>
-<div class="card-meta"><span>TOOLS LAB</span><span>02 / 05</span></div>
-<p class="body">Compress, convert or resize images right in your browser.</p><a class="arrowlink" href="/tools/image" target="_top">Open Image Studio ↗</a></article><article class="card" data-cursor="" data-rv="up" data-view="2">
-<div class="card-fr" data-frame=""><img alt="" class="film-card-image" loading="lazy" src="/kage/film/v6/contact-poster-mobile.webp"/>
-<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
-<i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-<div class="card-lab"><b>QR Code Studio</b><span class="jp">ASLNS</span></div>
-</div>
-<div class="card-meta"><span>TOOLS LAB</span><span>03 / 05</span></div>
-<p class="body">Make a QR code for a link, a note, an email address or Wi-Fi.</p><a class="arrowlink" href="/tools/qr" target="_top">Open QR Code Studio ↗</a></article><article class="card" data-cursor="" data-rv="up" data-view="0">
-<div class="card-fr" data-frame=""><img alt="" class="film-card-image" loading="lazy" src="/kage/film/v6/edits-poster-mobile.webp"/>
-<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
-<i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-<div class="card-lab"><b>Color Lab</b><span class="jp">ASLNS</span></div>
-</div>
-<div class="card-meta"><span>TOOLS LAB</span><span>04 / 05</span></div>
-<p class="body">Try color combinations, make gradients and save a palette you like.</p><a class="arrowlink" href="/tools/color" target="_top">Open Color Lab ↗</a></article><article class="card" data-cursor="" data-rv="up" data-view="1">
-<div class="card-fr" data-frame=""><img alt="" class="film-card-image" loading="lazy" src="/kage/film/v6/skills-poster-mobile.webp"/>
-<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
-<i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-<div class="card-lab"><b>Password Studio</b><span class="jp">ASLNS</span></div>
-</div>
-<div class="card-meta"><span>TOOLS LAB</span><span>05 / 05</span></div>
-<p class="body">Generate passwords or passphrases on your device.</p><a class="arrowlink" href="/tools/password" target="_top">Open Password Studio ↗</a></article></div>
-</section>
-<!-- ============================================================ chapter III -->
-<section class="sec" data-cam="3" id="lessons">
-<!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="https://www.aslns.online/#home" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+        <a href="https://www.aslns.online/#projects" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+        <a href="https://www.aslns.online/#who" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">Who</span></a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer" class="opt-item opt-nav"><span class="opt-num">06</span><span class="opt-label">Connect</span></a>
+      </nav>
 
-<div class="sec-head" data-rv="fade">
-<span class="k">SESSION / DEPLOY / PLUGINS</span><span class="rule"></span><span class="k jp">ASLNS</span>
-</div>
-<div class="cur-head">
-<h2 class="display h-sec" data-rv="up">Your next step.</h2>
-<p class="body-lg" data-rv="up">Give your bot a home.</p>
-</div>
-<div class="cur" id="cur"><a class="les" data-les="0" href="/tools" target="_top"><span class="k">01</span><h3>Tools Lab</h3><span class="t">AMSOULNESS / ASLNS ↗</span><i class="bar"></i></a><a class="les" data-les="1" href="/session" target="_top"><span class="k">02</span><h3>Session</h3><span class="t">AMSOULNESS / ASLNS ↗</span><i class="bar"></i></a><a class="les" data-les="2" href="/session/deploy" target="_top"><span class="k">03</span><h3>Deploy</h3><span class="t">AMSOULNESS / ASLNS ↗</span><i class="bar"></i></a><a class="les" data-les="3" href="/session/plugins" target="_top"><span class="k">04</span><h3>Plugins</h3><span class="t">AMSOULNESS / ASLNS ↗</span><i class="bar"></i></a></div>
-</section>
-<!-- ============================================================ chapter IV -->
-<section class="sec fin" data-cam="4" id="eternity">
-<!-- foreground: the closing horizon: hill, ruins, grass, and the last branch -->
+      <div class="options-side">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="https://www.aslns.online/our-space" target="_top" rel="noopener noreferrer" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;">Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<div class="eyebrow" data-rv="fade">LET’S CONNECT</div>
-<h2 class="display" data-rv="up">Let's create something bold.</h2>
-<p class="body-lg" data-rv="up">Open to conversations about software development, creative editing, collaboration and new opportunities. The fastest way to reach me is WhatsApp.</p>
-<a class="cta" data-cursor="" data-rv="fade" href="https://wa.me/918848060663" target="_top">
-<i></i><span>MESSAGE ON WHATSAPP ↗</span>
-<svg fill="none" height="13" viewbox="0 0 14 14" width="13"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg>
-</a>
-</section>
-<!-- ============================================================ footer -->
-<footer class="foot" data-cam="5">
-<!-- foreground: one planting along the lower edge of the colophon -->
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <div>
+          <div id="plug-kicker" class="kicker" data-base="ASLNS.ONLINE / SESSION / PLUGINS" data-alt="RAGANORK CATALOG // 54 PLUGINS">ASLNS.ONLINE / SESSION / PLUGINS</div>
+          <h1 id="hero-h1" class="page-h1 interactive-heading" data-kicker="plug-kicker">Bot Plugins <span class="f-serif" style="color:var(--accent);">Catalog</span>.</h1>
+          <p class="page-sub">Browse all 54 plugins from the Raganork catalog. Copy a plugin link, then send <code>.install &lt;link&gt;</code> to your bot.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://www.aslns.online/session/deploy" target="_top" rel="noopener noreferrer" class="btn btn-outline">Deploy Guide ↗</a>
+          <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="btn btn-accent">Session Studio ↗</a>
+        </div>
+      </section>
 
-<div class="foot-grid">
-<div class="foot-brand">
-<svg aria-hidden="true" fill="none" height="34" viewbox="0 0 44 44" width="34">
-<circle cx="22" cy="25" fill="#e0231c" fill-opacity=".9" r="8.6"></circle>
-<path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"></path>
-</svg>
-<p>Open to conversations about software development, creative editing, collaboration and new opportunities. The fastest way to reach me is WhatsApp.</p>
-</div>
-<div><h4>Chapters</h4><ul><li><a href="/#gate" target="_top">Projects</a></li><li><a href="/#pathways" target="_top">Cinematic Edits</a></li><li><a href="/#lessons" target="_top">Skills</a></li><li><a href="/#eternity" target="_top">Experience</a></li></ul></div>
-<div><h4>Practice</h4><ul><li><a href="/tools" target="_top">TOOLS LAB</a></li><li><a href="/session" target="_top">SESSION</a></li><li><a href="/session/deploy" target="_top">Deploy</a></li><li><a href="/session/plugins" target="_top">Plugins</a></li><li><a href="/our-space" target="_top">OUR LITTLE SPACE ♥</a></li></ul></div>
-<div><h4>Elsewhere</h4><ul><li><a href="mailto:godblessyou20061@gmail.com" target="_top">SEND AN EMAIL</a></li><li><a href="https://github.com/amsoulness" target="_top">GITHUB</a></li><li><a href="https://linkedin.com/in/aslns/" target="_top">LINKEDIN</a></li><li><a href="https://www.instagram.com/ft.aslns/" target="_top">INSTAGRAM @FT.ASLNS</a></li></ul></div>
-</div>
-<div class="foot-base">© 2026 AMSOULNESS / ASLNS — EMMANUEL CHERIAN · BUILT WITH CURIOSITY &amp; CREATIVITY ✳</div>
-</footer>
-</div><!-- /.page -->
-<!-- The near plane of the active chapter is parked here rather than inside its
-     section: .page is a stacking context at z-index 10, so nothing living in it
-     can rise past the nav. #fg-sky sits above the whole layout instead. -->
+      <!-- Live Catalog Metrics Strip -->
+      <div class="catalog-stats-bar" aria-label="Catalog Summary">
+        <div class="stat-chip">
+          <span class="stat-chip-k">TOTAL CATALOG</span>
+          <span class="stat-chip-v">54</span>
+        </div>
+        <div class="stat-chip is-ok">
+          <span class="stat-chip-k">ACTIVE</span>
+          <span class="stat-chip-v">49</span>
+        </div>
+        <div class="stat-chip is-warn">
+          <span class="stat-chip-k">DEPRECATED</span>
+          <span class="stat-chip-v">5</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-k">SHOWING</span>
+          <span id="showing-count" class="stat-chip-v">54</span>
+        </div>
+      </div>
 
-<div class="rail" id="rail"></div>
+      <!-- Scan-Sweep Laser Bar -->
+      <div class="plug-scan-bar" aria-hidden="true"></div>
 
+      <!-- Install Instruction & Telemetry Banner -->
+      <div class="telemetry-row" role="note">
+        <div class="telemetry-left">
+          <span>INSTALL:</span>
+          <code>Copy a link, then send .install &lt;link&gt; to your bot.</code>
+        </div>
+        <div class="telemetry-right">
+          <span>KL TIME <strong id="ist-clock" style="color:var(--accent);">--:--</strong></span>
+        </div>
+      </div>
 
-<script src="navigation.js"></script><script src="/kage/film-player.js" type="module"></script><button aria-label="Pause scene motion" class="film-toggle" data-film-toggle="" type="button">✦</button></body>
+      <!-- Search & Category Filter Toolbar -->
+      <section aria-label="Search and Filter Plugins" class="filter-toolbar">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="plugin-search" type="search" placeholder="Search by plugin name, description, author, or category..." class="search-input" aria-label="Search plugins" />
+          </div>
+
+          <select id="status-filter" class="status-select" aria-label="Filter by status">
+            <option value="all" selected>All Status (54)</option>
+            <option value="active">Active Only (49)</option>
+            <option value="deprecated">Deprecated Only (5)</option>
+          </select>
+
+          <button id="btn-reset-filters" type="button" class="btn btn-outline" style="min-height:44px;padding:9px 16px;">Reset</button>
+        </div>
+
+        <div id="category-pills" class="category-pills" role="tablist" aria-label="Plugin categories"></div>
+      </section>
+
+      <!-- Plugins Grid -->
+      <section id="plugins-grid" class="plugins-grid" aria-label="Plugins List" aria-live="polite"></section>
+
+      <!-- External ASLNS Routes -->
+      <section aria-label="Related ASLNS Routes" class="routes-grid">
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/session</div>
+            <h2 class="route-name">Session Studio</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/session/deploy" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online/session/deploy</div>
+            <h2 class="route-name">Deploy Guide</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer" class="route-card">
+          <div>
+            <div class="route-path">aslns.online</div>
+            <h2 class="route-name">Homepage</h2>
+          </div>
+          <span class="f-mono" style="font-size:0.74rem;font-weight:700;color:var(--accent);">Open ↗</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.aslns.online/" target="_top" rel="noopener noreferrer">Home</a>
+        <a href="https://www.aslns.online/tools" target="_top" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_top" rel="noopener noreferrer">Session</a>
+        <a href="https://www.aslns.online/session/deploy" target="_top" rel="noopener noreferrer">Deploy</a>
+        <a href="https://www.aslns.online/#connect" target="_top" rel="noopener noreferrer">Connect</a>
+      </div>
+      <div class="f-mono" style="font-size:0.72rem;color:var(--muted);">
+        &copy; 2026 Emmanuel Cherian (ASLNS) &middot; Kerala, India
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         EXACT PLUGIN CATALOG FROM raganork-plugins-current.json (54 PLUGINS)
+         ======================================================================== */
+      var CATALOG_DATA = {
+        totalPlugins: 54,
+        installInstruction: "Copy a link, then send .install <link> to your bot.",
+        categories: ["General", "Utility", "Downloaders", "Games", "Moderation", "Edit"],
+        plugins: [
+          {"name":"HTML Sender","category":"Utility","description":"Base plugin to send HTML message to a chat.","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/91687ba063de1438b910f33e96080562","status":"active","pinned":true},
+          {"name":"Akinator Game","category":"Games","description":"Play Akinator: think of a character and the genie guesses it","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/1e3a8252602e65319c630a44b80c53ee","status":"active","pinned":true},
+          {"name":"Word Chain Game","category":"Games","description":"Dynamic word chain game with adaptive difficulty: players link words by their last and first letters under a time limit.","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/8a5e2c3bbb06545103c315451ab42a47","status":"active"},
+          {"name":"Whois","category":"Utility","description":"Easily view detailed information about a user, including their name, number, status, group role, and profile picture.","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/27244bddd5938039be1abb2933a10f3a","status":"active"},
+          {"name":"Song Identifier","category":"Utility","description":"Identify songs from audio/video or media URLs using Shazam-like detection. Supports Instagram Reels, TikTok, YouTube, and more. Accepts replies or links, uploads media to temp server, and returns title, artist, and Shazam link. Fallback image included.","author":"mksir12","sourceUrl":"https://gist.github.com/mksir12/8e75b9a2f53b375e7392a4104d4b4f4e","status":"active"},
+          {"name":"Auto status sender","category":"Utility","description":"Automatically sends your status if someone replies and asks for it, like 'send'","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/7ba617d50196c809d0d1afeb96d6a494","status":"active"},
+          {"name":"Telegram Sticker DL","category":"Utility","description":"Converts Telegram sticker packs into WhatsApp-compatible sticker formats. It downloads Telegram stickers, processes them to meet WhatsApp’s size and format requirements, and packages them for import into WhatsApp.","author":"darkdeathoriginal","sourceUrl":"https://gist.github.com/darkdeathoriginal/446111495b132594936987975ed1bd30","status":"active"},
+          {"name":"Presence","category":"Utility","description":"shows typing/recording presence 24/7 in group chat or personal chat.","author":"v3shn","sourceUrl":"https://gist.github.com/v3shn/7077502e110cd5411ae8d0313b7fb6c1","status":"active"},
+          {"name":"Image Upscaler","category":"Utility","description":"This plugin allows users to upscale any sent or replied image using advanced AI enhancement via JerryCoder's upscaling API. It provides smooth, one-message flow and automatic upload to temp hosting.","author":"mksir12","sourceUrl":"https://gist.github.com/mksir12/9efad84953b2c568584f87bffbfed429","status":"active"},
+          {"name":"Status Saver","category":"Downloaders","description":"Downloads status by replying to a status","author":"v3shn","sourceUrl":"https://gist.github.com/v3shn/43f359f249fe3e972f4620a4559324ef","status":"active"},
+          {"name":"ImageGen","category":"General","description":"Generate images from text prompts using the API. Supports art, photorealistic, memes, and optionally 18+ content.","author":"mksir12","sourceUrl":"https://gist.github.com/mksir12/44f337a95fe0364605570ce4890c4468","status":"active"},
+          {"name":"APK Downloader","category":"Downloaders","description":"Search and download Android APKs from APKMirror","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/7c580af5e878b5786c690cff99f1deba","status":"active"},
+          {"name":"System Info","category":"Utility","description":"Shows detailed system stats: RAM, CPU, uptime, database size, and bot performance metrics","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/d49e93f42416b624e7c865939c17d8f5","status":"active"},
+          {"name":"Owner","category":"Utility","description":"A customizable owner VCARD allows you to easily modify and display the bot owner's contact details....!","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/d3fe25d44ca7c03e9f911b70ffec8a1c","status":"active"},
+          {"name":"MOD APK","category":"Downloaders","description":"Search & Download Modded Android APKs","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/3990b1afdcdc7b1cb3981c1df19597c2","status":"active"},
+          {"name":"Speed test","category":"Utility","description":"Measures download and upload speeds of the server","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/d032563639f328801099d7fda2cfb1a6","status":"active"},
+          {"name":"Math game","category":"Games","description":"This plugin brings an interactive Math Challenge directly to your chat! Players can test their arithmetic skills against the clock, earning points for speed and accuracy. Choose from easy, medium, or hard difficulties. Get instant feedback on your answers, track your score, and see who tops the leaderboard. Beat the timer, aim for streaks, and become the ultimate math champion!","author":"Macfrizzie","sourceUrl":"https://gist.github.com/Macfrizzie/c82da4a76968e0dab55e1a22a3d65007","status":"active"},
+          {"name":"Message Stealth","category":"General","description":"Stealth mode: View messages without sending read receipts (without blue ticks)","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/839b95be9f051c11856bc439571183f6","status":"active"},
+          {"name":"Cowsay","category":"General","description":"A simple cowsay command to make the cow in chat say anything you want.","author":"rayishere0","sourceUrl":"https://gist.github.com/rayishere0/fbe530b1932cb646fd106144cdf4d9cd","status":"active"},
+          {"name":"Custom mention","category":"General","description":"Instantly reply with audio or round video when the bot or SUDO user is mentioned, featuring rich previews, thumbnails, and customizable settings.","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/e910796541d4b91bee7f81da5f110fcd","status":"active"},
+          {"name":"Lyrics","category":"Downloaders","description":"Get song lyrics from genius.com","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/ca91042baeeb60fdeb9d060d0f8e584d","status":"active"},
+          {"name":"ReadMore text","category":"Utility","description":"Adds a custom read more effect between text messages","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/b712bcdb088b0e2e9eea4175dc35d5df","status":"active"},
+          {"name":"adminlist","category":"General","description":"This plugin will list down the owner and the admins of the group","author":"bryt777","sourceUrl":"https://gist.github.com/bryt777/019331f5e1de37ae03e9d6c4b5ffe763","status":"active"},
+          {"name":"Auto-Bio","category":"General","description":"Automatically updates WhatsApp bio every 20 secs.","author":"mikaza-akerman","sourceUrl":"https://gist.github.com/aktalky/cd2030d58bf37bd9b242fc66b3b2da03","status":"active"},
+          {"name":"Ginfo","category":"General","description":"This plugin fetches and sends detailed information about a WhatsApp group, including its profile picture, name, description, members, and creation date.","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/4f296e0053a331371a71bf7761b655fa","status":"active"},
+          {"name":"Auto forward","category":"Utility","description":"Automatically forwards specific types of messages such as videos, images, and audio from a defined source group or chat to a specified target group or chat.","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/760f88a18039747c6f30168c88347fef","status":"active"},
+          {"name":"TICK TAC TOE","category":"Games","description":"A classic X vs O strategy game. Multiplayer challenges Al battles","author":"mikaza-eren","sourceUrl":"https://gist.github.com/mikaza-eren/cdcd9f792eced1cec88e79d2d250865d","status":"active"},
+          {"name":"Image Editor AI","category":"Edit","description":"Edit images using nano-banana, the state-of-the-art AI model from Google.","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/77346ad5cf2141a505c7ee88e3079dad","status":"active"},
+          {"name":"Dictionary","category":"General","description":"Define English words and show their meanings","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/7dd6ac34ca76abe2fe60045c246d4c96","status":"active"},
+          {"name":"Country Code.","category":"General","description":"To check the flag and the name of a country via its country code.","author":"hostt11","sourceUrl":"https://gist.github.com/hostt11/fcb1d4c338386a7f7b69ce8bec84b77e","status":"active"},
+          {"name":"Sticker pack maker","category":"Utility","description":"Converts Telegram sticker & custom emoji packs into WhatsApp sticker packs.","author":"darkdeathoriginal","sourceUrl":"https://gist.github.com/darkdeathoriginal/9ed535181f91aad05d32dd2dec6b3b9d","status":"active"},
+          {"name":"Gjids","category":"General","description":"Easily view and copy group JIDs with interactive buttons and a convenient copycode feature","author":"realdangerboy","sourceUrl":"https://gist.github.com/realdangerboy/c352c325ab5b141160ce99c338d9f417","status":"active"},
+          {"name":"Trt","category":"General","description":"Translate words","author":"kermtech6","sourceUrl":"https://gist.github.com/kermtech6/c28c12173ecb335f86bb01d46e7b59a0","status":"active"},
+          {"name":"Vnote","category":"Utility","description":"Sends replied audio as a voice note, video as a video note (circle)","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/1dbf945a8dbc419ff1d0faba3462bafd","status":"active"},
+          {"name":"Auto Status Saver","category":"Utility","description":"Forwards & saves every incoming status update to any chat without viewing it","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/0bf8be20fb6e56a972bd4af960e2d7c2","status":"active"},
+          {"name":"Weather","category":"Utility","description":"Get weather information for any city","author":"v3shn","sourceUrl":"https://gist.github.com/v3shn/0b4ee9819b78b046e0ebf02e043df84e","status":"active"},
+          {"name":"Malayalam subtitle","category":"Downloaders","description":"Fetches Malayalam subtitle based on the cast name, and downloads in srt format","author":"INR-L","sourceUrl":"https://gist.github.com/INR-L/9840d741c916d9433e270126571acc34","status":"active"},
+          {"name":"Last Fm Whatsapp Intergration","category":"Utility","description":"Adds Scrobbling for last.fm which you can connect to spotify to directly","author":"Owie6789","sourceUrl":"https://gist.github.com/Owie6789/9c15255a3c7811573384eba60b275a37","status":"active"},
+          {"name":"Self Mention","category":"General","description":"Mentions the user who sent the command.","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/9e072120cc8a3a335d96665bb98e7ac3","status":"active"},
+          {"name":"Wiki","category":"Utility","description":"Search Wikipedia","author":"v3shn","sourceUrl":"https://gist.github.com/v3shn/3274cfecf6e665bb2bcdedc193aa5b4d","status":"active"},
+          {"name":"Calc","category":"General","description":"A lightweight calculator plugin – supports basic and scientific expressions with clean syntax and fast evaluation.","author":"xeonrag","sourceUrl":"https://gist.github.com/xeonrag/1a446f82b60f512763bb27c9ad7f444e","status":"active"},
+          {"name":"Group Snapshot","category":"Moderation","description":"Creates a group snapshot of the name, desc, and icon. Restore them later if someone messes with it. Create, delete and restore snapshots","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/ad422e9b30728a2b101a7d0bcb58c422","status":"active"},
+          {"name":"pastpaper","category":"Downloaders","description":"Download the pastpapers","author":"yehanprimary-bot","sourceUrl":"https://gist.github.com/yehanprimary-bot/1adf7faa13cde3d0bce78f204da6d959","status":"active"},
+          {"name":"dream","category":"General","description":"AI Dream Interpretation","author":"MUNAx7","sourceUrl":"https://gist.github.com/MUNAx7/8333643e4eedc7a14db5b51dd1ee5b1b","status":"active"},
+          {"name":"My Brain AI","category":"General","description":"Smart WhatsApp AI assistant with multiple advanced AI models powered by OpenRouter","author":"bosspap","sourceUrl":"https://gist.github.com/bosspap/2123c25b6222c9bb59b58fb9c3647c41","status":"active"},
+          {"name":"Undoc - Doc to Media","category":"Utility","description":"Turns a document back into a photo, video, audio or sticker","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/a92bfc4d7199df9621a59d82ae0b3abb","status":"active"},
+          {"name":"Server & Desktop File Explorer CLI","category":"Utility","description":"Browse folders, read files, and download documents directly to WhatsApp (.pc ls/get)","author":"Geodavinci","sourceUrl":"https://gist.github.com/Geodavinci/861f9b49ad2d2c83c38fe9d71d6af0a2","status":"active"},
+          {"name":"Tic Tac Toe","category":"Games","description":"Play Tic Tac Toe seamlessly with .ttt and with buttton support.","author":"SilentDemonSD","sourceUrl":"https://gist.github.com/SilentDemonSD/989804fac004380557e4df14afb1bcc6","status":"active"},
+          {"name":"Zip","category":"Utility","description":"Create zip files easily. Supports all media","author":"souravkl11","sourceUrl":"https://gist.github.com/souravkl11/d8b96241ba51af49fe2bf1d9fe415950","status":"active"},
+          {"name":"Spotify Downloader","category":"Downloaders","description":"Search and download spotify songs. And download spotify songs using spotify links!","author":"mksir12","sourceUrl":null,"status":"deprecated"},
+          {"name":"Tiktok Downloader","category":"Downloaders","description":"[Use .autodl command] Auto downloads tiktok media, just send link. Also search & download","author":"acmodsffv","sourceUrl":null,"status":"deprecated"},
+          {"name":"Autoinsta","category":"Downloaders","description":"[Use .autodl built-in feature] Detects instagram, pinterest links and downloads the media in it.","author":"xeonrag","sourceUrl":null,"status":"deprecated"},
+          {"name":"Gemini","category":"Utility","description":"Gemini AI Plugin allows you to ask questions or request information directly from Google Gemini, a powerful generative AI model, right from your chat.","author":"xeonrag","sourceUrl":null,"status":"deprecated"},
+          {"name":"Fd (custom forward)","category":"Utility","description":"This allows you (the owner) to forward a replied message to multiple JIDs (numbers or group IDs), with a custom preview and media thumbnail, You need to edit the code before use.","author":"xeonrag","sourceUrl":null,"status":"deprecated"}
+        ]
+      };
+
+      var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(function () { showToast(successMsg || 'Copied to clipboard'); })
+            .catch(function () { fallbackCopy(text, successMsg); });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Copied to clipboard');
+        } catch (e) {
+          showToast('Copy failed — select manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* 1. Modular Node-Lattice Assembler Preloader */
+      var latticeLoader = document.getElementById('lattice-loader');
+      var latticePct = document.getElementById('lattice-pct');
+      var latticeTiles = document.querySelectorAll('.lattice-tile');
+      var latticeDone = false;
+      var latticeTimer = null;
+
+      function setLatticePct(v) {
+        var c = Math.min(100, Math.max(0, Math.round(v)));
+        if (latticePct) latticePct.textContent = String(c).padStart(2, '0') + '%';
+        var activeTiles = Math.round((c / 100) * latticeTiles.length);
+        latticeTiles.forEach(function (tile, idx) {
+          if (idx < activeTiles) {
+            tile.classList.add('is-on');
+            if (idx % 4 === 1) tile.classList.add('is-gold');
+          }
+        });
+      }
+
+      function dismissLatticeLoader() {
+        if (latticeDone) return;
+        latticeDone = true;
+        clearTimeout(latticeTimer);
+        setLatticePct(100);
+        if (!latticeLoader) return;
+        latticeLoader.classList.add('opening');
+        setTimeout(function () {
+          if (latticeLoader) latticeLoader.classList.add('done');
+        }, 420);
+        setTimeout(function () {
+          if (latticeLoader && latticeLoader.parentNode) latticeLoader.style.display = 'none';
+        }, 880);
+      }
+
+      if (latticeLoader) {
+        latticeLoader.addEventListener('click', dismissLatticeLoader);
+        latticeLoader.addEventListener('touchstart', dismissLatticeLoader, { passive: true });
+      }
+      window.addEventListener('wheel', dismissLatticeLoader, { once: true, passive: true });
+      window.addEventListener('keydown', dismissLatticeLoader, { once: true });
+      latticeTimer = setTimeout(dismissLatticeLoader, 980);
+
+      var latticeStart = performance.now();
+      (function stepLattice(now) {
+        if (latticeDone) return;
+        var p = Math.min(100, ((now - latticeStart) / 480) * 100);
+        setLatticePct(p);
+        if (p >= 100) dismissLatticeLoader();
+        else requestAnimationFrame(stepLattice);
+      })(latticeStart);
+
+      /* 2. Theme & Accent Persistence */
+      var icSun = document.getElementById('ic-sun');
+      var icMoon = document.getElementById('ic-moon');
+      var metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (icSun) icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        if (icMoon) icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+      }
+
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.classList.toggle('active', s.dataset.acc === acc);
+        });
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+      }
+
+      try {
+        var st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        var sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var optThemeBtn = document.getElementById('opt-theme-btn');
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      if (optThemeBtn) optThemeBtn.addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () {
+          applyAccent(s.dataset.acc);
+          showToast('Palette: ' + s.title);
+        });
+      });
+
+      /* 3. Options Overlay */
+      var optionsBtn = document.getElementById('options-btn');
+      var optionsOverlay = document.getElementById('options-overlay');
+      function setOptionsOpen(open) {
+        if (!optionsBtn || !optionsOverlay) return;
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('scroll-locked', open);
+      }
+      if (optionsBtn) {
+        optionsBtn.addEventListener('click', function () {
+          setOptionsOpen(!optionsOverlay.classList.contains('open'));
+        });
+      }
+      if (optionsOverlay) {
+        optionsOverlay.addEventListener('click', function (e) {
+          if (e.target === optionsOverlay) setOptionsOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOptionsOpen(false);
+      });
+
+      /* 4. Live Kerala (IST) Clock */
+      var istClock = document.getElementById('ist-clock');
+      function updateClock() {
+        if (!istClock) return;
+        try {
+          var fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          istClock.textContent = fmt.format(new Date());
+        } catch (e) {
+          istClock.textContent = 'LIVE';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* 5. Lattice Cursor Aura, Tap Shockwave & Ambient Particle Canvas */
+      var latticeAura = document.getElementById('lattice-aura');
+      var tapLayer = document.getElementById('tap-glow-layer');
+      var targetX = window.innerWidth * 0.5;
+      var targetY = window.innerHeight * 0.25;
+      var curX = targetX;
+      var curY = targetY;
+      var auraRaf = null;
+
+      function stepLatticeAura() {
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        if (latticeAura) {
+          latticeAura.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+        }
+        if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+          auraRaf = requestAnimationFrame(stepLatticeAura);
+        } else {
+          auraRaf = null;
+        }
+      }
+
+      if (isFinePointer && !prefersReduced && latticeAura) {
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          document.body.classList.add('aura-active');
+          if (!auraRaf) auraRaf = requestAnimationFrame(stepLatticeAura);
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', function () {
+          document.body.classList.remove('aura-active');
+        });
+      }
+
+      function spawnPlugPulse(px, py) {
+        if (!tapLayer || prefersReduced) return;
+        var ring = document.createElement('span');
+        ring.className = 'plug-pulse-ring';
+        ring.style.left = px + 'px';
+        ring.style.top = py + 'px';
+        tapLayer.appendChild(ring);
+        ring.addEventListener('animationend', function () { ring.remove(); }, { once: true });
+
+        var sparks = 7;
+        for (var i = 0; i < sparks; i++) {
+          var ang = (Math.PI * 2 * i) / sparks + (Math.random() - 0.5) * 0.25;
+          var dist = 24 + Math.random() * 28;
+          var sp = document.createElement('span');
+          sp.className = 'plug-spark';
+          sp.style.left = px + 'px';
+          sp.style.top = py + 'px';
+          sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+          sp.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+          tapLayer.appendChild(sp);
+          sp.addEventListener('animationend', function () { sp.remove(); }, { once: true });
+        }
+      }
+
+      var meshCanvas = document.getElementById('plugin-mesh-canvas');
+      var meshCtx = meshCanvas ? meshCanvas.getContext('2d') : null;
+      var isCompact = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+      var cW = window.innerWidth;
+      var cH = window.innerHeight;
+      var lastCW = cW;
+      var lastCH = cH;
+      var meshNodes = [];
+      var meshBursts = [];
+      var mTime = 0;
+
+      function getPlugPalette() {
+        var st = getComputedStyle(document.documentElement);
+        return {
+          accent: st.getPropertyValue('--accent').trim() || '#E02D3C',
+          crimson: st.getPropertyValue('--crimson').trim() || '#D6B26E',
+          ink: st.getPropertyValue('--ink').trim() || '#F4F1EA'
+        };
+      }
+
+      function sizeMeshCanvas() {
+        if (!meshCanvas || !meshCtx) return;
+        cW = window.innerWidth;
+        cH = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.75);
+        meshCanvas.width = Math.max(1, Math.floor(cW * dpr));
+        meshCanvas.height = Math.max(1, Math.floor(cH * dpr));
+        meshCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initMeshNodes() {
+        meshNodes.length = 0;
+        var count = isCompact ? 18 : 42;
+        for (var i = 0; i < count; i++) {
+          meshNodes.push({
+            x: Math.random() * cW,
+            y: Math.random() * cH,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: (Math.random() - 0.5) * 0.65,
+            sz: 2.2 + Math.random() * 1.8,
+            tone: i % 4 === 0 ? 'crimson' : (i % 2 === 0 ? 'accent' : 'ink')
+          });
+        }
+      }
+
+      function addMeshBurst(bx, by, amt) {
+        if (prefersReduced) return;
+        var total = amt || 14;
+        var cap = isCompact ? 38 : 96;
+        for (var i = 0; i < total; i++) {
+          if (meshBursts.length >= cap) meshBursts.shift();
+          var ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.3;
+          var spd = 2.0 + Math.random() * 4.0;
+          meshBursts.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.015,
+            tone: i % 3 === 0 ? 'crimson' : 'accent'
+          });
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          curX = e.clientX;
+          curY = e.clientY;
+          spawnPlugPulse(e.clientX, e.clientY);
+          addMeshBurst(e.clientX, e.clientY, isCompact ? 10 : 16);
+        }
+      }, { passive: true });
+
+      if (meshCanvas && meshCtx) {
+        sizeMeshCanvas();
+        initMeshNodes();
+
+        window.addEventListener('resize', function () {
+          var dw = Math.abs(window.innerWidth - lastCW);
+          var dh = Math.abs(window.innerHeight - lastCH);
+          if (dw < 2 && dh < 140) return;
+          lastCW = window.innerWidth;
+          lastCH = window.innerHeight;
+          sizeMeshCanvas();
+          initMeshNodes();
+        });
+
+        (function stepMeshCanvas() {
+          requestAnimationFrame(stepMeshCanvas);
+          if (document.hidden) return;
+          mTime += 0.014;
+          var pal = getPlugPalette();
+          meshCtx.clearRect(0, 0, cW, cH);
+
+          var linkDist = isCompact ? 0 : 104;
+          for (var i = 0; i < meshNodes.length; i++) {
+            var n = meshNodes[i];
+            var flow = Math.sin(n.x * 0.003 + mTime) + Math.cos(n.y * 0.003 - mTime * 0.8);
+            n.vx += Math.cos(flow) * 0.032;
+            n.vy += Math.sin(flow) * 0.032;
+
+            var dx = n.x - curX;
+            var dy = n.y - curY;
+            var d = Math.hypot(dx, dy);
+            if (d < 150 && d > 1) {
+              var force = (150 - d) / 150;
+              n.vx += (-dy / d) * force * 0.28 + (dx / d) * force * 0.06;
+              n.vy += (dx / d) * force * 0.28 + (dy / d) * force * 0.06;
+            }
+
+            n.vx *= 0.96;
+            n.vy *= 0.96;
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < -12) n.x = cW + 12;
+            if (n.x > cW + 12) n.x = -12;
+            if (n.y < -12) n.y = cH + 12;
+            if (n.y > cH + 12) n.y = -12;
+
+            if (linkDist > 0) {
+              for (var j = i - 1; j >= Math.max(0, i - 8); j--) {
+                var o = meshNodes[j];
+                var pd = Math.hypot(n.x - o.x, n.y - o.y);
+                if (pd < linkDist) {
+                  meshCtx.beginPath();
+                  meshCtx.moveTo(n.x, n.y);
+                  meshCtx.lineTo(o.x, o.y);
+                  meshCtx.strokeStyle = pal.accent;
+                  meshCtx.lineWidth = 0.65;
+                  meshCtx.globalAlpha = (1 - pd / linkDist) * 0.16;
+                  meshCtx.stroke();
+                }
+              }
+            }
+
+            meshCtx.globalAlpha = 0.62;
+            meshCtx.fillStyle = n.tone === 'crimson' ? pal.crimson : (n.tone === 'accent' ? pal.accent : pal.ink);
+            meshCtx.fillRect(n.x - n.sz * 0.5, n.y - n.sz * 0.5, n.sz, n.sz);
+          }
+
+          for (var bIdx = meshBursts.length - 1; bIdx >= 0; bIdx--) {
+            var bp = meshBursts[bIdx];
+            bp.vx *= 0.95;
+            bp.vy *= 0.95;
+            bp.x += bp.vx;
+            bp.y += bp.vy;
+            bp.life -= bp.decay;
+            if (bp.life <= 0) {
+              meshBursts.splice(bIdx, 1);
+              continue;
+            }
+            meshCtx.globalAlpha = Math.max(0, bp.life * 0.85);
+            meshCtx.fillStyle = bp.tone === 'crimson' ? pal.crimson : pal.accent;
+            meshCtx.fillRect(bp.x - 1.5, bp.y - 1.5, 3 * bp.life, 3 * bp.life);
+          }
+          meshCtx.globalAlpha = 1;
+        })();
+      }
+
+      /* 6. Interactive Heading Character Hover & Kicker Decode */
+      document.querySelectorAll('.interactive-heading').forEach(function (h) {
+        if (isFinePointer && !prefersReduced) {
+          var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+          var textNodes = [];
+          var currentNode;
+          while ((currentNode = walker.nextNode())) {
+            if (currentNode.nodeValue && currentNode.nodeValue.trim().length > 0) {
+              textNodes.push(currentNode);
+            }
+          }
+          textNodes.forEach(function (tn) {
+            var frag = document.createDocumentFragment();
+            var parts = tn.nodeValue.split(/(\s+)/);
+            parts.forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                var wordWrap = document.createElement('span');
+                wordWrap.style.display = 'inline-block';
+                wordWrap.style.whiteSpace = 'nowrap';
+                part.split('').forEach(function (ch) {
+                  var chSpan = document.createElement('span');
+                  chSpan.className = 'h-char';
+                  chSpan.textContent = ch;
+                  wordWrap.appendChild(chSpan);
+                });
+                frag.appendChild(wordWrap);
+              }
+            });
+            if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+          });
+        }
+
+        h.addEventListener('click', function (e) {
+          var on = h.classList.toggle('is-accented');
+          var kid = h.dataset.kicker;
+          if (kid) {
+            var kel = document.getElementById(kid);
+            if (kel) {
+              kel.classList.remove('is-decoding');
+              void kel.offsetWidth;
+              kel.classList.add('is-decoding');
+              kel.textContent = on ? (kel.dataset.alt || kel.textContent) : (kel.dataset.base || kel.textContent);
+              setTimeout(function () { kel.classList.remove('is-decoding'); }, 380);
+            }
+          }
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            spawnPlugPulse(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      var kickerElAuto = document.getElementById('plug-kicker');
+      var h1Auto = document.getElementById('hero-h1');
+      if (kickerElAuto && !prefersReduced) {
+        setInterval(function () {
+          if (document.hidden || (h1Auto && h1Auto.classList.contains('is-accented'))) return;
+          var isAlt = kickerElAuto.textContent === kickerElAuto.dataset.alt;
+          kickerElAuto.classList.remove('is-decoding');
+          void kickerElAuto.offsetWidth;
+          kickerElAuto.classList.add('is-decoding');
+          kickerElAuto.textContent = isAlt
+            ? (kickerElAuto.dataset.base || 'ASLNS.ONLINE / SESSION / PLUGINS')
+            : (kickerElAuto.dataset.alt || 'RAGANORK CATALOG // 54 PLUGINS');
+          setTimeout(function () { kickerElAuto.classList.remove('is-decoding'); }, 380);
+        }, 5400);
+      }
+
+      /* 7. Search, Category Filter & Plugin Grid Rendering */
+      var activeCategory = 'All';
+      var statusFilter = 'all';
+      var searchQuery = '';
+
+      var searchInput = document.getElementById('plugin-search');
+      var statusSelect = document.getElementById('status-filter');
+      var resetBtn = document.getElementById('btn-reset-filters');
+      var categoryPillsEl = document.getElementById('category-pills');
+      var pluginsGridEl = document.getElementById('plugins-grid');
+      var showingCountEl = document.getElementById('showing-count');
+
+      function renderCategoryPills() {
+        if (!categoryPillsEl) return;
+        categoryPillsEl.innerHTML = '';
+
+        var counts = { All: CATALOG_DATA.plugins.length };
+        CATALOG_DATA.categories.forEach(function (cat) { counts[cat] = 0; });
+        CATALOG_DATA.plugins.forEach(function (p) {
+          counts[p.category] = (counts[p.category] || 0) + 1;
+        });
+
+        var allCats = ['All'].concat(CATALOG_DATA.categories);
+        allCats.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-pill' + (activeCategory === cat ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', activeCategory === cat ? 'true' : 'false');
+          btn.innerHTML = '<span>' + cat + '</span><span class="cat-count">(' + (counts[cat] || 0) + ')</span>';
+          btn.addEventListener('click', function () {
+            activeCategory = cat;
+            renderCategoryPills();
+            renderPlugins();
+          });
+          categoryPillsEl.appendChild(btn);
+        });
+      }
+
+      function renderPlugins() {
+        if (!pluginsGridEl) return;
+        var q = searchQuery.trim().toLowerCase();
+
+        var filtered = CATALOG_DATA.plugins.filter(function (p) {
+          if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+          if (statusFilter === 'active' && p.status !== 'active') return false;
+          if (statusFilter === 'deprecated' && p.status !== 'deprecated') return false;
+          if (q) {
+            var hay = (p.name + ' ' + p.description + ' ' + p.author + ' ' + p.category + ' ' + p.status).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (showingCountEl) showingCountEl.textContent = String(filtered.length);
+        pluginsGridEl.innerHTML = '';
+
+        if (!filtered.length) {
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML =
+            '<div class="f-display" style="font-size:1.3rem;font-weight:800;">No matching plugins found</div>' +
+            '<p style="font-size:0.86rem;color:var(--muted);max-width:420px;">No plugins matched your current search or category filter. Clear filters to view all 54 plugins.</p>';
+          var clearEmptyBtn = document.createElement('button');
+          clearEmptyBtn.type = 'button';
+          clearEmptyBtn.className = 'btn btn-accent';
+          clearEmptyBtn.textContent = 'Show All 54 Plugins';
+          clearEmptyBtn.addEventListener('click', resetAllFilters);
+          empty.appendChild(clearEmptyBtn);
+          pluginsGridEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (plugin) {
+          var isDeprecated = plugin.status === 'deprecated' || !plugin.sourceUrl;
+          var card = document.createElement('article');
+          card.className = 'plugin-card' +
+            (plugin.pinned ? ' is-pinned' : '') +
+            (isDeprecated ? ' is-deprecated' : '');
+
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            card.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+            card.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+          }, { passive: true });
+
+          var topPart = document.createElement('div');
+
+          var badgesRow = document.createElement('div');
+          badgesRow.className = 'card-top-badges';
+
+          var leftBadges = document.createElement('div');
+          leftBadges.className = 'badge-group';
+
+          var catBadge = document.createElement('span');
+          catBadge.className = 'badge-cat';
+          catBadge.textContent = plugin.category;
+          leftBadges.appendChild(catBadge);
+
+          if (plugin.pinned) {
+            var pinBadge = document.createElement('span');
+            pinBadge.className = 'badge-pinned';
+            pinBadge.textContent = 'PINNED';
+            leftBadges.appendChild(pinBadge);
+          }
+
+          if (isDeprecated) {
+            var depBadge = document.createElement('span');
+            depBadge.className = 'badge-deprecated';
+            depBadge.textContent = 'DEPRECATED';
+            leftBadges.appendChild(depBadge);
+          }
+
+          var statusSpan = document.createElement('span');
+          if (isDeprecated) {
+            statusSpan.className = 'badge-deprecated';
+            statusSpan.style.border = 'none';
+            statusSpan.style.background = 'transparent';
+            statusSpan.style.padding = '0';
+            statusSpan.textContent = 'DISABLED';
+          } else {
+            statusSpan.className = 'badge-active';
+            statusSpan.textContent = '● ACTIVE';
+          }
+
+          badgesRow.appendChild(leftBadges);
+          badgesRow.appendChild(statusSpan);
+
+          var titleEl = document.createElement('h2');
+          titleEl.className = 'plugin-name';
+          titleEl.textContent = plugin.name;
+
+          var authorEl = document.createElement('div');
+          authorEl.className = 'plugin-author';
+          authorEl.innerHTML = 'Author: <strong>@' + escapeHtml(plugin.author) + '</strong>';
+
+          var descEl = document.createElement('p');
+          descEl.className = 'plugin-desc';
+          descEl.textContent = plugin.description;
+
+          topPart.appendChild(badgesRow);
+          topPart.appendChild(titleEl);
+          topPart.appendChild(authorEl);
+          topPart.appendChild(descEl);
+
+          var actionsWrap = document.createElement('div');
+          actionsWrap.className = 'plugin-actions';
+
+          if (isDeprecated) {
+            var notice = document.createElement('div');
+            notice.className = 'deprecated-notice';
+            notice.textContent = 'Deprecated plugin — install link unavailable';
+            actionsWrap.appendChild(notice);
+
+            var disabledRow = document.createElement('div');
+            disabledRow.className = 'action-btn-row';
+
+            var disCopyBtn = document.createElement('button');
+            disCopyBtn.type = 'button';
+            disCopyBtn.className = 'plug-btn plug-btn-outline';
+            disCopyBtn.disabled = true;
+            disCopyBtn.textContent = 'Copy Link';
+
+            var disInstallBtn = document.createElement('button');
+            disInstallBtn.type = 'button';
+            disInstallBtn.className = 'plug-btn plug-btn-outline';
+            disInstallBtn.disabled = true;
+            disInstallBtn.textContent = '.install Disabled';
+
+            disabledRow.appendChild(disCopyBtn);
+            disabledRow.appendChild(disInstallBtn);
+            actionsWrap.appendChild(disabledRow);
+          } else {
+            var btnRow = document.createElement('div');
+            btnRow.className = 'action-btn-row';
+
+            var copyLinkBtn = document.createElement('button');
+            copyLinkBtn.type = 'button';
+            copyLinkBtn.className = 'plug-btn plug-btn-primary';
+            copyLinkBtn.textContent = 'Copy Link';
+            copyLinkBtn.addEventListener('click', function () {
+              copyTextSafe(plugin.sourceUrl, 'Copied link for ' + plugin.name);
+            });
+
+            var copyCmdBtn = document.createElement('button');
+            copyCmdBtn.type = 'button';
+            copyCmdBtn.className = 'plug-btn plug-btn-outline';
+            copyCmdBtn.textContent = 'Copy .install';
+            copyCmdBtn.addEventListener('click', function () {
+              copyTextSafe('.install ' + plugin.sourceUrl, 'Copied: .install ' + plugin.sourceUrl);
+            });
+
+            btnRow.appendChild(copyLinkBtn);
+            btnRow.appendChild(copyCmdBtn);
+            actionsWrap.appendChild(btnRow);
+
+            var gistLink = document.createElement('a');
+            gistLink.href = plugin.sourceUrl;
+            gistLink.target = '_blank';
+            gistLink.rel = 'noopener noreferrer';
+            gistLink.className = 'plug-btn plug-btn-outline';
+            gistLink.style.width = '100%';
+            gistLink.textContent = 'View Gist Source ↗';
+            actionsWrap.appendChild(gistLink);
+          }
+
+          card.appendChild(topPart);
+          card.appendChild(actionsWrap);
+          pluginsGridEl.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function resetAllFilters() {
+        activeCategory = 'All';
+        statusFilter = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        if (statusSelect) statusSelect.value = 'all';
+        renderCategoryPills();
+        renderPlugins();
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          searchQuery = searchInput.value || '';
+          renderPlugins();
+        });
+      }
+
+      if (statusSelect) {
+        statusSelect.addEventListener('change', function () {
+          statusFilter = statusSelect.value || 'all';
+          renderPlugins();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          resetAllFilters();
+          showToast('Filters reset');
+        });
+      }
+
+      /* Initial Render */
+      renderCategoryPills();
+      renderPlugins();
+    })();
+  </script>
+</body>
 </html>
