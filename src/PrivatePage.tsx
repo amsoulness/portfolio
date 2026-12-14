@@ -6,6 +6,7 @@ import './PrivateCinematic.css'
 export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; smoothMode: boolean }) {
   const sceneryRef = useRef<HTMLIFrameElement>(null)
   const passwordInputRef = useRef<HTMLInputElement>(null)
+  const lockRequestRef = useRef<Promise<void>>(Promise.resolve())
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -22,7 +23,7 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
 
   useEffect(() => {
     // Start every page load behind the gate and invalidate any previous browser session.
-    fetch('/api/private-page-lock', { method: 'POST', cache: 'no-store', credentials: 'same-origin' }).catch(() => {})
+    lockRequestRef.current = fetch('/api/private-page-lock', { method: 'POST', cache: 'no-store', credentials: 'same-origin' }).then(() => {}).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -39,6 +40,8 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
     setGateMood('opening')
     setError('')
     try {
+      // Do not let a slow page-load lock request erase the session cookie just issued below.
+      await lockRequestRef.current
       const response = await fetch('/api/private-page-auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -53,14 +56,10 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
         return
       }
 
-      const pageResponse = await fetch('/api/private-page-render', { cache: 'no-store', credentials: 'same-origin' })
-      if (!pageResponse.ok) throw new Error('Your private page couldn’t be opened. Please try again.')
-      const privateDocument = await pageResponse.text()
-      if (!privateDocument.trimStart().toLowerCase().startsWith('<!doctype html')) throw new Error('The private page could not be opened. Please try again.')
       await new Promise(resolve => window.setTimeout(resolve, 850))
-      window.document.open()
-      window.document.write(privateDocument)
-      window.document.close()
+      // Navigate to the authenticated HTML endpoint so the browser renders the
+      // original document directly instead of replacing the React document.
+      window.location.assign('/api/private-page-render')
     } catch (cause) {
       setGateMood('rejected')
       setError(cause instanceof Error ? cause.message : 'Couldn’t reach the lock just now. Check your connection and try again.')

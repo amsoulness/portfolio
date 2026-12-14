@@ -4,6 +4,10 @@ import { hasPrivateSession } from './_private-session.js'
 
 const PAGE_PATH = 'our-space/private-page.html'
 
+function unavailable(res, statusCode) {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.status(statusCode).end(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Space · AMSOULNESS</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#11130f;color:#f5f0e6;font:16px/1.6 system-ui,sans-serif"><main style="max-width:32rem;padding:2rem"><p>Our Space is unavailable right now.</p><a href="/our-space" style="color:#ead7ab">Return to the lock screen</a></main></body></html>`)
+}
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store, max-age=0')
   res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -13,16 +17,19 @@ export default async function handler(req, res) {
   }
 
   const sessionSecret = process.env.PRIVATE_PAGE_SESSION_SECRET
-  if (!sessionSecret || !hasPrivateSession(req, sessionSecret)) return res.status(401).end()
+  if (!sessionSecret || !hasPrivateSession(req, sessionSecret)) {
+    res.status(303).setHeader('Location', '/our-space')
+    return res.end()
+  }
 
   try {
     const result = await get(PAGE_PATH, { access: 'private' })
-    if (!result || result.statusCode !== 200 || !result.stream) return res.status(404).end()
+    if (!result || result.statusCode !== 200 || !result.stream) return unavailable(res, 404)
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     if (Number.isSafeInteger(result.blob.size)) res.setHeader('Content-Length', String(result.blob.size))
     res.status(200)
     return Readable.fromWeb(result.stream).pipe(res)
   } catch {
-    return res.status(503).end()
+    return unavailable(res, 503)
   }
 }
