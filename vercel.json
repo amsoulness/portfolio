@@ -35,6 +35,24 @@
       ]
     },
     {
+      "source": "/session/deploy/koyeb.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/session/deploy/koyeb",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/session/deploy/render.html",
       "headers": [
         {
@@ -214,6 +232,10 @@
     {
       "source": "/session/deploy/render",
       "destination": "/session/deploy/render.html"
+    },
+    {
+      "source": "/session/deploy/koyeb",
+      "destination": "/session/deploy/koyeb.html"
     },
     {
       "source": "/((?!api/).*)",
