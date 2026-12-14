@@ -29,7 +29,9 @@ export default async function handler(req, res) {
     const result = await get(PAGE_PATH, { access: 'private', useCache: false })
     if (!result || result.statusCode !== 200 || !result.stream) return unavailable(res, 404)
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
-    if (Number.isSafeInteger(result.blob.size)) res.setHeader('Content-Length', String(result.blob.size))
+    // Private Blob reads can report a zero size even while their stream has
+    // data. A Content-Length: 0 header makes browsers discard the whole page.
+    if (Number.isSafeInteger(result.blob.size) && result.blob.size > 0) res.setHeader('Content-Length', String(result.blob.size))
     res.status(200)
     await pipeline(Readable.fromWeb(result.stream), res)
     return
