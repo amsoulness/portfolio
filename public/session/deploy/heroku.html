@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Heroku Deployment | AMSOULNESS / ASLNS</title>
+  <meta name="description" content="Configure once. Launch your bot. Rebuild from WhatsApp." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
+
+  <!-- Load Google Fonts for display, editorial serif, body, and monospace typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ASLNS DESIGN TOKENS & CURATED ACCENT PALETTES (DARK DEFAULT + CRIMSON-LAB)
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.86);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.94);
+      --topbar-bg: rgba(5, 5, 7, 0.90);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --backdrop-bg: rgba(3, 3, 5, 0.88);
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.16);
+      --crimson: #D6B26E;
+      --crimson-soft: rgba(214, 178, 110, 0.14);
+      --ok: #2DD4A0;
+      --ok-soft: rgba(45, 212, 160, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --err: #FF5263;
+      --err-soft: rgba(255, 82, 99, 0.14);
+
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.92);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.95);
+      --topbar-bg: rgba(243, 240, 232, 0.92);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+      --crimson-soft: rgba(154, 116, 43, 0.13);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #B91C1C;
+      --err-soft: rgba(185, 28, 28, 0.12);
+    }
+
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.15); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.12);
+    }
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.16); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13); --crimson: #9A742B; --crimson-soft: rgba(154, 116, 43, 0.13);
+    }
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15); --crimson: #F59E0B; --crimson-soft: rgba(245, 158, 11, 0.14);
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13); --crimson: #D97706; --crimson-soft: rgba(217, 119, 6, 0.13);
+    }
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15); --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13); --crimson: #A87E32; --crimson-soft: rgba(168, 126, 50, 0.13);
+    }
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13); --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13); --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Session-inspired radial top gradient background */
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-soft), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { color: inherit; background: none; border: none; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-grotesk { font-family: var(--f-grotesk); letter-spacing: -0.02em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
+
+    /* ==========================================================================
+       AMBIENT GLOW ORBS, INTERACTIVE PARTICLES, CURSOR AURA & TAP SHOCKWAVES
+       ========================================================================== */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(96px);
+      opacity: 0.2;
+      transition: background-color 0.35s ease;
+    }
+    .ambient-orb-top {
+      width: 54vw;
+      height: 34vw;
+      min-width: 300px;
+      min-height: 200px;
+      top: -12%;
+      left: 18%;
+      background: var(--accent);
+      animation: hkOrbFloat 12s ease-in-out infinite;
+    }
+    .ambient-orb-left {
+      width: 38vw;
+      height: 38vw;
+      min-width: 240px;
+      min-height: 240px;
+      bottom: 6%;
+      left: -8%;
+      background: var(--crimson);
+      opacity: 0.14;
+      animation: hkOrbFloatAlt 14s ease-in-out infinite;
+    }
+    @keyframes hkOrbFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(20px, -14px, 0) scale(1.05); }
+    }
+    @keyframes hkOrbFloatAlt {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 16px, 0) scale(1.04); }
+    }
+
+    #hk-particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .mouse-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, var(--accent-soft) 0%, var(--accent-soft) 28%, transparent 72%);
+      filter: blur(18px);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+    body.aura-active .mouse-aura { opacity: 0.9; }
+
+    .tap-glow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+    .tap-pulse {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 45%, transparent 72%);
+      box-shadow: 0 0 26px var(--accent-soft);
+      transform: scale(0.35);
+      opacity: 0.85;
+      animation: hkTapPulse 0.65s var(--ease) forwards;
+    }
+    @keyframes hkTapPulse {
+      0% { transform: scale(0.35); opacity: 0.85; }
+      100% { transform: scale(6.8); opacity: 0; }
+    }
+    .ripple-ring {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--crimson);
+      pointer-events: none;
+      z-index: 460;
+      animation: hkRippleExpand 0.72s var(--ease) forwards;
+    }
+    @keyframes hkRippleExpand {
+      0% { transform: scale(0.35); opacity: 0.9; }
+      100% { transform: scale(7.5); opacity: 0; }
+    }
+    .spark-particle {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      pointer-events: none;
+      z-index: 455;
+      animation: hkSpark 0.58s var(--ease) forwards;
+    }
+    @keyframes hkSpark {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.95; }
+      100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0); opacity: 0; }
+    }
+
+    /* Preloader Gate */
+    .loader-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .loader-leaf {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.4%;
+      background: #050507;
+      transition: transform 0.56s var(--ease);
+      z-index: 1;
+    }
+    .loader-leaf-top { top: 0; border-bottom: 1px solid rgba(224, 45, 60, 0.32); }
+    .loader-leaf-bot { bottom: 0; border-top: 1px solid rgba(224, 45, 60, 0.32); }
+    .loader-gate.done .loader-leaf-top { transform: translate3d(0, -100%, 0); }
+    .loader-gate.done .loader-leaf-bot { transform: translate3d(0, 100%, 0); }
+    .loader-seam {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 680px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #F4F1EA;
+      transition: opacity 0.24s ease, transform 0.32s var(--ease);
+    }
+    .loader-gate.done .loader-seam { opacity: 0; transform: scale(0.96); }
+    .loader-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--f-mono);
+    }
+    .loader-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+    .loader-pct {
+      font-family: var(--f-display);
+      font-size: clamp(1.4rem, 3.6vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--crimson);
+    }
+    .loader-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(244, 241, 234, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      transition: width 0.08s linear;
+    }
+
+    .scroll-progress-bar {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top));
+      left: 0;
+      width: 0%;
+      height: 2px;
+      z-index: 210;
+      background: linear-gradient(90deg, var(--accent), var(--crimson));
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       TOPBAR & FULLSCREEN DRAWER
+       ========================================================================== */
+    .topbar, main, footer { position: relative; z-index: 2; }
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .monogram { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: 0.16em; }
+    .route-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover, .icon-btn:focus-visible { border-color: var(--accent); color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover { transform: translateX(10px); color: var(--accent); border-bottom-color: var(--accent); }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side {
+      padding: 26px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Main Layout & Heroku Deployment Form */
+    main {
+      flex: 1;
+      padding-top: calc(104px + env(safe-area-inset-top));
+      padding-bottom: 76px;
+    }
+
+    .hk-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    @keyframes hkKickerDecode {
+      0%, 100% { transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      35% { transform: translate3d(2px, -1px, 0); letter-spacing: 0.19em; }
+      75% { transform: translate3d(-2px, 1px, 0); letter-spacing: 0.14em; }
+    }
+    .eyebrow.is-decoding {
+      animation: hkKickerDecode 0.36s var(--ease);
+      color: var(--crimson);
+    }
+
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      transition: color 0.25s ease, letter-spacing 0.3s var(--ease), text-shadow 0.25s ease;
+    }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.72;
+      transition: width 0.34s var(--ease), background-color 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after { width: 100%; }
+    .interactive-heading.is-accented {
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      text-shadow: 0 0 24px var(--accent-soft);
+    }
+    .h-char {
+      display: inline-block;
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-5px) rotate(-2.5deg) scale(1.07);
+        color: var(--accent);
+        text-shadow: 0 5px 18px var(--accent-soft);
+      }
+    }
+
+    .hk-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .hk-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 8px;
+    }
+
+    .hk-telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .hk-telemetry-bar strong { color: var(--accent); }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+    .eq-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: hkEqBounce 1.05s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { height: 100%; animation-delay: 0.16s; background: var(--crimson); }
+    .eq-bars span:nth-child(3) { height: 65%; animation-delay: 0.32s; }
+    @keyframes hkEqBounce {
+      from { height: 26%; }
+      to { height: 100%; }
+    }
+    .deck-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .deck-chip {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      transition: transform 0.18s var(--ease), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .deck-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .deck-chip.is-active { background: var(--accent); border-color: var(--accent); color: #050507; }
+    [data-theme="light"] .deck-chip.is-active { color: #FFFDF9; }
+
+    .marquee-strip {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 8px 0;
+      margin-bottom: 16px;
+      border-radius: var(--r-md);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      animation: hkMqScroll 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track span strong { color: var(--accent); }
+    .marquee-track span em { font-style: normal; color: var(--crimson); }
+    @keyframes hkMqScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .hk-scan-bar {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      margin-bottom: 16px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .hk-scan-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -34%;
+      width: 34%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--crimson), transparent);
+      animation: hkScanSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes hkScanSweep {
+      0% { left: -34%; }
+      100% { left: 100%; }
+    }
+/* Main Heroku Card */
+    .hk-card,
+    .progress-card,
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .hk-card::before,
+    .progress-card::before,
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .hk-card:hover::before,
+    .progress-card:hover::before,
+    .btn:hover::before { opacity: 1; }
+
+    .hk-card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(300px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(244, 241, 234, 0.10), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      z-index: 0;
+    }
+    [data-theme="light"] .hk-card-glare {
+      background: radial-gradient(300px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(10, 10, 13, 0.06), transparent 72%);
+    }
+    .hk-card:hover .hk-card-glare,
+    .progress-card:hover .hk-card-glare { opacity: 1; }
+    .hk-card > *:not(.hk-card-glare),
+    .progress-card > *:not(.hk-card-glare) { position: relative; z-index: 1; }
+
+    @keyframes hkCardPulse {
+      0%, 100% { box-shadow: 0 22px 54px -20px rgba(0, 0, 0, 0.86); }
+      50% { box-shadow: 0 0 34px 2px var(--accent-soft); }
+    }
+    .hk-card.is-pulsing, .progress-card.is-pulsing {
+      animation: hkCardPulse 0.85s var(--ease);
+    }
+
+    .hk-card {
+      padding: 32px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .hk-card:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .hk-card h2 {
+      font-family: var(--f-display);
+      font-size: clamp(1.45rem, 3vw, 2.0rem);
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+    .hk-intro {
+      font-size: 0.90rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .docs-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+    }
+    .docs-links-row a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .cli-box {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .cli-box pre {
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .copy-mini-btn {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .copy-mini-btn:hover { background: var(--accent); color: #050507; }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 18px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-family: var(--f-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .text-input:focus, .text-input:focus-visible,
+    .select-input:focus, .select-input:focus-visible {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .field-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .field-note a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .plan-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--crimson);
+    }
+    .plan-title {
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .plan-warn {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .consent-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .pricing-inline-link {
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--crimson);
+      text-decoration: underline;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .privacy-note {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, filter 0.2s ease;
+    }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-accent {
+      background: var(--accent);
+      color: #050507;
+      box-shadow: 0 10px 26px -8px var(--accent-soft);
+    }
+    [data-theme="light"] .btn-accent { color: #FFFDF9; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+    /* Live Progress / Complete / Error Panel */
+    .progress-card {
+      padding: 28px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+      display: none;
+    }
+    .progress-card.visible { display: block; }
+    .progress-card h2 {
+      font-family: var(--f-display);
+      font-size: clamp(1.45rem, 3vw, 2.0rem);
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+    .progress-card h2.is-complete { color: var(--ok); }
+    .progress-card h2.is-error { color: var(--err); }
+
+    .steps-list {
+      list-style: none;
+      margin: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .error-banner {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--r-md);
+      background: var(--err-soft);
+      border: 1px solid var(--err);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      display: none;
+    }
+    .error-banner.visible { display: block; }
+
+    .dashboard-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .dashboard-link-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 9900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (hover: none), (pointer: coarse) {
+      .mouse-aura, .hk-card-glare { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb-top, .ambient-orb-left, .mouse-aura, .tap-pulse, .ripple-ring, .spark-particle,
+      .loader-leaf, .loader-seam, .loader-bar, .scroll-progress-bar, .eq-bars span,
+      .marquee-track, .hk-scan-bar::after, .hk-card-glare, .hk-card.is-pulsing, .progress-card.is-pulsing {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .topbar .swatch-bar { display: none; }
+      .options-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .fields-grid { grid-template-columns: 1fr; }
+      main { padding-top: calc(92px + env(safe-area-inset-top)); }
+      .hk-card, .progress-card { padding: 20px; }
+      .cli-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader Gate -->
+  <div id="loader-gate" class="loader-gate" title="Click or tap to skip">
+    <div class="loader-leaf loader-leaf-top"></div>
+    <div class="loader-leaf loader-leaf-bot"></div>
+    <div class="loader-seam">
+      <div class="loader-meta">
+        <span class="loader-tag">ASLNS // HEROKU DEPLOYER</span>
+        <span id="loader-pct" class="loader-pct">000%</span>
+      </div>
+      <div class="loader-track">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Background System: Ambient Orbs, Particle Canvas, Cursor Aura & Tap FX -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-left"></div>
+  </div>
+  <canvas id="hk-particle-canvas" aria-hidden="true"></canvas>
+  <div id="mouse-aura" class="mouse-aura" aria-hidden="true"></div>
+  <div id="tap-glow-layer" class="tap-glow-layer" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="/" target="_top" class="monogram">ASLNS</a>
+        <span class="route-pill">HEROKU DEPLOY</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/" target="_top">Home</a>
+        <a href="/#projects" target="_top">Projects</a>
+        <a href="/tools" target="_top">Tools</a>
+        <a href="/session">Session</a>
+        <a href="/session/deploy" class="active">Deploy</a>
+        <a href="/session/plugins" target="_top">Plugins</a>
+      </nav>
+
+      <div class="topbar-right">
+        <a href="/session/deploy" class="nav-pill-btn">Other hosts</a>
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button type="button" class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button type="button" class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button type="button" class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button type="button" class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button type="button" class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <button id="options-btn" class="options-btn" aria-label="Open Options Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="/" target="_top" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Home</span></a>
+        <a href="/#projects" target="_top" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Projects</span></a>
+        <a href="/tools" target="_top" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Tools</span></a>
+        <a href="/session" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Session</span></a>
+        <a href="/session/deploy" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">Deploy</span></a>
+        <a href="/session/plugins" target="_top" class="opt-item opt-nav"><span class="opt-num">06</span><span class="opt-label">Plugins</span></a>
+      </nav>
+
+      <div class="options-side">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button type="button" class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="/our-space" target="_top" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;">Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="hk-head">
+        <div>
+          <div id="hk-kicker" class="eyebrow" data-base="ASLNS.ONLINE / SESSION / DEPLOY / HEROKU" data-alt="HEROKU BASIC DYNO · .REDEPLOY READY">ASLNS.ONLINE / SESSION / DEPLOY / HEROKU</div>
+          <h1 id="hk-h1" class="hk-h1 interactive-heading" data-kicker="hk-kicker">Deploy on <span class="f-serif" style="color:var(--accent);">Heroku.</span></h1>
+          <p class="hk-sub">Configure once. Launch your bot. Rebuild from WhatsApp.</p>
+        </div>
+        <a href="/session/deploy" class="btn btn-outline">&larr; Back to Deploy Hub</a>
+      </section>
+
+      <div class="hk-telemetry-bar" aria-label="Heroku Telemetry and Motion Deck">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>TARGET: <strong id="hk-target-readout">HEROKU · US</strong></span>
+          <span>&middot;</span>
+          <span>SWARM: <strong id="hk-swarm-readout">FLOW</strong></span>
+        </div>
+        <div class="deck-controls">
+          <button type="button" class="deck-chip is-active" data-swarm="flow">FLOW</button>
+          <button type="button" class="deck-chip" data-swarm="orbit">ORBIT</button>
+          <button type="button" id="btn-hk-burst" class="deck-chip">&#10022; WAVE BURST</button>
+          <span>KL <strong id="hk-kl-clock">--:--</strong></span>
+        </div>
+      </div>
+
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span><strong>HEROKU DEPLOYER</strong> &bull; TWO AUTHORIZATION TOKENS &bull; <em>EXISTING POSTGRESQL</em> &bull; .REDEPLOY FROM WHATSAPP &bull; <strong>MEMORY-ONLY HANDLE</strong> &bull;</span>
+          <span><strong>HEROKU DEPLOYER</strong> &bull; TWO AUTHORIZATION TOKENS &bull; <em>EXISTING POSTGRESQL</em> &bull; .REDEPLOY FROM WHATSAPP &bull; <strong>MEMORY-ONLY HANDLE</strong> &bull;</span>
+        </div>
+      </div>
+
+      <div class="hk-scan-bar" aria-hidden="true"></div>
+<!-- Setup Form Card -->
+      <section id="hk-form-card" class="hk-card tilt-hk" aria-labelledby="hk-form-heading">
+        <div class="hk-card-glare" aria-hidden="true"></div>
+        <span class="eyebrow">HEROKU CONFIGURATION</span>
+        <h2 id="hk-form-heading">Ready from the first start.</h2>
+        <p class="hk-intro">Create two separate Heroku credentials in the same account. The first creates the app; the second stays privately on your host for future .redeploy commands.</p>
+
+        <div class="docs-links-row">
+          <a href="https://devcenter.heroku.com/articles/oauth" target="_blank" rel="noopener noreferrer">Credential guide ↗</a>
+          <a href="https://www.heroku.com/pricing/" target="_blank" rel="noopener noreferrer">Plans and limits ↗</a>
+          <a href="/session">Get your session ↗</a>
+        </div>
+
+        <p class="field-note" style="margin-bottom:8px;">Create two separate authorization tokens with the Heroku CLI:</p>
+        <div class="cli-box">
+          <pre id="heroku-cli-cmds">heroku authorizations:create --description Amsoulness-Deploy
+heroku authorizations:create --description Amsoulness-Updates</pre>
+          <button type="button" id="btn-copy-cli" class="copy-mini-btn">Copy commands</button>
+        </div>
+
+        <form id="hk-deploy-form" novalidate>
+          <div class="fields-grid">
+            <!-- 1. Deployment API credential -->
+            <div class="field-group">
+              <label for="hk-api-key" class="field-label">1. Deployment API credential</label>
+              <input id="hk-api-key" type="password" class="text-input" minlength="20" autocomplete="off" spellcheck="false" required placeholder="Heroku deployment authorization token (min 20 chars)" />
+            </div>
+
+            <!-- 2. Bot update API credential -->
+            <div class="field-group">
+              <label for="hk-update-key" class="field-label">2. Bot update API credential</label>
+              <input id="hk-update-key" type="password" class="text-input" minlength="20" autocomplete="off" spellcheck="false" required placeholder="Separate Heroku update token (min 20 chars)" />
+            </div>
+
+            <!-- 3. Bot session -->
+            <div class="field-group">
+              <label for="hk-session" class="field-label">Bot session</label>
+              <input id="hk-session" type="password" class="text-input" autocomplete="off" spellcheck="false" required placeholder="Private bot session" />
+              <p class="field-note">Get the session at <a href="/session">/session</a>.</p>
+            </div>
+
+            <!-- 4. PostgreSQL URL -->
+            <div class="field-group">
+              <label for="hk-db-url" class="field-label">PostgreSQL URL</label>
+              <input id="hk-db-url" type="password" class="text-input" autocomplete="off" spellcheck="false" required placeholder="postgresql://..." />
+              <p class="field-note">Bring an existing PostgreSQL database; this flow does not create or buy database add-ons.</p>
+            </div>
+
+            <!-- 5. Owner number with country code -->
+            <div class="field-group">
+              <label for="hk-sudo" class="field-label">Owner number with country code</label>
+              <input id="hk-sudo" type="text" inputmode="numeric" pattern="[1-9][0-9]{6,14}" class="text-input" autocomplete="off" required placeholder="e.g. 919876543210" />
+              <p class="field-note">Digits only (7 to 15 digits, no leading zero).</p>
+            </div>
+
+            <!-- 6. App name -->
+            <div class="field-group">
+              <label for="hk-app-name" class="field-label">App name</label>
+              <input id="hk-app-name" type="text" maxlength="28" pattern="[a-z][a-z0-9-]{2,27}" class="text-input" autocomplete="off" required />
+              <p class="field-note">Lowercase letters, digits, and hyphens (3 to 28 chars).</p>
+            </div>
+
+            <!-- Region -->
+            <div class="field-group">
+              <label for="hk-region" class="field-label">Region</label>
+              <select id="hk-region" class="select-input">
+                <option value="us" selected>United States (us)</option>
+                <option value="eu">Europe (eu)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="plan-box">
+            <div class="plan-title">Heroku Basic / paid</div>
+            <p class="plan-warn">One paid Basic web dyno. Billing must be enabled; Heroku charges your account at its published rates.</p>
+          </div>
+
+          <div class="consent-stack">
+            <label class="consent-row" for="hk-consent">
+              <input id="hk-consent" type="checkbox" />
+              <span>I authorize creating this app and saving my session, database URL and update credential privately in my host account.</span>
+            </label>
+
+            <label class="consent-row" for="hk-paid-consent">
+              <input id="hk-paid-consent" type="checkbox" />
+              <span>
+                I reviewed Heroku pricing and approve starting one paid Basic dyno.
+                <a href="https://www.heroku.com/pricing/" target="_blank" rel="noopener noreferrer" class="pricing-inline-link">Heroku pricing ↗</a>
+              </span>
+            </label>
+          </div>
+
+          <button id="btn-submit-heroku" type="submit" class="btn btn-accent">Deploy on Heroku</button>
+
+          <div id="hk-form-error" class="error-banner" role="alert"></div>
+
+          <p class="privacy-note">Deployment credentials stay temporarily in server memory. Your update key stays on your host. No private values are committed to GitHub. Keep this page open while deploying.</p>
+        </form>
+      </section>
+
+      <!-- Live Progress / Complete / Error Card -->
+      <section id="hk-progress-card" class="progress-card tilt-hk" aria-live="polite">
+        <div class="hk-card-glare" aria-hidden="true"></div>
+        <span class="eyebrow">HEROKU DEPLOYMENT STATUS</span>
+        <h2 id="hk-progress-heading">Building your bot.</h2>
+        <p id="hk-progress-copy" class="hk-intro">Send .ping to check WhatsApp. Later, send .redeploy from the connected account to rebuild the latest source.</p>
+
+        <ol id="hk-steps-list" class="steps-list"></ol>
+
+        <div id="hk-job-error" class="error-banner" role="alert"></div>
+
+        <div id="hk-dashboard-wrap"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button id="btn-retry-status" type="button" class="btn btn-outline" style="display:none;">Retry status check</button>
+          <button id="btn-start-another" type="button" class="btn btn-outline" style="display:none;">Reset form</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/" target="_top">Home</a>
+        <a href="/#projects" target="_top">Projects</a>
+        <a href="/tools" target="_top">Tools</a>
+        <a href="/session">Session</a>
+        <a href="/session/deploy" class="active">Deploy</a>
+        <a href="/session/plugins" target="_top">Plugins</a>
+      </div>
+      <div class="f-mono" style="font-size:0.72rem;color:var(--muted);">
+        &copy; 2026 Emmanuel Cherian (ASLNS) &middot; Kerala, India
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var API = 'https://aslns-pairing-production.up.railway.app';
+      var START_TIMEOUT_MS = 65000;
+      var STATUS_TIMEOUT_MS = 25000;
+      var POLL_INTERVAL_MS = 4000;
+      var SUDO_REGEX = /^[1-9][0-9]{6,14}$/;
+      var APP_NAME_REGEX = /^[a-z][a-z0-9-]{2,27}$/;
+
+      var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      /* 1. Shutter Preloader */
+      var loaderGate = document.getElementById('loader-gate');
+      var loaderPct = document.getElementById('loader-pct');
+      var loaderBar = document.getElementById('loader-bar');
+      var loaderDone = false;
+      var loaderTimer = null;
+
+      function setLoaderPct(v) {
+        var c = Math.min(100, Math.max(0, Math.round(v)));
+        if (loaderPct) loaderPct.textContent = String(c).padStart(3, '0') + '%';
+        if (loaderBar) loaderBar.style.width = c + '%';
+      }
+
+      function dismissLoader() {
+        if (loaderDone) return;
+        loaderDone = true;
+        clearTimeout(loaderTimer);
+        setLoaderPct(100);
+        if (!loaderGate) return;
+        loaderGate.classList.add('done');
+        loaderGate.style.pointerEvents = 'none';
+        setTimeout(function () {
+          if (loaderGate && loaderGate.parentNode) loaderGate.style.display = 'none';
+        }, 600);
+      }
+
+      if (loaderGate) {
+        loaderGate.addEventListener('click', dismissLoader);
+        loaderGate.addEventListener('touchstart', dismissLoader, { passive: true });
+      }
+      window.addEventListener('wheel', dismissLoader, { once: true, passive: true });
+      window.addEventListener('keydown', dismissLoader, { once: true });
+      loaderTimer = setTimeout(dismissLoader, 240);
+
+      var lStart = performance.now();
+      (function stepPre(now) {
+        if (loaderDone) return;
+        var p = Math.min(100, ((now - lStart) / 160) * 100);
+        setLoaderPct(p);
+        if (p >= 100) dismissLoader();
+        else requestAnimationFrame(stepPre);
+      })(lStart);
+
+      /* 2. Theme & Accent Swatches (UI preferences only) */
+      var icSun = document.getElementById('ic-sun');
+      var icMoon = document.getElementById('ic-moon');
+      var metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (icSun) icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        if (icMoon) icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+      }
+
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.classList.toggle('active', s.dataset.acc === acc);
+        });
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+      }
+
+      try {
+        var st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        var sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var optThemeBtn = document.getElementById('opt-theme-btn');
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      if (optThemeBtn) optThemeBtn.addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () {
+          applyAccent(s.dataset.acc);
+          showToast('Palette: ' + s.title);
+        });
+      });
+
+      /* 3. Fullscreen Drawer Menu */
+      var optionsBtn = document.getElementById('options-btn');
+      var optionsOverlay = document.getElementById('options-overlay');
+      function setOptionsOpen(open) {
+        if (!optionsBtn || !optionsOverlay) return;
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('scroll-locked', open);
+      }
+      if (optionsBtn) {
+        optionsBtn.addEventListener('click', function () {
+          setOptionsOpen(!optionsOverlay.classList.contains('open'));
+        });
+      }
+      if (optionsOverlay) {
+        optionsOverlay.addEventListener('click', function (e) {
+          if (e.target === optionsOverlay) setOptionsOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOptionsOpen(false);
+      });
+
+      /* 4. Live KL (IST) Clock & Scroll Progress Bar */
+      var klClock = document.getElementById('hk-kl-clock');
+      function updateClock() {
+        if (!klClock) return;
+        try {
+          klClock.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(new Date());
+        } catch (e) { klClock.textContent = 'LIVE'; }
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      var scrollBar = document.getElementById('scroll-progress-bar');
+      window.addEventListener('scroll', function () {
+        if (!scrollBar) return;
+        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollBar.style.width = (Math.min(1, Math.max(0, window.scrollY / max)) * 100).toFixed(1) + '%';
+      }, { passive: true });
+
+      /* 5. Cursor Aura, Tap Sparks, Ripple Shockwaves & Interactive Particle Canvas */
+      var auraEl = document.getElementById('mouse-aura');
+      var tapLayer = document.getElementById('tap-glow-layer');
+      var targetX = window.innerWidth * 0.5;
+      var targetY = window.innerHeight * 0.25;
+      var curX = targetX;
+      var curY = targetY;
+      var auraRaf = null;
+
+      function stepAura() {
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        if (auraEl) {
+          auraEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+        }
+        if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+          auraRaf = requestAnimationFrame(stepAura);
+        } else {
+          auraRaf = null;
+        }
+      }
+
+      if (isFinePointer && !prefersReduced && auraEl) {
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          document.body.classList.add('aura-active');
+          if (!auraRaf) auraRaf = requestAnimationFrame(stepAura);
+        }, { passive: true });
+        document.addEventListener('pointerleave', function () {
+          document.body.classList.remove('aura-active');
+        });
+      }
+
+      function spawnTapGlow(px, py) {
+        if (!tapLayer || prefersReduced) return;
+        var pulse = document.createElement('span');
+        pulse.className = 'tap-pulse';
+        pulse.style.left = px + 'px';
+        pulse.style.top = py + 'px';
+        tapLayer.appendChild(pulse);
+        pulse.addEventListener('animationend', function () { pulse.remove(); }, { once: true });
+
+        for (var i = 0; i < 6; i++) {
+          var ang = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.3;
+          var dist = 22 + Math.random() * 26;
+          var sp = document.createElement('span');
+          sp.className = 'spark-particle';
+          sp.style.left = px + 'px';
+          sp.style.top = py + 'px';
+          sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+          sp.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+          tapLayer.appendChild(sp);
+          sp.addEventListener('animationend', function () { sp.remove(); }, { once: true });
+        }
+      }
+
+      function spawnRipple(px, py) {
+        if (prefersReduced || !tapLayer) return;
+        var ring = document.createElement('span');
+        ring.className = 'ripple-ring';
+        ring.style.left = px + 'px';
+        ring.style.top = py + 'px';
+        tapLayer.appendChild(ring);
+        ring.addEventListener('animationend', function () { ring.remove(); }, { once: true });
+      }
+
+      var pCanvas = document.getElementById('hk-particle-canvas');
+      var pCtx = pCanvas ? pCanvas.getContext('2d') : null;
+      var isCompact = window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768);
+      var pW = window.innerWidth;
+      var pH = window.innerHeight;
+      var motes = [];
+      var bursts = [];
+      var swarmMode = 'flow';
+      var pTime = 0;
+
+      function getPal() {
+        var s = getComputedStyle(document.documentElement);
+        return {
+          accent: s.getPropertyValue('--accent').trim() || '#E02D3C',
+          crimson: s.getPropertyValue('--crimson').trim() || '#D6B26E',
+          ink: s.getPropertyValue('--ink').trim() || '#F4F1EA'
+        };
+      }
+
+      function sizeParticles() {
+        if (!pCanvas || !pCtx) return;
+        pW = window.innerWidth;
+        pH = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.75);
+        pCanvas.width = Math.max(1, Math.floor(pW * dpr));
+        pCanvas.height = Math.max(1, Math.floor(pH * dpr));
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        motes.length = 0;
+        var count = isCompact ? 24 : 58;
+        for (var i = 0; i < count; i++) {
+          motes.push({
+            x: Math.random() * pW,
+            y: Math.random() * pH,
+            vx: (Math.random() - 0.5) * 0.82,
+            vy: (Math.random() - 0.5) * 0.82,
+            r: 1.2 + Math.random() * 1.7,
+            tone: i % 4 === 0 ? 'crimson' : (i % 2 === 0 ? 'accent' : 'ink')
+          });
+        }
+      }
+
+      function emitBurst(bx, by, amt) {
+        if (prefersReduced) return;
+        var n = amt || 18;
+        var cap = isCompact ? 42 : 110;
+        for (var i = 0; i < n; i++) {
+          if (bursts.length >= cap) bursts.shift();
+          var a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.35;
+          var spd = 2.0 + Math.random() * 4.3;
+          bursts.push({
+            x: bx, y: by,
+            vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+            r: 1.5 + Math.random() * 1.6, life: 1, decay: 0.025 + Math.random() * 0.014,
+            tone: i % 3 === 0 ? 'crimson' : 'accent'
+          });
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          targetX = e.clientX; targetY = e.clientY; curX = e.clientX; curY = e.clientY;
+          spawnTapGlow(e.clientX, e.clientY);
+          spawnRipple(e.clientX, e.clientY);
+          emitBurst(e.clientX, e.clientY, isCompact ? 12 : 16);
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointermove', function (e) {
+        if (prefersReduced || isCompact) return;
+        if (Math.random() < 0.32 && bursts.length < 110) {
+          bursts.push({
+            x: e.clientX + (Math.random() - 0.5) * 8,
+            y: e.clientY + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: (Math.random() - 0.5) * 1.2,
+            r: 1.2 + Math.random() * 1.1,
+            life: 0.72,
+            decay: 0.038,
+            tone: Math.random() > 0.35 ? 'accent' : 'crimson'
+          });
+        }
+      }, { passive: true });
+
+      if (pCanvas && pCtx) {
+        sizeParticles();
+        initParticles();
+        window.addEventListener('resize', function () {
+          sizeParticles();
+          initParticles();
+        });
+        (function stepParticles() {
+          requestAnimationFrame(stepParticles);
+          if (document.hidden) return;
+          pTime += 0.015;
+          var pal = getPal();
+          pCtx.clearRect(0, 0, pW, pH);
+          var linkDist = isCompact ? 0 : 98;
+          for (var i = 0; i < motes.length; i++) {
+            var m = motes[i];
+            if (swarmMode === 'orbit') {
+              var dxO = curX - m.x;
+              var dyO = curY - m.y;
+              var dO = Math.max(24, Math.hypot(dxO, dyO));
+              m.vx += (-dyO / dO) * 0.068 + (dxO / dO) * 0.012;
+              m.vy += (dxO / dO) * 0.068 + (dyO / dO) * 0.012;
+            } else {
+              var wave = Math.sin(m.x * 0.003 + pTime) + Math.cos(m.y * 0.003 - pTime * 0.8);
+              m.vx += Math.cos(wave) * 0.04;
+              m.vy += Math.sin(wave) * 0.04;
+            }
+            var dx = m.x - curX;
+            var dy = m.y - curY;
+            var d = Math.hypot(dx, dy);
+            if (d < 155 && d > 1) {
+              var inf = (155 - d) / 155;
+              m.vx += (-dy / d) * inf * 0.30 + (dx / d) * inf * 0.06;
+              m.vy += (dx / d) * inf * 0.30 + (dy / d) * inf * 0.06;
+            }
+            m.vx *= 0.96; m.vy *= 0.96;
+            m.x += m.vx; m.y += m.vy;
+            if (m.x < -12) m.x = pW + 12;
+            if (m.x > pW + 12) m.x = -12;
+            if (m.y < -12) m.y = pH + 12;
+            if (m.y > pH + 12) m.y = -12;
+
+            if (linkDist > 0) {
+              for (var j = i - 1; j >= Math.max(0, i - 8); j--) {
+                var o = motes[j];
+                var pd = Math.hypot(m.x - o.x, m.y - o.y);
+                if (pd < linkDist) {
+                  pCtx.beginPath();
+                  pCtx.moveTo(m.x, m.y);
+                  pCtx.lineTo(o.x, o.y);
+                  pCtx.strokeStyle = pal.accent;
+                  pCtx.lineWidth = 0.6;
+                  pCtx.globalAlpha = (1 - pd / linkDist) * 0.16;
+                  pCtx.stroke();
+                }
+              }
+            }
+            pCtx.globalAlpha = 0.65;
+            pCtx.fillStyle = m.tone === 'crimson' ? pal.crimson : (m.tone === 'accent' ? pal.accent : pal.ink);
+            pCtx.beginPath();
+            pCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+
+          for (var bIdx = bursts.length - 1; bIdx >= 0; bIdx--) {
+            var bp = bursts[bIdx];
+            bp.vx *= 0.95; bp.vy *= 0.95;
+            bp.x += bp.vx; bp.y += bp.vy;
+            bp.life -= bp.decay;
+            if (bp.life <= 0) { bursts.splice(bIdx, 1); continue; }
+            pCtx.globalAlpha = Math.max(0, bp.life * 0.85);
+            pCtx.fillStyle = bp.tone === 'crimson' ? pal.crimson : pal.accent;
+            pCtx.beginPath();
+            pCtx.arc(bp.x, bp.y, bp.r * bp.life, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.globalAlpha = 1;
+        })();
+      }
+
+      document.querySelectorAll('.deck-chip[data-swarm]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          swarmMode = chip.dataset.swarm || 'flow';
+          document.querySelectorAll('.deck-chip[data-swarm]').forEach(function (c) {
+            c.classList.toggle('is-active', c === chip);
+          });
+          var lbl = document.getElementById('hk-swarm-readout');
+          if (lbl) lbl.textContent = swarmMode.toUpperCase();
+          showToast('Swarm mode: ' + swarmMode.toUpperCase());
+        });
+      });
+
+      var hkBurstBtn = document.getElementById('btn-hk-burst');
+      if (hkBurstBtn) {
+        hkBurstBtn.addEventListener('click', function (e) {
+          var r = hkBurstBtn.getBoundingClientRect();
+          var bx = (e && typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (r.left + r.width * 0.5);
+          var by = (e && typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (r.top + r.height * 0.5);
+          spawnTapGlow(bx, by);
+          spawnRipple(bx, by);
+          emitBurst(bx, by, 26);
+          showToast('✦ Heroku Deploy wave burst emitted');
+        });
+      }
+
+      /* 3D Card Tilt & Spotlight Glare */
+      document.querySelectorAll('.tilt-hk').forEach(function (card) {
+        if (!isFinePointer || prefersReduced) return;
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var nx = (e.clientX - r.left) / r.width;
+          var ny = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--glare-x', (nx * 100).toFixed(1) + '%');
+          card.style.setProperty('--glare-y', (ny * 100).toFixed(1) + '%');
+          var rx = (0.5 - ny) * 2.8;
+          var ry = (nx - 0.5) * 2.8;
+          card.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        }, { passive: true });
+        card.addEventListener('pointerleave', function () {
+          card.style.transform = '';
+        });
+      });
+
+      document.querySelectorAll('.hk-card, .progress-card, .btn').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          el.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+          el.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+        }, { passive: true });
+      });
+
+      /* Interactive Heading Character Hover & Kicker Decode */
+      document.querySelectorAll('.interactive-heading').forEach(function (h) {
+        if (isFinePointer && !prefersReduced) {
+          var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+          var textNodes = [];
+          var currentNode;
+          while ((currentNode = walker.nextNode())) {
+            if (currentNode.nodeValue && currentNode.nodeValue.trim().length > 0) textNodes.push(currentNode);
+          }
+          textNodes.forEach(function (tn) {
+            var frag = document.createDocumentFragment();
+            tn.nodeValue.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                var wrap = document.createElement('span');
+                wrap.style.display = 'inline-block';
+                wrap.style.whiteSpace = 'nowrap';
+                part.split('').forEach(function (ch) {
+                  var sp = document.createElement('span');
+                  sp.className = 'h-char';
+                  sp.textContent = ch;
+                  wrap.appendChild(sp);
+                });
+                frag.appendChild(wrap);
+              }
+            });
+            if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+          });
+        }
+        h.addEventListener('click', function (e) {
+          var on = h.classList.toggle('is-accented');
+          var kid = h.dataset.kicker;
+          if (kid) {
+            var kel = document.getElementById(kid);
+            if (kel) {
+              kel.classList.remove('is-decoding');
+              void kel.offsetWidth;
+              kel.classList.add('is-decoding');
+              kel.textContent = on ? (kel.dataset.alt || kel.textContent) : (kel.dataset.base || kel.textContent);
+              setTimeout(function () { kel.classList.remove('is-decoding'); }, 380);
+            }
+          }
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            spawnTapGlow(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      /* ==========================================================================
+         HEROKU DEPLOYMENT WORKFLOW, PREVIEW SANDBOX & EXACT API CONTRACT
+         ========================================================================== */
+      var formCard = document.getElementById('hk-form-card');
+      var progressCard = document.getElementById('hk-progress-card');
+      var deployForm = document.getElementById('hk-deploy-form');
+      var apiKeyInput = document.getElementById('hk-api-key');
+      var updateKeyInput = document.getElementById('hk-update-key');
+      var sessionInput = document.getElementById('hk-session');
+      var dbUrlInput = document.getElementById('hk-db-url');
+      var sudoInput = document.getElementById('hk-sudo');
+      var appNameInput = document.getElementById('hk-app-name');
+      var regionSelect = document.getElementById('hk-region');
+      var consentInput = document.getElementById('hk-consent');
+      var paidConsentInput = document.getElementById('hk-paid-consent');
+      var submitBtn = document.getElementById('btn-submit-heroku');
+      var formErrorEl = document.getElementById('hk-form-error');
+
+      var progressHeading = document.getElementById('hk-progress-heading');
+      var progressCopy = document.getElementById('hk-progress-copy');
+      var stepsListEl = document.getElementById('hk-steps-list');
+      var jobErrorEl = document.getElementById('hk-job-error');
+      var dashboardWrap = document.getElementById('hk-dashboard-wrap');
+      var retryStatusBtn = document.getElementById('btn-retry-status');
+      var startAnotherBtn = document.getElementById('btn-start-another');
+      var targetReadout = document.getElementById('hk-target-readout');
+
+      var copyCliBtn = document.getElementById('btn-copy-cli');
+      var cliPre = document.getElementById('heroku-cli-cmds');
+      if (copyCliBtn && cliPre) {
+        copyCliBtn.addEventListener('click', function () {
+          var cmds = cliPre.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmds).then(function () {
+              showToast('Copied Heroku CLI commands');
+            }).catch(function () {
+              showToast('Select and copy commands manually');
+            });
+          } else {
+            showToast('Select and copy commands manually');
+          }
+        });
+      }
+
+      function randomSuffix7() {
+        var chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        var out = '';
+        for (var i = 0; i < 7; i++) {
+          out += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return out;
+      }
+
+      if (appNameInput) {
+        appNameInput.value = 'aslns-' + randomSuffix7();
+      }
+
+      if (regionSelect) {
+        regionSelect.addEventListener('change', function () {
+          if (targetReadout) {
+            targetReadout.textContent = 'HEROKU · ' + String(regionSelect.value || 'us').toUpperCase();
+          }
+        });
+      }
+
+      if (sudoInput) {
+        sudoInput.addEventListener('input', function () {
+          sudoInput.value = sudoInput.value.replace(/[^0-9]/g, '');
+        });
+      }
+
+      function showFormError(msg) {
+        if (!formErrorEl) return;
+        formErrorEl.textContent = msg;
+        formErrorEl.classList.add('visible');
+      }
+
+      function clearFormError() {
+        if (!formErrorEl) return;
+        formErrorEl.textContent = '';
+        formErrorEl.classList.remove('visible');
+      }
+
+      function isSafeHttpsUrl(url) {
+        if (typeof url !== 'string' || !url.trim()) return false;
+        try {
+          var parsed = new URL(url.trim());
+          return parsed.protocol === 'https:';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Memory-only connection handle & active job state (never stored in storage/cookies/URL)
+      var connectionHandle = null;
+      var currentJob = null;
+      var pollTimer = null;
+      var submitting = false;
+      var destroyed = false;
+
+      function stopPolling() {
+        if (pollTimer) {
+          clearTimeout(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      window.addEventListener('pagehide', function () {
+        destroyed = true;
+        stopPolling();
+      });
+
+      function fetchWithTimeout(url, opts, timeoutMs) {
+        var ctrl = new AbortController();
+        var t = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+        var merged = Object.assign({}, opts, { signal: ctrl.signal });
+        return fetch(url, merged).finally(function () {
+          clearTimeout(t);
+        });
+      }
+
+      function renderJobSnapshot(job) {
+        currentJob = job || null;
+        if (!progressCard || !job) return;
+
+        progressCard.classList.add('visible');
+        if (formCard) formCard.style.display = 'none';
+
+        var phase = job.phase || 'building';
+        if (progressHeading) {
+          progressHeading.classList.remove('is-complete', 'is-error');
+          if (phase === 'complete') {
+            progressHeading.textContent = 'Your host is running.';
+            progressHeading.classList.add('is-complete');
+          } else if (phase === 'error') {
+            progressHeading.textContent = 'Deployment needs attention.';
+            progressHeading.classList.add('is-error');
+          } else {
+            progressHeading.textContent = 'Building your bot.';
+          }
+        }
+
+        if (progressCopy) {
+          if (phase === 'error') {
+            progressCopy.textContent = 'Inspect existing resources in your Heroku dashboard before retrying. Resources are not deleted automatically.';
+          } else {
+            progressCopy.textContent = 'Send .ping to check WhatsApp. Later, send .redeploy from the connected account to rebuild the latest source.';
+          }
+        }
+
+        if (stepsListEl) {
+          stepsListEl.innerHTML = '';
+          if (Array.isArray(job.steps)) {
+            job.steps.forEach(function (st) {
+              if (!st || typeof st.message !== 'string') return;
+              var li = document.createElement('li');
+              var icon = document.createElement('span');
+              icon.textContent = '•';
+              var msg = document.createElement('span');
+              msg.textContent = st.message;
+              li.appendChild(icon);
+              li.appendChild(msg);
+              stepsListEl.appendChild(li);
+            });
+          }
+        }
+
+        if (jobErrorEl) {
+          if (typeof job.error === 'string' && job.error.trim()) {
+            jobErrorEl.textContent = job.error.trim();
+            jobErrorEl.classList.add('visible');
+          } else {
+            jobErrorEl.textContent = '';
+            jobErrorEl.classList.remove('visible');
+          }
+        }
+
+        if (dashboardWrap) {
+          dashboardWrap.innerHTML = '';
+          if (isSafeHttpsUrl(job.dashboardUrl)) {
+            var a = document.createElement('a');
+            a.href = job.dashboardUrl.trim();
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'dashboard-link-btn';
+            a.textContent = 'Open Heroku dashboard ↗';
+            dashboardWrap.appendChild(a);
+          }
+        }
+
+        var isTerminal = phase === 'complete' || phase === 'error';
+        if (retryStatusBtn) {
+          retryStatusBtn.style.display = (!isTerminal && connectionHandle) ? 'inline-flex' : 'none';
+        }
+        if (startAnotherBtn) {
+          startAnotherBtn.style.display = isTerminal ? 'inline-flex' : 'none';
+        }
+      }
+
+      function scheduleNextPoll() {
+        stopPolling();
+        if (destroyed || !connectionHandle) return;
+        if (currentJob && (currentJob.phase === 'complete' || currentJob.phase === 'error')) return;
+
+        pollTimer = setTimeout(function () {
+          pollOnce();
+        }, POLL_INTERVAL_MS);
+      }
+
+      function pollOnce() {
+        if (destroyed || !connectionHandle) return;
+
+        fetchWithTimeout(API + '/api/cloud/heroku', {
+          method: 'GET',
+          headers: {
+            'Authorization': 'Bearer ' + connectionHandle
+          }
+        }, STATUS_TIMEOUT_MS)
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              if (!res.ok) {
+                throw new Error((data && data.error) || ('Status request failed (' + res.status + ').'));
+              }
+              return data;
+            });
+          })
+          .then(function (snap) {
+            if (destroyed) return;
+            renderJobSnapshot(snap);
+            if (snap && (snap.phase === 'complete' || snap.phase === 'error')) {
+              stopPolling();
+              return;
+            }
+            scheduleNextPoll();
+          })
+          .catch(function (err) {
+            if (destroyed) return;
+            var baseErr = (err && err.message) ? err.message : 'Unable to fetch Heroku deployment status.';
+            if (jobErrorEl) {
+              jobErrorEl.textContent = baseErr + ' Check your dashboard before retrying.';
+              jobErrorEl.classList.add('visible');
+            }
+            if (retryStatusBtn && connectionHandle) {
+              retryStatusBtn.style.display = 'inline-flex';
+            }
+            scheduleNextPoll();
+          });
+      }
+
+      if (retryStatusBtn) {
+        retryStatusBtn.addEventListener('click', function () {
+          if (!connectionHandle) return;
+          pollOnce();
+        });
+      }
+
+      if (startAnotherBtn) {
+        startAnotherBtn.addEventListener('click', function () {
+          stopPolling();
+          connectionHandle = null;
+          currentJob = null;
+          if (progressCard) progressCard.classList.remove('visible');
+          if (formCard) formCard.style.display = 'block';
+          if (apiKeyInput) apiKeyInput.value = '';
+          if (updateKeyInput) updateKeyInput.value = '';
+          if (sessionInput) sessionInput.value = '';
+          if (dbUrlInput) dbUrlInput.value = '';
+          if (sudoInput) sudoInput.value = '';
+          if (appNameInput) appNameInput.value = 'aslns-' + randomSuffix7();
+          if (regionSelect) regionSelect.value = 'us';
+          if (consentInput) consentInput.checked = false;
+          if (paidConsentInput) paidConsentInput.checked = false;
+          clearFormError();
+          if (jobErrorEl) {
+            jobErrorEl.textContent = '';
+            jobErrorEl.classList.remove('visible');
+          }
+          if (dashboardWrap) dashboardWrap.innerHTML = '';
+        });
+      }
+
+      if (deployForm) {
+        deployForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (submitting) return;
+          clearFormError();
+
+          var apiKey = apiKeyInput ? apiKeyInput.value.trim() : '';
+          var updateApiKey = updateKeyInput ? updateKeyInput.value.trim() : '';
+          var sessionStr = sessionInput ? sessionInput.value.trim() : '';
+          var databaseUrl = dbUrlInput ? dbUrlInput.value.trim() : '';
+          var sudoStr = sudoInput ? sudoInput.value.trim() : '';
+          var appName = appNameInput ? appNameInput.value.trim() : '';
+          var region = (regionSelect && regionSelect.value === 'eu') ? 'eu' : 'us';
+          var authorized = Boolean(consentInput && consentInput.checked);
+          var paidApproved = Boolean(paidConsentInput && paidConsentInput.checked);
+
+          if (apiKey.length < 20) {
+            showFormError('1. Deployment API credential must be at least 20 characters.');
+            if (apiKeyInput) apiKeyInput.focus();
+            return;
+          }
+          if (updateApiKey.length < 20) {
+            showFormError('2. Bot update API credential must be at least 20 characters.');
+            if (updateKeyInput) updateKeyInput.focus();
+            return;
+          }
+          if (apiKey === updateApiKey) {
+            showFormError('Use two different Heroku authorization tokens for deployment and updates.');
+            if (updateKeyInput) updateKeyInput.focus();
+            return;
+          }
+          if (!sessionStr) {
+            showFormError('Bot session is required.');
+            if (sessionInput) sessionInput.focus();
+            return;
+          }
+          if (!databaseUrl) {
+            showFormError('PostgreSQL URL is required.');
+            if (dbUrlInput) dbUrlInput.focus();
+            return;
+          }
+          if (!SUDO_REGEX.test(sudoStr)) {
+            showFormError('Owner number with country code must contain 7 to 15 digits without a leading zero.');
+            if (sudoInput) sudoInput.focus();
+            return;
+          }
+          if (!APP_NAME_REGEX.test(appName)) {
+            showFormError('App name must be 3 to 28 lowercase letters, digits, or hyphens, starting with a letter.');
+            if (appNameInput) appNameInput.focus();
+            return;
+          }
+          if (!authorized) {
+            showFormError('Please check the authorization box before deploying on Heroku.');
+            if (consentInput) consentInput.focus();
+            return;
+          }
+          if (!paidApproved) {
+            showFormError('Please confirm that you reviewed Heroku pricing and approve starting one paid Basic dyno.');
+            if (paidConsentInput) paidConsentInput.focus();
+            return;
+          }
+
+          submitting = true;
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Checking credentials...';
+          }
+
+          var payload = {
+            apiKey: apiKey,
+            updateApiKey: updateApiKey,
+            session: sessionStr,
+            databaseUrl: databaseUrl,
+            sudo: sudoStr,
+            name: appName,
+            region: region,
+            confirm: true,
+            configureUpdates: true,
+            paidConfirmed: true
+          };
+
+          fetchWithTimeout(API + '/api/cloud/heroku', {
+            method: 'POST',
+            cache: 'no-store',
+            credentials: 'omit',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          }, START_TIMEOUT_MS)
+            .then(function (res) {
+              return res.json().catch(function () { return {}; }).then(function (data) {
+                if (!res.ok) {
+                  throw new Error((data && data.error) || ('Heroku deployment failed (' + res.status + ').'));
+                }
+                return data;
+              });
+            })
+            .then(function (data) {
+              if (destroyed) return;
+              // Clear sensitive credentials from form immediately after start
+              if (apiKeyInput) apiKeyInput.value = '';
+              if (updateKeyInput) updateKeyInput.value = '';
+              if (sessionInput) sessionInput.value = '';
+              if (dbUrlInput) dbUrlInput.value = '';
+
+              connectionHandle = (data && typeof data.id === 'string' && data.id) ? data.id : null;
+              renderJobSnapshot(data || { phase: 'building' });
+              if (!connectionHandle && !(data && (data.phase === 'complete' || data.phase === 'error'))) {
+                if (jobErrorEl) {
+                  jobErrorEl.textContent = 'The deploy request was accepted, but no status handle was returned. Check your Heroku dashboard before trying again.';
+                  jobErrorEl.classList.add('visible');
+                }
+                return;
+              }
+
+              if (data && (data.phase === 'complete' || data.phase === 'error')) {
+                stopPolling();
+              } else if (connectionHandle) {
+                scheduleNextPoll();
+              }
+            })
+            .catch(function (err) {
+              if (destroyed) return;
+              var msg = (err && err.message) ? err.message : 'Could not start Heroku deployment.';
+              showFormError(msg + ' Check Heroku before retrying because the first request may already have created billable resources.');
+            })
+            .finally(function () {
+              if (destroyed) return;
+              submitting = false;
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Deploy on Heroku';
+              }
+            });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
