@@ -1,4 +1,5 @@
 import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
 import { get } from '@vercel/blob'
 import { hasPrivateSession } from './_private-session.js'
 
@@ -30,8 +31,13 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     if (Number.isSafeInteger(result.blob.size)) res.setHeader('Content-Length', String(result.blob.size))
     res.status(200)
-    return Readable.fromWeb(result.stream).pipe(res)
+    await pipeline(Readable.fromWeb(result.stream), res)
+    return
   } catch {
+    if (res.headersSent) {
+      res.destroy()
+      return
+    }
     return unavailable(res, 503)
   }
 }
