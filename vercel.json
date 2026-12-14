@@ -71,15 +71,6 @@
       ]
     },
     {
-      "source": "/deploy",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        }
-      ]
-    },
-    {
       "source": "/session/deploy",
       "headers": [
         {
@@ -152,7 +143,13 @@
       ]
     }
   ],
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/deploy",
+      "destination": "/session/deploy",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/ambio",
@@ -161,10 +158,6 @@
     {
       "source": "/session",
       "destination": "/session.html"
-    },
-    {
-      "source": "/deploy",
-      "destination": "/deploy.html"
     },
     {
       "source": "/session/deploy",
