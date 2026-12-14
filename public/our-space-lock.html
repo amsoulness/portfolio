@@ -830,6 +830,7 @@
       height: 144px;
       border-color: var(--accent);
       opacity: 0.45;
+      box-shadow: 0 0 18px var(--accent-soft);
       animation: orbitSpinCW 18s linear infinite;
     }
     .orbit-ring-mid {
@@ -853,6 +854,11 @@
       letter-spacing: 0.14em;
       color: var(--accent);
       box-shadow: 0 0 24px var(--accent-soft);
+      animation: vaultPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes vaultPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 18px var(--accent-soft); }
+      50% { transform: scale(1.045); box-shadow: 0 0 34px var(--accent-soft); }
     }
     @keyframes orbitSpinCW {
       from { transform: rotate(0deg); }
@@ -950,6 +956,9 @@
     }
     .lock-feedback[data-state="error"] { color: var(--err); }
     .lock-feedback[data-state="success"] { color: var(--ok); }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-ring-outer, .orbit-ring-mid, .orbit-core { animation: none !important; }
+    }
 
     
     #sanctuary-view[hidden] { display: none; }
@@ -2072,14 +2081,27 @@
   const form = document.getElementById('unlock-form');
   const input = document.getElementById('passkey-input');
   const submit = document.getElementById('unlock-submit-btn');
+  const gate = document.getElementById('gate-card');
   const feedback = document.getElementById('lock-feedback');
   const toggle = document.getElementById('toggle-passkey-btn');
   const setFeedback = (text, state) => { if (feedback) { feedback.textContent = text; if (state) feedback.dataset.state = state; else delete feedback.dataset.state; } };
+  const shakeGate = () => {
+    if (!gate || reduced) return;
+    gate.classList.remove('is-shaking');
+    void gate.offsetWidth;
+    gate.classList.add('is-shaking');
+  };
   const lockRequest = fetch('/api/private-page-lock', { method: 'POST', cache: 'no-store', credentials: 'same-origin' }).catch(() => null);
   if (toggle && input) toggle.addEventListener('click', () => { input.type = input.type === 'password' ? 'text' : 'password'; toggle.textContent = input.type === 'password' ? 'Show' : 'Hide'; });
   if (form && input) form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!input.value || (submit && submit.disabled)) return;
+    if (submit && submit.disabled) return;
+    if (!input.value.trim()) {
+      setFeedback('Input required.', 'error');
+      shakeGate();
+      input.focus();
+      return;
+    }
     if (submit) submit.disabled = true;
     setFeedback('Verifying your invitation…', '');
     try {
@@ -2092,6 +2114,7 @@
       window.setTimeout(() => window.location.assign('/api/private-page-render'), 350);
     } catch (error) {
       setFeedback(error instanceof Error ? error.message : 'Could not reach the lock. Try again.', 'error');
+      shakeGate();
       input.focus();
     } finally { if (submit) submit.disabled = false; }
   });
