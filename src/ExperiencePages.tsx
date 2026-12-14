@@ -2,7 +2,6 @@ import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {cards} from './experience/tool-content'
 const ToolWorkbench=lazy(()=>import('./experience/ToolWorkbench'))
-import PageViewCounter, {type TrackedPage} from './PageViewCounter'
 import './PortfolioHome.css'
 import sessionCss from './SessionPage.css?url'
 import sessionMotionCss from './SessionMotion.css?url'
@@ -24,7 +23,6 @@ export default function ExperiencePages({path}:{path:string}){
  const frame=useRef<HTMLIFrameElement>(null)
  const [mount,setMount]=useState<HTMLElement|null>(null)
  const key=path.split('/').filter(Boolean).at(-1)||'tools'
- const page=cards.some(c=>c.id===key)?key as TrackedPage:'tools'
  const content=key==='tools'?<Directory/>:key==='session'?<Session/>:key==='deploy'?<Deployment session=""/>:key==='plugins'?<Plugins/>:key==='render'?<Render/>:key==='heroku'||key==='koyeb'?<Cloud host={key}/>:<ToolWorkbench id={key}/>
  const stylesheetUrls = useMemo(()=>key==='session' ? [sessionCss,sessionMotionCss,sessionTypographyCss,deployCss]
   : key==='deploy' ? [sessionCss,sessionMotionCss,sessionTypographyCss,deployCss]
@@ -45,5 +43,5 @@ export default function ExperiencePages({path}:{path:string}){
   setMount(node)
  },[stylesheetUrls])
  const frameSrc=key==='session'?'/experience/session.html':key==='deploy'?'/experience/deploy.html':key==='whatsapp'?'/experience/whatsapp.html':key==='tools'?'/experience/tools-gemini.html':key==='image'?'/experience/image-studio-gemini.html':key==='qr'?'/experience/qr-studio-gemini.html':key==='color'?'/experience/color-lab-gemini.html':key==='password'?'/experience/password-studio-gemini.html':'/experience/'+key+'.html'
- return <main className="experience-home"><iframe ref={frame} src={frameSrc} title={'ASLNS / '+key} className="experience-home-frame" onLoad={()=>{setMount(null);void attachContent()}}/>{mount&&createPortal(<Suspense fallback={<p role="status">Loading…</p>}>{content}</Suspense>,mount)}{(path.startsWith('/tools'))&&<div className="experience-home-visits"><PageViewCounter page={page}/></div>}</main>
+ return <main className="experience-home"><iframe ref={frame} src={frameSrc} title={'ASLNS / '+key} className="experience-home-frame" onLoad={()=>{setMount(null);void attachContent()}}/>{mount&&createPortal(<Suspense fallback={<p role="status">Loading…</p>}>{content}</Suspense>,mount)}</main>
 }
