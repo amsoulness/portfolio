@@ -107,7 +107,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/kage/plugins.html",
+      "destination": "/session/plugins",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/session/plugins",
+      "destination": "/session/plugins.html"
+    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
