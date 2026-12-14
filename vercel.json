@@ -35,6 +35,24 @@
       ]
     },
     {
+      "source": "/tools/whatsapp.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/tools/whatsapp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/",
       "headers": [
         {
@@ -170,6 +188,10 @@
     {
       "source": "/our-space",
       "destination": "/our-space-lock.html"
+    },
+    {
+      "source": "/tools/whatsapp",
+      "destination": "/tools/whatsapp.html"
     },
     {
       "source": "/((?!api/).*)",
