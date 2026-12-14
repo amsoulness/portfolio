@@ -13,10 +13,10 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
   const [gateMood, setGateMood] = useState<'idle' | 'opening' | 'rejected'>('idle')
 
   useEffect(() => {
-    document.title = 'Sealed | AMSOULNESS'
+    document.title = 'Our Space | AMSOULNESS / ASLNS'
     document.querySelector('meta[name="description"]')?.setAttribute('content', 'A secured page.')
     return () => {
-      document.title = 'AMSOULNESS | Emmanuel Cherian'
+      document.title = 'Emmanuel Cherian | AMSOULNESS / ASLNS'
       document.querySelector('meta[name="description"]')?.setAttribute('content', 'The portfolio and creative lab of Emmanuel Cherian: software projects, cinematic edits, and free browser-based tools from AMSOULNESS / ASLNS.')
     }
   }, [])

@@ -49,7 +49,7 @@ export default function SessionPage() {
     if (window.location.hash === '#deploy') window.location.replace('/session/deploy')
     if (window.location.hash === '#plugins') window.location.replace('/session/plugins')
     const oldTitle = document.title
-    document.title = 'ASLNS | WEBSITE'
+    document.title = 'Session | AMSOULNESS / ASLNS'
     return () => { document.title = oldTitle; release() }
   }, [release])
   useEffect(() => {

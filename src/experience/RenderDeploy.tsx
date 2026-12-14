@@ -22,7 +22,7 @@ export default function RenderDeploy() {
   }
   useEffect(() => {
     mounted.current = true
-    const title = document.title; document.title = 'ASLNS | WEBSITE'
+    const title = document.title; document.title = 'Render Deployment | AMSOULNESS / ASLNS'
     void fetch(API + '/api/render/config').then(r => r.json()).then(d => { if (mounted.current) setOauth(Boolean(d.githubOAuthAvailable)) }).catch(() => { if (mounted.current) setOauth(false) })
     const ticket = new URLSearchParams(window.location.hash.slice(1)).get('ticket')
     if (ticket) {
