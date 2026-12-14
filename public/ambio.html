@@ -1,0 +1,3497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="crimson-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AMBIO — Music, with zero noise. | Android Test Preview · ASLNS</title>
+  <meta name="description" content="AMBIO by ASLNS is an open-source Android music app and Watch Together project. Explore the app, review the latest test preview, read release notes, and view the source on GitHub." />
+  <meta id="meta-theme-color" name="theme-color" content="#050507" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- External Animation & 3D Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    /* Theme & Accent Tokens */
+    :root, [data-theme="dark"] {
+      --bg: #050507;
+      --surface: rgba(12, 12, 16, 0.80);
+      --surface-solid: #0C0C10;
+      --surface-2: rgba(20, 20, 26, 0.90);
+      --topbar-bg: rgba(5, 5, 7, 0.86);
+      --ink: #F4F1EA;
+      --muted: #8E8B84;
+      --line: rgba(244, 241, 234, 0.11);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --glare: rgba(244, 241, 234, 0.14);
+      --grid-dot: rgba(224, 45, 60, 0.26);
+      --grain-op: 0.036;
+      --shadow-soft: 0 22px 54px -20px rgba(0, 0, 0, 0.86);
+      --shadow-hover: 0 30px 72px -18px rgba(0, 0, 0, 0.94);
+      --backdrop-bg: rgba(3, 3, 5, 0.86);
+
+      --accent: #E02D3C;
+      --accent-soft: rgba(224, 45, 60, 0.15);
+      --crimson: #D6B26E;
+      --crimson-soft: rgba(214, 178, 110, 0.14);
+
+      --f-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+      --f-grotesk: 'Space Grotesk', system-ui, sans-serif;
+      --f-serif: 'Instrument Serif', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+
+      --r-lg: 22px;
+      --r-md: 14px;
+      --r-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F0E8;
+      --surface: rgba(255, 253, 249, 0.88);
+      --surface-solid: #FFFDF9;
+      --surface-2: rgba(235, 230, 220, 0.92);
+      --topbar-bg: rgba(243, 240, 232, 0.90);
+      --ink: #0A0A0D;
+      --muted: #5C5953;
+      --line: rgba(10, 10, 13, 0.11);
+      --line-strong: rgba(10, 10, 13, 0.24);
+      --glare: rgba(255, 255, 255, 0.65);
+      --grid-dot: rgba(200, 30, 58, 0.22);
+      --grain-op: 0.02;
+      --shadow-soft: 0 18px 46px -18px rgba(10, 10, 13, 0.14);
+      --shadow-hover: 0 26px 64px -18px rgba(10, 10, 13, 0.22);
+      --backdrop-bg: rgba(10, 10, 13, 0.48);
+
+      --accent: #C81E3A;
+      --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B;
+      --crimson-soft: rgba(154, 116, 43, 0.13);
+    }
+
+    [data-theme="dark"][data-accent="obsidian-gold"] {
+      --accent: #D6B26E; --accent-soft: rgba(214, 178, 110, 0.14);
+      --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+      --grid-dot: rgba(214, 178, 110, 0.26);
+    }
+    [data-theme="light"][data-accent="obsidian-gold"] {
+      --accent: #A87E32; --accent-soft: rgba(168, 126, 50, 0.13);
+      --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.12);
+      --grid-dot: rgba(168, 126, 50, 0.24);
+    }
+
+    [data-theme="dark"][data-accent="crimson-lab"] {
+      --accent: #E02D3C; --accent-soft: rgba(224, 45, 60, 0.15);
+      --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+      --grid-dot: rgba(224, 45, 60, 0.26);
+    }
+    [data-theme="light"][data-accent="crimson-lab"] {
+      --accent: #C81E3A; --accent-soft: rgba(200, 30, 58, 0.13);
+      --crimson: #9A742B; --crimson-soft: rgba(154, 116, 43, 0.13);
+      --grid-dot: rgba(200, 30, 58, 0.22);
+    }
+
+    [data-theme="dark"][data-accent="cobalt-amber"] {
+      --accent: #4F8CFF; --accent-soft: rgba(79, 140, 255, 0.15);
+      --crimson: #F59E0B; --crimson-soft: rgba(245, 158, 11, 0.14);
+      --grid-dot: rgba(79, 140, 255, 0.26);
+    }
+    [data-theme="light"][data-accent="cobalt-amber"] {
+      --accent: #2563EB; --accent-soft: rgba(37, 99, 235, 0.13);
+      --crimson: #D97706; --crimson-soft: rgba(217, 119, 6, 0.13);
+      --grid-dot: rgba(37, 99, 235, 0.22);
+    }
+
+    [data-theme="dark"][data-accent="emerald-brass"] {
+      --accent: #2DD4A0; --accent-soft: rgba(45, 212, 160, 0.15);
+      --crimson: #D6B26E; --crimson-soft: rgba(214, 178, 110, 0.14);
+      --grid-dot: rgba(45, 212, 160, 0.26);
+    }
+    [data-theme="light"][data-accent="emerald-brass"] {
+      --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.13);
+      --crimson: #A87E32; --crimson-soft: rgba(168, 126, 50, 0.13);
+      --grid-dot: rgba(5, 150, 105, 0.22);
+    }
+
+    [data-theme="dark"][data-accent="chrome-noir"] {
+      --accent: #E2E8F0; --accent-soft: rgba(226, 232, 240, 0.13);
+      --crimson: #E02D3C; --crimson-soft: rgba(224, 45, 60, 0.14);
+      --grid-dot: rgba(226, 232, 240, 0.24);
+    }
+    [data-theme="light"][data-accent="chrome-noir"] {
+      --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.13);
+      --crimson: #C81E3A; --crimson-soft: rgba(200, 30, 58, 0.13);
+      --grid-dot: rgba(71, 85, 105, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      overflow-x: clip;
+      position: relative;
+      touch-action: pan-y;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.scroll-locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    svg { display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .f-display { font-family: var(--f-display); letter-spacing: -0.035em; }
+    .f-grotesk { font-family: var(--f-grotesk); letter-spacing: -0.02em; }
+    .f-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+    .f-mono { font-family: var(--f-mono); }
+
+    .glass-panel {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.25s ease, box-shadow 0.28s ease, background-color 0.35s ease;
+    }
+    .glass-panel:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+    @media (hover: none), (pointer: coarse), (max-width: 768px) {
+      .glass-panel {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--surface-solid);
+        border-top-color: var(--line-strong);
+      }
+    }
+
+    /* Interactive Headings */
+    .interactive-heading {
+      position: relative;
+      display: inline-block;
+      line-height: 1.12;
+      padding-bottom: 0.10em;
+      cursor: pointer;
+      color: var(--ink);
+      -webkit-text-fill-color: currentColor;
+      opacity: 1;
+      visibility: visible;
+      transition: letter-spacing 0.32s var(--ease), color 0.25s ease, text-shadow 0.25s ease;
+    }
+    .interactive-heading::before {
+      content: '';
+      position: absolute;
+      inset: -6px -10px;
+      border-radius: 10px;
+      background: radial-gradient(
+        180px circle at var(--hx, 50%) var(--hy, 50%),
+        var(--accent-soft) 0%,
+        transparent 72%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .interactive-heading:hover::before { opacity: 1; }
+    .interactive-heading:hover { text-shadow: 0 0 24px var(--accent-soft); }
+    .interactive-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 36px;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.65;
+      transition: width 0.36s var(--ease), background-color 0.25s ease, opacity 0.25s ease;
+    }
+    .interactive-heading:hover::after,
+    .interactive-heading.is-accented::after,
+    .interactive-heading.locked::after {
+      width: 100%;
+      opacity: 1;
+    }
+    .interactive-heading.is-accented,
+    .interactive-heading.locked {
+      letter-spacing: -0.015em;
+      color: var(--accent);
+      -webkit-text-fill-color: currentColor;
+      text-shadow: 0 0 28px var(--accent-soft);
+    }
+    .interactive-heading.is-accented::after,
+    .interactive-heading.locked::after {
+      background: var(--crimson);
+    }
+
+    .h-char {
+      display: inline-block;
+      color: inherit;
+      -webkit-text-fill-color: currentColor;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: transform 0.22s var(--ease), color 0.2s ease, text-shadow 0.2s ease;
+      will-change: transform;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .h-char:hover {
+        transform: translateY(-5px);
+        color: var(--accent);
+        -webkit-text-fill-color: var(--accent);
+        text-shadow: 0 4px 18px var(--accent-soft);
+      }
+    }
+
+    /* Fixed WebGL & FX Layers */
+    #cgi-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .spotlight-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+      background-size: 30px 30px;
+      -webkit-mask-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 78%);
+      mask-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 78%);
+    }
+
+    .anamorphic-flare {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: var(--my, 28%);
+      height: 2px;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 5%, var(--accent) 50%, transparent 95%);
+      box-shadow: 0 0 24px 3px var(--accent-soft);
+      opacity: 0.22;
+      transform: translateY(-50%);
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 9970;
+      pointer-events: none;
+      opacity: var(--grain-op);
+      background-image: radial-gradient(currentColor 0.55px, transparent 0.55px);
+      background-size: 4px 4px;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Chapter Rail */
+    .chapter-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 190;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rail-dot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .rail-dot span { opacity: 0; transform: translateX(6px); transition: all 0.22s var(--ease); }
+    .rail-dot::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+      transition: all 0.22s var(--ease);
+    }
+    .rail-dot:hover span, .rail-dot.active span { opacity: 1; transform: translateX(0); color: var(--accent); }
+    .rail-dot:hover::after, .rail-dot.active::after {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* Custom Cursor */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.2s ease, width 0.22s var(--ease), height 0.22s var(--ease), background 0.2s ease, border-color 0.2s ease;
+    }
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 0.50rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #050507;
+    }
+    body.c-on .cursor-dot, body.c-on .cursor-ring { opacity: 1; }
+    body.c-badge .cursor-ring {
+      width: 68px;
+      height: 68px;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    body.c-badge .cursor-dot { opacity: 0; }
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring, .spotlight-grid, .anamorphic-flare { display: none !important; }
+    }
+
+    /* Preloader Shutter */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .shutter-half {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.5%;
+      background: #050507;
+      z-index: 1;
+    }
+    .sh-top { top: 0; border-bottom: 1px solid rgba(224, 45, 60, 0.28); }
+    .sh-bot { bottom: 0; border-top: 1px solid rgba(224, 45, 60, 0.28); }
+    .pre-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: #F4F1EA;
+    }
+    .pre-num {
+      font-family: var(--f-display);
+      font-size: clamp(3.2rem, 10vw, 6.8rem);
+      font-weight: 800;
+      line-height: 0.92;
+      color: var(--accent);
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: calc(64px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.35s ease;
+    }
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .monogram {
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+    .pct-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .clock-pill {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .clock-pill strong { color: var(--ink); }
+
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch.active, .swatch:hover { transform: scale(1.2); border-color: var(--ink); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-pill-btn {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-pill-accent {
+      background: var(--accent);
+      color: #050507;
+      border-color: var(--accent);
+    }
+    [data-theme="light"] .nav-pill-accent { color: #FFFDF9; }
+
+    .options-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+      position: relative;
+      z-index: 510;
+    }
+    .options-btn:hover, .options-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+    .options-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.28s var(--ease), background-color 0.2s ease;
+    }
+    .options-btn:hover span, .options-btn.open span { background: var(--accent); }
+    .options-btn.open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .options-btn.open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    .scroll-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+    }
+
+    /* Fullscreen Options Overlay */
+    .options-overlay {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 500;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      overflow-y: auto;
+    }
+    .options-overlay.open { opacity: 1; pointer-events: auto; }
+    .options-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease);
+    }
+    .options-overlay.open .options-shell { transform: translateY(0); }
+
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      transition: transform 0.22s var(--ease), color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-item:hover {
+      transform: translateX(10px);
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .opt-num { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .opt-item:hover .opt-num { color: var(--accent); }
+    .opt-label { font-family: var(--f-display); font-size: clamp(1.5rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.05; }
+    .options-side { padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 24px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.2s var(--ease), filter 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    .btn-gold {
+      background: var(--accent);
+      color: #050507;
+      box-shadow: 0 12px 30px -10px var(--accent-soft);
+    }
+    [data-theme="light"] .btn-gold { color: #FFFDF9; }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Motion Telemetry HUD */
+    .motion-hud {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 18px;
+      z-index: 220;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border-radius: var(--r-pill);
+      background: var(--topbar-bg);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: blur(18px);
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+      box-shadow: var(--shadow-soft);
+    }
+    .motion-hud strong { color: var(--accent); }
+    .dock-btn {
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .dock-btn:hover, .dock-btn.active {
+      background: var(--accent);
+      color: #050507;
+      border-color: var(--accent);
+    }
+    [data-theme="light"] .dock-btn:hover, [data-theme="light"] .dock-btn.active { color: #FFFDF9; }
+
+    .mobile-touch-pill {
+      display: none;
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 220;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--r-pill);
+      background: var(--topbar-bg);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .skip-pill {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      right: 18px;
+      z-index: 220;
+      padding: 9px 16px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      box-shadow: var(--shadow-soft);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .skip-pill.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+
+    /* 5-Beat Kinetic Hero Stage */
+    .hero-stage {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      height: 100vh;
+      height: 100svh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: calc(76px + env(safe-area-inset-top));
+      padding-bottom: 20px;
+    }
+    .beat {
+      position: absolute;
+      inset: calc(76px + env(safe-area-inset-top)) 0 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .beat-1 {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 12;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      max-width: 1220px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 36px;
+    }
+    .hero-badge-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .spin-badge { width: 58px; height: 58px; flex-shrink: 0; animation: spinSlow 16s linear infinite; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-family: var(--f-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .hero-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+      font-weight: 800;
+      line-height: 1.04;
+      color: var(--ink);
+      opacity: 1;
+      visibility: visible;
+      margin-bottom: 16px;
+    }
+
+    /* Studio Widget */
+    .studio-widget { overflow: hidden; }
+    .sw-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .sw-tab {
+      padding: 12px 8px;
+      font-family: var(--f-mono);
+      font-size: 0.61rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      text-align: center;
+    }
+    .sw-tab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
+    .sw-body { padding: 18px 20px; min-height: 270px; }
+    .sw-panel { display: none; }
+    .sw-panel.active { display: block; }
+    .t-line {
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      line-height: 1.9;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.32s var(--ease);
+    }
+    .t-line.show { opacity: 1; transform: translateY(0); }
+
+    .ae-tracks { position: relative; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; overflow: hidden; }
+    .ae-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: aeScan 4.2s linear infinite;
+      z-index: 3;
+    }
+    @keyframes aeScan { from { left: 0%; } to { left: 100%; } }
+    .ae-row { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 0.65rem; color: var(--muted); }
+    .ae-bar {
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .kf-diamond { width: 7px; height: 7px; transform: rotate(45deg); background: var(--accent); }
+
+    .flow-sliders { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .flow-row label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .flow-row label strong { color: var(--accent); }
+    .lux-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--line-strong);
+      outline: none;
+      cursor: pointer;
+    }
+    .lux-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .b2-wrap { position: relative; width: 100%; max-width: 1120px; text-align: center; }
+    .p-card { position: absolute; width: 240px; padding: 16px 18px; text-align: left; }
+    .pc-1 { top: -105px; left: 2%; }
+    .pc-2 { bottom: -110px; left: 12%; }
+    .pc-3 { top: -80px; right: 2%; }
+
+    .b3-wrap { position: relative; width: 100%; max-width: 1040px; text-align: center; }
+    .bezier-svg {
+      position: absolute;
+      inset: -60px -30px;
+      width: calc(100% + 60px);
+      height: calc(100% + 120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+    .scrub-words {
+      position: relative;
+      z-index: 2;
+      font-family: var(--f-display);
+      font-size: clamp(2rem, 5.2vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+    }
+    .scrub-word { display: inline-block; opacity: 0.16; margin-right: 0.22em; }
+
+    .shear-wrap { width: 100vw; overflow: hidden; display: flex; flex-direction: column; gap: 18px; }
+    .shear-row {
+      font-family: var(--f-display);
+      font-size: clamp(2.6rem, 7.6vw, 6.8rem);
+      font-weight: 800;
+      white-space: nowrap;
+      line-height: 1.02;
+      will-change: transform;
+    }
+    .shear-outline { color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
+
+    .clash-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-family: var(--f-display);
+      font-size: clamp(3rem, 9.4vw, 8.2rem);
+      font-weight: 800;
+      line-height: 0.92;
+    }
+
+    /* Dual Kinetic Marquee */
+    .marquee-wrap { border-bottom: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+    .marquee-band { padding: 12px 0; overflow: hidden; }
+    .marquee-band + .marquee-band { border-top: 1px solid var(--line); }
+    .marquee-track { display: flex; width: max-content; gap: 36px; animation: mqL 26s linear infinite; will-change: transform; }
+    .marquee-track.rev { animation: mqR 28s linear infinite; }
+    .marquee-item { font-family: var(--f-display); font-size: clamp(1rem, 2vw, 1.48rem); font-weight: 800; letter-spacing: 0.05em; white-space: nowrap; color: var(--muted); }
+    .marquee-item strong { color: var(--accent); }
+    .marquee-item em { font-style: normal; color: var(--crimson); }
+    @keyframes mqL { to { transform: translateX(-50%); } }
+    @keyframes mqR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+    .sec-pad {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      contain: layout paint;
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 700px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 38px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker { font-family: var(--f-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .sec-h2 { font-family: var(--f-display); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; }
+
+    .tilt-card { transform-style: preserve-3d; position: relative; overflow: hidden; transition: transform 0.16s ease-out; }
+    .tilt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 50%), var(--glare), transparent 62%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .tilt-card:hover::after { opacity: 1; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lab-pill {
+      padding: 7px 13px;
+      border-radius: var(--r-pill);
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .lab-pill.active, .lab-pill:hover {
+      background: var(--accent);
+      color: #050507;
+      border-color: var(--accent);
+    }
+    [data-theme="light"] .lab-pill.active, [data-theme="light"] .lab-pill:hover { color: #FFFDF9; }
+
+    /* Footer */
+    footer { padding: 84px 0 calc(56px + env(safe-area-inset-bottom)); text-align: center; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 28px 0; font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Backdrop, Drawer & Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.95);
+      width: calc(100% - 32px);
+      max-width: 560px;
+      z-index: 620;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      border-radius: 22px;
+      padding: 26px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+      box-shadow: var(--shadow-hover);
+    }
+    .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+
+    .ai-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      resize: vertical;
+      outline: none;
+    }
+    .ai-textarea:focus { border-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-hover);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* AMBIO Phone Showcase, Download Hub & FAQ */
+    .showcase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .showcase-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; }
+    .phone-stage { display: flex; justify-content: center; perspective: 1100px; }
+    .phone-chassis {
+      width: 100%; max-width: 336px; border-radius: 42px; padding: 12px;
+      background: linear-gradient(155deg, var(--accent-soft), var(--surface-2) 45%, var(--crimson-soft));
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-hover);
+      transform-style: preserve-3d; transition: transform 0.18s ease-out;
+    }
+    .phone-screen {
+      position: relative; background: var(--surface-solid); border-radius: 32px;
+      min-height: 572px; overflow: hidden; display: flex; flex-direction: column;
+      padding: 14px 16px 18px; border: 1px solid var(--line); user-select: none;
+    }
+    .phone-notch {
+      width: 96px; height: 22px; margin: 0 auto 12px; border-radius: var(--r-pill);
+      background: var(--bg); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;
+    }
+    .phone-notch span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0.45; }
+    .phone-view { display: none; flex-direction: column; flex: 1; justify-content: space-between; }
+    .phone-view.active { display: flex; }
+    .phone-topbar { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; font-family: var(--f-mono); color: var(--muted); margin-bottom: 10px; }
+    .mode-switch-mini { display: inline-flex; padding: 2px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); }
+    .mode-switch-mini button { padding: 4px 10px; border-radius: var(--r-pill); font-size: 0.66rem; font-weight: 700; color: var(--muted); }
+    .mode-switch-mini button.on { background: var(--accent); color: #050507; }
+    [data-theme="light"] .mode-switch-mini button.on { color: #FFFDF9; }
+
+    .art-card {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 20px;
+      background: radial-gradient(circle at 25% 20%, var(--accent-soft), transparent 60%), radial-gradient(circle at 80% 80%, var(--crimson-soft), transparent 60%), var(--surface-2);
+      border: 1px solid var(--line-strong);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 16px; margin-bottom: 12px; overflow: hidden;
+    }
+    .ai-badge {
+      position: absolute; top: 10px; left: 10px; font-family: var(--f-mono); font-size: 0.60rem; font-weight: 700;
+      padding: 4px 9px; border-radius: var(--r-pill); background: var(--surface-solid);
+      border: 1px solid var(--accent); color: var(--accent);
+    }
+    .art-disc {
+      width: 68px; height: 68px; border-radius: 18px; background: var(--accent-soft);
+      border: 1px solid var(--line-strong); display: grid; place-items: center; margin-bottom: 10px; color: var(--accent);
+    }
+    .waveform { position: absolute; bottom: 12px; display: flex; align-items: flex-end; gap: 4px; height: 22px; }
+    .wave-bar { width: 3px; height: 100%; border-radius: 4px; background: var(--accent); transform-origin: bottom; animation: eqBar 1s ease-in-out infinite; }
+    .waveform.paused .wave-bar { animation-play-state: paused; transform: scaleY(0.25); }
+    @keyframes eqBar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+
+    .source-stack { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .source-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 12px; font-size: 0.74rem; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--line); transition: all 0.2s ease;
+    }
+    .source-btn:hover, .source-btn.highlight { border-color: var(--accent); background: var(--accent-soft); }
+    .source-btn .meta { font-family: var(--f-mono); font-size: 0.65rem; color: var(--accent); font-weight: 700; }
+
+    .time-row { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 0.64rem; color: var(--muted); margin-top: 5px; }
+    .transport { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 10px; }
+    .play-circle {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #050507;
+      display: grid; place-items: center; box-shadow: 0 8px 24px -4px var(--accent-soft);
+    }
+    [data-theme="light"] .play-circle { color: #FFFDF9; }
+
+    .video-canvas {
+      position: relative; border-radius: 18px; height: 224px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-2) 55%, var(--crimson-soft));
+      margin-bottom: 12px;
+    }
+    .hud-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .hud-pill {
+      font-family: var(--f-mono); font-size: 0.60rem; font-weight: 700; padding: 4px 8px;
+      border-radius: 8px; background: var(--surface-solid); border: 1px solid var(--line-strong); color: var(--ink);
+    }
+    .hud-pill.accent { border-color: var(--accent); color: var(--accent); }
+    .video-center-tag {
+      align-self: center; font-family: var(--f-mono); font-size: 0.64rem; padding: 5px 11px;
+      border-radius: var(--r-pill); background: var(--surface-solid); border: 1px solid var(--line);
+    }
+    .video-caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+
+    .room-card { border-radius: 18px; padding: 16px; background: var(--surface-2); border: 1px solid var(--accent); margin-bottom: 12px; }
+    .sync-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 0.64rem; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent);
+      padding: 4px 10px; border-radius: var(--r-pill); margin-bottom: 12px;
+    }
+    .avatars { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 0.74rem; font-weight: 700; color: #050507; }
+    .reaction-bar { display: flex; gap: 8px; margin-top: 10px; }
+    .react-btn { flex: 1; padding: 8px; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--line); font-size: 0.9rem; }
+    .react-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+
+    .dev-reply-banner { border-radius: 14px; padding: 12px; background: var(--accent-soft); border: 1px solid var(--accent); margin-bottom: 12px; font-size: 0.74rem; }
+    .bug-sheet { border-radius: 18px; padding: 14px; background: var(--surface-2); border: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 10px; }
+    .bug-field { padding: 10px; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); }
+
+    .phone-sheet {
+      position: absolute; inset: 52px 0 0 0; background: var(--surface-solid); border-top: 1px solid var(--accent);
+      border-radius: 22px 22px 0 0; padding: 16px; z-index: 20; display: none; flex-direction: column; justify-content: space-between;
+    }
+    .phone-sheet.open { display: flex; }
+    .sheet-item {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 8px;
+    }
+    .sheet-item:hover { border-color: var(--accent); }
+
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .bullet-list li {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
+      border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 0.9rem;
+    }
+    .bullet-dot {
+      width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; flex-shrink: 0; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700;
+    }
+
+    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bento-card { padding: 26px; }
+    .bento-icon {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+      background: var(--accent-soft); border: 1px solid var(--line-strong); color: var(--accent);
+    }
+
+    .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat-tile { padding: 18px 16px; text-align: center; }
+    .download-card { padding: 34px; margin-bottom: 22px; border-color: var(--accent); }
+    .download-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; margin-bottom: 22px; }
+    .sha-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 18px;
+    }
+    .sha-code { font-family: var(--f-mono); font-size: 0.74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .install-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .install-step { padding: 20px 22px; display: flex; align-items: flex-start; gap: 14px; }
+    .step-num {
+      font-family: var(--f-mono); font-size: 0.8rem; font-weight: 700; width: 30px; height: 30px;
+      border-radius: 9px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    .faq-wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { overflow: hidden; }
+    .faq-btn { width: 100%; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; font-weight: 700; font-size: 0.96rem; }
+    .faq-icon { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; transition: transform 0.25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s ease; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-inner p { padding: 0 24px 20px; font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .options-shell { grid-template-columns: 1fr; gap: 28px; }
+      .p-card { display: none; }
+    }
+    @media (max-width: 960px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .install-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 959px) {
+      .nav-links, .clock-pill, .motion-hud, .topbar .swatch-bar, .chapter-rail { display: none; }
+      .hero-inner { height: auto; min-height: auto; flex-direction: column; gap: 28px; padding: calc(88px + env(safe-area-inset-top)) 0 44px; }
+      .beat { position: relative; inset: auto; padding: 12px 20px; opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto; }
+      .beat-2, .beat-3, .beat-4 { display: none !important; }
+      .beat-5 { padding: 8px 20px 20px; }
+      .skip-pill { display: none !important; }
+      .scrub-word { opacity: 1 !important; }
+    }
+    @media (max-width: 768px) {
+      .mobile-touch-pill { display: flex; }
+      footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom)); right: 16px; }
+    }
+    @media (max-width: 720px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .download-card { padding: 22px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spin-badge, .marquee-track, .ae-playhead { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Three.js WebGL Canvas -->
+  <canvas id="cgi-canvas" aria-hidden="true"></canvas>
+
+  <!-- Spotlight Grid, Flare & Film Grain -->
+  <div class="spotlight-grid" aria-hidden="true"></div>
+  <div class="anamorphic-flare" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 2D Interactive Particle FX Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Cursor -->
+  <div id="c-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="c-ring" class="cursor-ring" aria-hidden="true"><span id="c-label"></span></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Done ✓</div>
+
+  <!-- Side Chapter Rail -->
+  <nav class="chapter-rail" aria-label="Chapter Rail">
+    <a href="#home" class="rail-dot active" data-sec="home"><span>01 HOME</span></a>
+    <a href="#showcase" class="rail-dot" data-sec="showcase"><span>02 SHOWCASE</span></a>
+    <a href="#features" class="rail-dot" data-sec="features"><span>03 FEATURES</span></a>
+    <a href="#download" class="rail-dot" data-sec="download"><span>04 DOWNLOAD</span></a>
+    <a href="#faq" class="rail-dot" data-sec="faq"><span>05 FAQ</span></a>
+  </nav>
+
+  <!-- Live Motion Telemetry HUD -->
+  <div class="motion-hud" aria-label="Live Motion Telemetry">
+    <span>FPS <strong id="hud-fps">60</strong></span>
+    <button id="hud-physics" class="dock-btn" data-cursor="SYNC">SWIRL</button>
+    <button id="hud-shape" class="dock-btn" data-cursor="SYNC">ROAM ↻</button>
+    <button id="hud-pulse" class="dock-btn" data-cursor="SYNC">✦ BURST</button>
+  </div>
+
+  <!-- Mobile Particle Controls -->
+  <div class="mobile-touch-pill" aria-label="Touch Particle Controls">
+    <button id="mob-physics" class="dock-btn">SWIRL</button>
+    <button id="mob-shape" class="dock-btn">ROAM ↻</button>
+    <button id="mob-pulse" class="dock-btn" style="border-color:var(--accent);color:var(--accent);">✦ BURST</button>
+  </div>
+
+  <!-- Preloader Shutter -->
+  <div id="preloader" class="preloader" title="Click or tap anywhere to skip">
+    <div id="sh-top" class="shutter-half sh-top"></div>
+    <div id="sh-bot" class="shutter-half sh-bot"></div>
+    <div id="pre-center" class="pre-center">
+      <div class="f-mono" style="font-size:0.72rem;letter-spacing:0.22em;color:var(--accent);">AMBIO // BY ASLNS</div>
+      <div id="pre-num" class="pre-num">000%</div>
+      <div class="f-mono" style="font-size:0.66rem;color:var(--crimson);">REC ● 24.00 FPS LOCKED</div>
+    </div>
+  </div>
+
+  <!-- Fixed Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-left">
+        <a href="#home" class="monogram">AMBIO</a>
+        <span id="scroll-pct" class="pct-pill">00%</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home" class="active">Home</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://aslns.online" target="_blank" rel="noopener noreferrer">ASLNS ↗</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="clock-pill">KL <strong id="ist-clock">--:--</strong></div>
+
+        <div class="swatch-bar" role="group" aria-label="Accent Theme">
+          <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+          <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+          <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+          <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+          <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme" data-cursor="OPEN">
+          <svg id="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="ic-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <a id="nav-dl-btn" href="#download" class="nav-pill-btn nav-pill-accent" data-cursor="OPEN">Download APK ↓</a>
+
+        <button id="options-btn" class="options-btn" aria-label="Open Options Menu" aria-expanded="false" data-cursor="OPEN">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-line" class="scroll-line"></div>
+  </header>
+
+  <!-- Fullscreen Options Overlay -->
+  <div id="options-overlay" class="options-overlay" aria-hidden="true">
+    <div class="options-shell">
+      <nav class="options-list" aria-label="Options Menu">
+        <a href="#home" class="opt-item opt-nav"><span class="opt-num">01</span><span class="opt-label">Overview</span></a>
+        <a href="#showcase" class="opt-item opt-nav"><span class="opt-num">02</span><span class="opt-label">Live Phone Preview</span></a>
+        <a href="#features" class="opt-item opt-nav"><span class="opt-num">03</span><span class="opt-label">Architecture</span></a>
+        <a href="#download" class="opt-item opt-nav"><span class="opt-num">04</span><span class="opt-label">Download APK</span></a>
+        <a href="#faq" class="opt-item opt-nav"><span class="opt-num">05</span><span class="opt-label">FAQ</span></a>
+        <a href="https://aslns.online" target="_blank" rel="noopener noreferrer" class="opt-item"><span class="opt-num">06</span><span class="opt-label">aslns.online ↗</span></a>
+      </nav>
+
+      <div class="options-side glass-panel">
+        <div>
+          <div class="f-mono" style="font-size:0.68rem;color:var(--accent);margin-bottom:8px;">CURATED PALETTE</div>
+          <div class="swatch-bar" style="width:fit-content;">
+            <button class="swatch" data-acc="obsidian-gold" title="Obsidian Gold" style="background:#D6B26E;"></button>
+            <button class="swatch active" data-acc="crimson-lab" title="Crimson Lab" style="background:#E02D3C;"></button>
+            <button class="swatch" data-acc="cobalt-amber" title="Cobalt Amber" style="background:#4F8CFF;"></button>
+            <button class="swatch" data-acc="emerald-brass" title="Emerald Brass" style="background:#2DD4A0;"></button>
+            <button class="swatch" data-acc="chrome-noir" title="Chrome Noir" style="background:#E2E8F0;"></button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button id="opt-theme-btn" class="btn btn-outline" style="width:100%;">Switch Dark / Light Theme ◐</button>
+          <button id="opt-ai-btn" class="btn btn-gold" style="width:100%;">Ask AI About Emmanuel ✦</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <a href="https://www.aslns.online/tools" target="_blank" rel="noopener noreferrer" class="nav-pill-btn" style="text-align:center;">Tools ↗</a>
+          <a href="https://www.aslns.online/session" target="_blank" rel="noopener noreferrer" class="nav-pill-btn" style="text-align:center;">Session ↗</a>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
+          <span class="f-mono" style="font-size:0.66rem;color:var(--muted);">EMMANUEL CHERIAN &middot; @FT.ASLNS<br/>KERALA, INDIA</span>
+          <a href="https://www.aslns.online/our-space" target="_blank" rel="noopener noreferrer" class="nav-pill-btn" style="border-color:var(--crimson);color:var(--crimson);padding:6px 12px;" title="Private Space">✦ Our Space</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="skip-story" class="skip-pill">Skip Story ›</button>
+
+  <main>
+    <!-- KINETIC 5-BEAT SCROLL STORYTELLING HERO (AMBIO) -->
+    <section id="home" class="hero-stage">
+      <div class="hero-inner">
+        <div class="beat beat-1" id="beat-1">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-badge-row">
+                <svg class="spin-badge" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><path id="cPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" /></defs>
+                  <text fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" letter-spacing="2.0">
+                    <textPath href="#cPath">AMBIO FOSS · ZERO TRACKERS · ANDROID · </textPath>
+                  </text>
+                  <circle cx="50" cy="50" r="4.5" fill="var(--crimson)"/>
+                </svg>
+                <div class="rec-pill"><span class="rec-dot"></span><span id="hero-eyebrow">LATEST PREVIEW · TEST 19.5 · ANDROID</span></div>
+              </div>
+
+              <div class="kicker" id="k-hero" data-base="01 // AMBIO BY ASLNS" data-alt="01 // ZERO NOISE PLAYER">01 // AMBIO BY ASLNS</div>
+              <h1 id="hero-h1" class="hero-h1 interactive-heading" data-kicker="k-hero" data-cursor="SYNC">MUSIC, WITH ZERO NOISE.</h1>
+              <p style="font-size:0.95rem;color:var(--muted);margin-bottom:22px;max-width:500px;">
+                An open-source Android music app by <strong>Emmanuel Cherian (ASLNS)</strong>, with recording discovery, audio and video source selection, and an evolving Watch Together experience.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+                <a id="hero-dl-btn" href="#download" class="btn btn-gold magnetic" data-cursor="OPEN">
+                  <span id="hero-dl-label">Download AMBIO APK &darr;</span>
+                </a>
+                <a href="https://github.com/amsoulness/AMBIO" target="_blank" rel="noopener noreferrer" class="btn btn-outline magnetic" data-cursor="OPEN">View on GitHub ↗</a>
+              </div>
+              <div class="tags">
+                <span class="tag" style="border-color:var(--accent);color:var(--accent);">ZERO PLAY SERVICES</span>
+                <span class="tag">100% FOSS</span>
+                <span class="tag">NO ACCOUNT NEEDED</span>
+                <span class="tag" style="border-color:var(--crimson);color:var(--crimson);">SHAKE-TO-REPORT</span>
+              </div>
+            </div>
+
+            <!-- Studio Runtime Widget -->
+            <div class="studio-widget glass-panel tilt-card">
+              <div class="sw-tabs" role="tablist">
+                <button class="sw-tab active" data-sw="cli" role="tab">01 // RESOLVER</button>
+                <button class="sw-tab" data-sw="ae" role="tab">02 // STREAM POOL</button>
+                <button class="sw-tab" data-sw="flow" role="tab">03 // PARTICLE LAB</button>
+              </div>
+              <div class="sw-body">
+                <div id="sw-cli" class="sw-panel active">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--f-mono);font-size:0.64rem;color:var(--muted);">
+                    <span>ambio-core@android — runtime</span>
+                    <button id="rerun-cli" class="dock-btn">Re-run ↻</button>
+                  </div>
+                  <div id="cli-lines">
+                    <div class="t-line"><span style="color:var(--accent);">$</span> ambio --resolve "Jhol" --google-ai</div>
+                    <div class="t-line" style="color:var(--muted);">✓ studio original verified (99.4%)</div>
+                    <div class="t-line"><span style="color:var(--accent);">$</span> ambio --video-hud --hw-h264</div>
+                    <div class="t-line" style="color:var(--muted);">✓ Watch Together &middot; under construction</div>
+                    <div class="t-line"><span style="color:var(--crimson);">$</span> ambio --privacy-audit</div>
+                    <div class="t-line" style="color:var(--accent);">✓ 0 trackers &middot; 0 firebase &middot; 100% FOSS</div>
+                  </div>
+                </div>
+
+                <div id="sw-ae" class="sw-panel">
+                  <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:0.65rem;color:var(--accent);">
+                    <span>FAILOVER // CANONICAL ID</span>
+                    <span style="color:var(--crimson);">LOCKED ● LIVE</span>
+                  </div>
+                  <div class="ae-tracks">
+                    <div class="ae-playhead"></div>
+                    <div class="ae-row"><span>InnerTube</span><div class="ae-bar"><span class="kf-diamond"></span><span class="kf-diamond"></span><span class="kf-diamond"></span></div></div>
+                    <div class="ae-row"><span>NewPipe</span><div class="ae-bar"><span class="kf-diamond"></span><span class="kf-diamond" style="background:var(--crimson);"></span></div></div>
+                    <div class="ae-row"><span>Piped Pool</span><div class="ae-bar"><span class="kf-diamond"></span><span class="kf-diamond"></span><span class="kf-diamond"></span></div></div>
+                    <div class="ae-row"><span>LRCLIB</span><div class="ae-bar"><span class="kf-diamond" style="background:var(--crimson);"></span><span class="kf-diamond"></span></div></div>
+                  </div>
+                </div>
+
+                <div id="sw-flow" class="sw-panel">
+                  <div class="flow-sliders">
+                    <div class="flow-row">
+                      <label for="sl-spd"><span>Flow Speed</span><strong id="val-spd">1.0x</strong></label>
+                      <input id="sl-spd" type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="lux-range" />
+                    </div>
+                    <div class="flow-row">
+                      <label for="sl-turb"><span>Turbulence</span><strong id="val-turb">1.0x</strong></label>
+                      <input id="sl-turb" type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="lux-range" />
+                    </div>
+                  </div>
+                  <div class="f-mono" style="font-size:0.60rem;color:var(--muted);margin-bottom:6px;">CURSOR FORCE MODE</div>
+                  <div class="pill-group" style="margin-bottom:12px;">
+                    <button class="lab-pill phys-btn active" data-phys="0">SWIRL</button>
+                    <button class="lab-pill phys-btn" data-phys="1">REPEL</button>
+                    <button class="lab-pill phys-btn" data-phys="2">ATTRACT</button>
+                    <button class="lab-pill phys-btn" data-phys="3">MESH</button>
+                  </div>
+                  <div class="f-mono" style="font-size:0.60rem;color:var(--muted);margin-bottom:6px;">3D SWARM FORMATION</div>
+                  <div class="pill-group">
+                    <button class="lab-pill shape-btn active" data-shape="0">ROAM</button>
+                    <button class="lab-pill shape-btn" data-shape="1">HALO</button>
+                    <button class="lab-pill shape-btn" data-shape="2">HELIX</button>
+                    <button class="lab-pill shape-btn" data-shape="3">TORUS</button>
+                    <button class="lab-pill shape-btn" data-shape="4">WAVE</button>
+                    <button class="lab-pill shape-btn" data-shape="5">GALAXY</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="beat beat-2" id="beat-2">
+          <div class="b2-wrap">
+            <div class="p-card glass-panel pc-1" id="pc-1">
+              <div class="f-mono" style="font-size:0.64rem;color:var(--accent);">AI ORIGINAL RESOLVER</div>
+              <div class="f-grotesk" style="font-weight:700;margin-top:4px;">Studio Audio Only</div>
+              <div class="f-mono" style="font-size:0.62rem;color:var(--muted);margin-top:4px;">NO COVERS OR SLOWED EDITS</div>
+            </div>
+            <div class="p-card glass-panel pc-2" id="pc-2">
+              <div class="f-mono" style="font-size:0.64rem;color:var(--crimson);">H.264 VIDEO HUD</div>
+              <div class="f-grotesk" style="font-weight:700;margin-top:4px;">Zero Black Screen</div>
+              <div class="f-mono" style="font-size:0.62rem;color:var(--muted);margin-top:4px;">HARDWARE TEXTUREVIEW</div>
+            </div>
+            <div class="p-card glass-panel pc-3" id="pc-3">
+              <div class="f-mono" style="font-size:0.64rem;color:var(--accent);">WATCH TOGETHER</div>
+              <div class="f-grotesk" style="font-weight:700;margin-top:4px;">0ms Live Sync Rooms</div>
+              <div class="f-mono" style="font-size:0.62rem;color:var(--muted);margin-top:4px;">NO ACCOUNT REQUIRED</div>
+            </div>
+            <h2 class="f-display" style="font-size:clamp(2.5rem,6.4vw,5.4rem);line-height:0.98;">
+              Studio <span class="f-serif" style="color:var(--accent);">fidelity</span>.<br />Zero <span style="color:var(--accent);">trackers</span>.
+            </h2>
+          </div>
+        </div>
+
+        <div class="beat beat-3" id="beat-3">
+          <div class="b3-wrap">
+            <svg class="bezier-svg" viewBox="0 0 1000 300" fill="none" preserveAspectRatio="none">
+              <path id="bezier-path" d="M 20 250 C 260 20, 440 290, 680 80 C 800 -10, 910 160, 980 50" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="255" y="128" width="10" height="10" transform="rotate(45 260 133)" fill="var(--accent)"/>
+              <rect x="675" y="75" width="10" height="10" transform="rotate(45 680 80)" fill="var(--crimson)"/>
+              <rect x="975" y="45" width="10" height="10" transform="rotate(45 980 50)" fill="var(--accent)"/>
+            </svg>
+            <div id="scrub-sentence" class="scrub-words">
+              No ads. No telemetry. No Google Play Services. Just pure music and video.
+            </div>
+          </div>
+        </div>
+
+        <div class="beat beat-4" id="beat-4">
+          <div class="shear-wrap">
+            <div id="shear-top" class="shear-row">INNERTUBE &middot; NEWPIPE &middot; PIPED &middot; INVIDIOUS</div>
+            <div id="shear-bot" class="shear-row shear-outline">GOOGLE AI VERIFIED &middot; LRCLIB &middot; 1080P HUD</div>
+          </div>
+        </div>
+
+        <div class="beat beat-5" id="beat-5">
+          <div style="text-align:center;">
+            <div class="clash-row">
+              <span id="clash-l">AMBIO</span>
+              <span class="f-serif" style="color:var(--crimson);font-size:0.75em;">×</span>
+              <span id="clash-r" style="color:var(--accent);">ASLNS</span>
+            </div>
+            <p class="f-mono" style="color:var(--muted);margin-top:16px;font-size:0.74rem;letter-spacing:0.16em;">
+              SCROLL TO TEST LIVE APP PREVIEW &darr;
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL KINETIC MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee-band">
+        <div id="mq-top" class="marquee-track">
+          <span class="marquee-item">AMBIO <strong>TEST 19.5</strong> &bull; <em>OPEN-SOURCE ANDROID</em> &bull; MUSIC PLAYER &bull; SOURCE PICKERS &bull; WATCH TOGETHER IN DEVELOPMENT &bull;</span>
+          <span class="marquee-item">AMBIO <strong>TEST 19.5</strong> &bull; <em>OPEN-SOURCE ANDROID</em> &bull; MUSIC PLAYER &bull; SOURCE PICKERS &bull; WATCH TOGETHER IN DEVELOPMENT &bull;</span>
+        </div>
+      </div>
+      <div class="marquee-band">
+        <div id="mq-bot" class="marquee-track rev">
+          <span class="marquee-item">AI ORIGINAL RESOLVER &bull; <strong>INNERTUBE</strong> &bull; <em>NEWPIPE</em> &bull; PIPED &bull; <strong>LRCLIB SYNCED LYRICS</strong> &bull; ASLNS.ONLINE &bull;</span>
+          <span class="marquee-item">AI ORIGINAL RESOLVER &bull; <strong>INNERTUBE</strong> &bull; <em>NEWPIPE</em> &bull; PIPED &bull; <strong>LRCLIB SYNCED LYRICS</strong> &bull; ASLNS.ONLINE &bull;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 // INTERACTIVE PHONE & FEATURE SHOWCASE -->
+    <section id="showcase" class="sec-pad">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" id="k-show" data-base="02 // INTERACTIVE PREVIEW" data-alt="02 // LIVE ANDROID SIMULATOR">02 // INTERACTIVE PREVIEW</div>
+            <h2 class="sec-h2 interactive-heading" data-kicker="k-show" data-cursor="VIEW">Built for every way you listen.</h2>
+          </div>
+          <p style="max-width:420px;color:var(--muted);font-size:0.92rem;">Explore an illustrative interface preview. The controls below are a website demonstration; they do not control the AMBIO app. Watch Together is currently under construction.</p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="AMBIO App Modes">
+          <button class="lab-pill tab-pill active" data-tab="song" role="tab" aria-selected="true" data-cursor="VIEW">01 // Song &amp; Audio Sources</button>
+          <button class="lab-pill tab-pill" data-tab="video" role="tab" aria-selected="false" data-cursor="VIEW">02 // Video HUD Mode</button>
+          <button class="lab-pill tab-pill" data-tab="watch" role="tab" aria-selected="false" data-cursor="VIEW">03 // Watch Together</button>
+          <button class="lab-pill tab-pill" data-tab="report" role="tab" aria-selected="false" data-cursor="VIEW">04 // Shake to Report</button>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="phone-stage">
+            <div id="phone-chassis" class="phone-chassis">
+              <div class="phone-screen">
+                <div class="phone-notch"><span></span></div>
+
+                <!-- VIEW 1: SONG & AUDIO SOURCES -->
+                <div id="view-song" class="phone-view active">
+                  <div>
+                    <div class="phone-topbar">
+                      <span>NOW PLAYING</span>
+                      <div class="mode-switch-mini">
+                        <button class="on" data-switch="song">Song</button>
+                        <button data-switch="video">Video</button>
+                      </div>
+                    </div>
+
+                    <div class="art-card">
+                      <span class="ai-badge">Recording match · preview</span>
+                      <div class="art-disc">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                      </div>
+                      <div class="f-display" style="font-size:1.15rem;">Jhol</div>
+                      <div style="font-size:0.76rem;color:var(--muted);">Maanu &amp; Annural Khalid</div>
+                      <div id="waveform" class="waveform">
+                        <span class="wave-bar" style="animation-delay:0s"></span>
+                        <span class="wave-bar" style="animation-delay:0.15s"></span>
+                        <span class="wave-bar" style="animation-delay:0.3s"></span>
+                        <span class="wave-bar" style="animation-delay:0.1s"></span>
+                        <span class="wave-bar" style="animation-delay:0.25s"></span>
+                        <span class="wave-bar" style="animation-delay:0.05s"></span>
+                      </div>
+                    </div>
+
+                    <div class="source-stack">
+                      <button id="btn-lyrics" class="source-btn">
+                        <span>Lyrics Provider</span>
+                        <span class="meta">LRCLIB Synced ›</span>
+                      </button>
+                      <button id="btn-audio-sources" class="source-btn highlight">
+                        <span>Audio Sources</span>
+                        <span id="lbl-audio-source" class="meta">Google AI · 99% ›</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <input id="scrubber-song" type="range" min="0" max="248" value="76" class="lux-range" aria-label="Song progress" />
+                    <div class="time-row">
+                      <span id="time-song">1:16</span>
+                      <span>4:08</span>
+                    </div>
+                    <div class="transport">
+                      <button class="prev-track" aria-label="Previous"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+                      <button class="play-circle toggle-play" aria-label="Play or Pause">
+                        <svg class="ic-pause" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        <svg class="ic-play" style="display:none" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </button>
+                      <button class="next-track" aria-label="Next"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- VIEW 2: VIDEO HUD MODE -->
+                <div id="view-video" class="phone-view">
+                  <div>
+                    <div class="phone-topbar">
+                      <span>VIDEO HUD</span>
+                      <div class="mode-switch-mini">
+                        <button data-switch="song">Song</button>
+                        <button class="on" data-switch="video">Video</button>
+                      </div>
+                    </div>
+
+                    <div id="video-canvas" class="video-canvas">
+                      <div class="hud-top">
+                        <button id="btn-video-sources" class="hud-pill accent">Video Sources ▾</button>
+                        <div style="display:flex;gap:5px;">
+                          <button id="hud-fit" class="hud-pill">FIT</button>
+                          <button id="hud-speed" class="hud-pill">1.0x</button>
+                          <button id="hud-qual" class="hud-pill">1080p</button>
+                        </div>
+                      </div>
+                      <div class="video-center-tag">H.264 Hardware Surface · Zero Black Screen</div>
+                      <div class="video-caption">
+                        <div>
+                          <div style="font-weight:700;font-size:0.84rem;">Superman (feat. Dina Rae)</div>
+                          <div style="font-size:0.68rem;color:var(--muted);">Eminem · Official Music Video</div>
+                        </div>
+                        <span class="hud-pill accent">OMV</span>
+                      </div>
+                    </div>
+
+                    <div class="source-btn" style="cursor:default;">
+                      <span style="color:var(--muted);">Active Video</span>
+                      <span id="lbl-video-source" class="meta">Catalog matched MV</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <input id="scrubber-video" type="range" min="0" max="290" value="94" class="lux-range" aria-label="Video progress" />
+                    <div class="time-row">
+                      <span id="time-video">1:34</span>
+                      <span>4:50</span>
+                    </div>
+                    <div class="transport">
+                      <button class="prev-track" aria-label="Previous"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+                      <button class="play-circle toggle-play" aria-label="Play or Pause">
+                        <svg class="ic-pause" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        <svg class="ic-play" style="display:none" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </button>
+                      <button class="next-track" aria-label="Next"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- VIEW 3: WATCH TOGETHER -->
+                <div id="view-watch" class="phone-view">
+                  <div>
+                    <div class="phone-topbar">
+                      <span>WATCH TOGETHER</span>
+                      <span style="color:var(--accent);">UNLOCKED</span>
+                    </div>
+
+                    <div class="room-card">
+                      <span class="sync-badge"><span class="rec-dot"></span> LIVE SYNC &bull; 0ms</span>
+                      <div class="f-display" style="font-size:1.05rem;">Late Night Acoustics</div>
+                      <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">Room #AM-409 &bull; 4 listeners synced</div>
+
+                      <div class="avatars">
+                        <span class="avatar" style="background:var(--accent);color:#050507;">EC</span>
+                        <span class="avatar" style="background:var(--crimson);color:#050507;">AR</span>
+                        <span class="avatar" style="background:var(--ink);color:#050507;">MK</span>
+                        <span class="avatar" style="background:var(--accent);color:#050507;">+1</span>
+                      </div>
+
+                      <div class="f-mono" style="font-size:0.7rem;color:var(--accent);">
+                        Now Synced: Finding Her — Kushagra (02:14)
+                      </div>
+
+                      <div class="reaction-bar">
+                        <button class="react-btn" data-react="🔥">🔥</button>
+                        <button class="react-btn" data-react="💜">💜</button>
+                        <button class="react-btn" data-react="🎧">🎧</button>
+                        <button class="react-btn" data-react="✨">✨</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="source-btn" style="justify-content:center;color:var(--muted);font-size:0.72rem;">
+                    Tap any emoji to broadcast a live reaction pulse
+                  </div>
+                </div>
+
+                <!-- VIEW 4: SHAKE TO REPORT -->
+                <div id="view-report" class="phone-view">
+                  <div>
+                    <div class="phone-topbar">
+                      <span>SHAKE DETECTED</span>
+                      <span style="color:var(--crimson);">INBOX LIVE</span>
+                    </div>
+
+                    <div class="dev-reply-banner">
+                      <div style="font-weight:700;color:var(--accent);margin-bottom:2px;">✓ Developer Reply · Bug Fixed</div>
+                      <div>"Fixed in Official Test 19.5 — Video HUD now stays locked!"</div>
+                    </div>
+
+                    <div class="bug-sheet">
+                      <div class="f-display" style="font-size:0.95rem;">Report a Bug</div>
+                      <div class="bug-field">Describe what happened... (e.g. "Audio paused on lock screen")</div>
+                      <div class="bug-field" style="font-family:var(--f-mono);font-size:0.64rem;color:var(--accent);">
+                        AMBIO Test 19.5 · Website demonstration only
+                      </div>
+                      <button id="btn-send-demo-bug" class="btn btn-gold" style="width:100%;padding:10px;font-size:0.78rem;">Send Directly to Developer</button>
+                    </div>
+                  </div>
+
+                  <div style="font-size:0.7rem;color:var(--muted);text-align:center;">
+                    Zero Firebase · Anonymous local clientId only
+                  </div>
+                </div>
+
+                <!-- IN-PHONE BOTTOM SHEET -->
+                <div id="phone-sheet" class="phone-sheet">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <span id="sheet-heading" class="f-display" style="font-size:0.9rem;color:var(--accent);">Audio Sources</span>
+                      <button id="sheet-close" class="nav-pill-btn" style="padding:4px 10px;">Close</button>
+                    </div>
+                    <div id="sheet-list"></div>
+                  </div>
+                  <div style="font-size:0.68rem;color:var(--muted);text-align:center;">
+                    Selection is saved per track &bull; Reset to Auto anytime
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="showcase-copy">
+            <h3 id="copy-title" class="f-display" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px;">AI-Verified Studio Audio &amp; One-Tap Source Switching</h3>
+            <p id="copy-desc" style="color:var(--muted);font-size:0.96rem;margin-bottom:22px;">AMBIO automatically resolves the true studio release using title-only Google + open-source AI matching, keeping covers, slowed/reverb edits, and bootlegs out of your queue.</p>
+            <ul id="copy-bullets" class="bullet-list">
+              <li><span class="bullet-dot">✓</span><span><strong>Audio Sources right below Lyrics Provider</strong> — inspect or switch between InnerTube, NewPipe, Piped, and Invidious in one tap.</span></li>
+              <li><span class="bullet-dot">✓</span><span><strong>Canonical Track Locking</strong> — stream retries stay locked to the exact track ID without silent cover swaps.</span></li>
+              <li><span class="bullet-dot">✓</span><span><strong>Per-Track Memory</strong> — manually chosen sources persist automatically across replays.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // BENTO FEATURES GRID -->
+    <section id="features" class="sec-pad">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" id="k-feat" data-base="03 // ARCHITECTURE" data-alt="03 // ZERO TRACKER STACK">03 // ARCHITECTURE</div>
+            <h2 class="sec-h2 interactive-heading" data-kicker="k-feat" data-cursor="VIEW">Packed with features. Zero bloat.</h2>
+          </div>
+          <p style="max-width:420px;color:var(--muted);font-size:0.92rem;">Engineered from the ground up for speed, fidelity, and complete independence from proprietary trackers.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card glass-panel tilt-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            </div>
+            <h3 class="f-display" style="font-size:1.18rem;margin-bottom:8px;">Title-Only AI Original Resolver</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Finds the true studio audio and official music video automatically, locking out covers, slowed/reverb edits, and bootlegs.</p>
+          </article>
+
+          <article class="bento-card glass-panel tilt-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </div>
+            <h3 class="f-display" style="font-size:1.18rem;margin-bottom:8px;">Direct Audio &amp; Video Source Pickers</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Audio Sources right below Lyrics Provider and Video Sources in the Video HUD. Switch servers in one tap and lock your favorite.</p>
+          </article>
+
+          <article class="bento-card glass-panel tilt-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+            </div>
+            <h3 class="f-display" style="font-size:1.18rem;margin-bottom:8px;">Multi-Server Stream Waterfall</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Seamless failover across YouTube Music InnerTube, NewPipeExtractor, Piped, and Invidious pools for uninterrupted playback.</p>
+          </article>
+
+          <article class="bento-card glass-panel tilt-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="f-display" style="font-size:1.18rem;margin-bottom:8px;">Watch Together · Under Construction</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">The project includes Watch Together playback and synchronization code, but room creation is currently under construction in this test preview.</p>
+          </article>
+
+          <article class="bento-card glass-panel tilt-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            </div>
+            <h3 class="f-display" style="font-size:1.18rem;margin-bottom:8px;">Recording discovery &amp; source selection</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Explore ranked audio and video sources, choose a recording, and keep audio and video selections independent.</p>
+          </article>
+
+          <article class="bento-card glass-panel tilt-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="f-display" style="font-size:1.18rem;margin-bottom:8px;">100% FOSS &amp; Privacy First</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Zero Firebase, zero Google Play Services, zero analytics, zero ads, and no account required—fully auditable on GitHub.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // LIVE GITHUB DOWNLOAD HUB -->
+    <section id="download" class="sec-pad">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" id="k-dl" data-base="04 // OFFICIAL RELEASE" data-alt="04 // SIGNED ANDROID APK">04 // OFFICIAL RELEASE</div>
+            <h2 class="sec-h2 interactive-heading" data-kicker="k-dl" data-cursor="OPEN">Get AMBIO for Android.</h2>
+          </div>
+          <p style="max-width:420px;color:var(--muted);font-size:0.92rem;">Download the current signed Android test preview from GitHub. This is a prerelease build; device compatibility and playback still need further testing.</p>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-tile glass-panel">
+            <div class="f-mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:4px;">LATEST VERSION</div>
+            <div id="stat-ver" class="f-mono" style="font-size:1.05rem;font-weight:700;color:var(--accent);">Test 19.5 · Build 204</div>
+          </div>
+          <div class="stat-tile glass-panel">
+            <div class="f-mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:4px;">RELEASE DATE</div>
+            <div id="stat-date" class="f-mono" style="font-size:1.05rem;font-weight:700;">Dec 2026</div>
+          </div>
+          <div class="stat-tile glass-panel">
+            <div class="f-mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:4px;">DOWNLOADS</div>
+            <div id="stat-downloads" class="f-mono" style="font-size:1.05rem;font-weight:700;">Release asset</div>
+          </div>
+          <div class="stat-tile glass-panel">
+            <div class="f-mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:4px;">APK FILE SIZE</div>
+            <div id="stat-size" class="f-mono" style="font-size:1.05rem;font-weight:700;">155.3 MB</div>
+          </div>
+        </div>
+
+        <div class="download-card glass-panel">
+          <div class="download-top">
+            <div>
+              <div class="f-mono" style="font-size:0.7rem;font-weight:700;color:var(--accent);margin-bottom:8px;">LATEST TEST PREVIEW &bull; SIGNED ANDROID APK</div>
+              <h3 id="dl-filename" class="f-display" style="font-size:1.6rem;margin-bottom:4px;">AMBIO-v0.1.0-test.19.5.apk</h3>
+              <p style="font-size:0.88rem;color:var(--muted);">Android 8.0+ &bull; arm64-v8a and armeabi-v7a</p>
+            </div>
+            <a id="main-apk-btn" href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.19.5" target="_blank" rel="noopener noreferrer" class="btn btn-gold magnetic" style="padding:15px 30px;font-size:0.95rem;" data-cursor="OPEN">
+              <span id="main-apk-label">Download APK &darr;</span>
+            </a>
+          </div>
+
+          <div class="sha-box">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              <span class="f-mono" style="font-size:0.7rem;color:var(--accent);font-weight:700;flex-shrink:0;">SHA-256</span>
+              <code id="sha-value" class="sha-code">0051864aed5836c8dde13593b21b19c2f28ab62b9ae6dc6d7e74d81bf46d4f38</code>
+            </div>
+            <button id="copy-sha" class="dock-btn">Copy SHA-256</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="obtainium://add/https://github.com/amsoulness/AMBIO" class="btn btn-outline" style="padding:10px 18px;font-size:0.82rem;">
+              ↻ Auto-Update via Obtainium
+            </a>
+            <a id="github-rel-link" href="https://github.com/amsoulness/AMBIO/releases" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:10px 18px;font-size:0.82rem;">
+              View Changelog &amp; Releases on GitHub ↗
+            </a>
+            <a href="https://buymeacoffee.com/amsoulness" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:10px 18px;font-size:0.82rem;border-color:var(--crimson);color:var(--crimson);">
+              ☕ Support FOSS Development
+            </a>
+          </div>
+        </div>
+
+        <div class="install-strip">
+          <div class="install-step glass-panel">
+            <span class="step-num">01</span>
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;margin-bottom:3px;">Download the APK</div>
+              <p style="font-size:0.82rem;color:var(--muted);">Tap Download APK on your Android phone to grab the signed official build.</p>
+            </div>
+          </div>
+          <div class="install-step glass-panel">
+            <span class="step-num">02</span>
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;margin-bottom:3px;">Allow Browser Install</div>
+              <p style="font-size:0.82rem;color:var(--muted);">Open the downloaded file and allow installing apps from your browser when prompted.</p>
+            </div>
+          </div>
+          <div class="install-step glass-panel">
+            <span class="step-num">03</span>
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;margin-bottom:3px;">Seamless Future Updates</div>
+              <p style="font-size:0.82rem;color:var(--muted);">Future updates install right over the old one — your library and playlists stay intact.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // FAQ ACCORDION -->
+    <section id="faq" class="sec-pad">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" id="k-faq" data-base="05 // FAQ" data-alt="05 // COMMON QUESTIONS">05 // FAQ</div>
+            <h2 class="sec-h2 interactive-heading" data-kicker="k-faq" data-cursor="VIEW">Before installing.</h2>
+          </div>
+          <p style="max-width:420px;color:var(--muted);font-size:0.92rem;">Everything you probably wanted to ask about privacy, AI track matching, and updates.</p>
+        </div>
+
+        <div class="faq-wrap">
+          <div class="faq-item glass-panel open">
+            <button class="faq-btn">
+              <span>Do I need an account? Does AMBIO collect my data?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body"><div class="faq-inner"><p>No account is required, and AMBIO collects zero personal data. There is no Firebase, no Google Play Services, no telemetry, and no ad SDKs anywhere in the app.</p></div></div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-btn">
+              <span>How does AMBIO avoid covers, slowed edits, or wrong videos?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body"><div class="faq-inner"><p>AMBIO pairs title-only Google discovery with an open-source AI originality scorer that verifies official studio audio and music videos while filtering out covers, slowed/reverb edits, lofi flips, and fan uploads.</p></div></div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-btn">
+              <span>What if a specific song or video still picks the wrong source?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body"><div class="faq-inner"><p>Tap <strong>Audio Sources</strong> directly below Lyrics Provider—or <strong>Video Sources</strong> inside the Video HUD—to browse ranked candidates across InnerTube, NewPipe, Piped, and Invidious and lock your exact preferred version.</p></div></div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-btn">
+              <span>How do bug reports and developer replies work?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body"><div class="faq-inner"><p>Shake your phone anywhere in AMBIO (or tap Report a Bug in Settings) to send a report straight to the developer inbox. When it's fixed, you'll receive a direct "Bug Fixed" reply notification inside AMBIO—still with zero login or Firebase.</p></div></div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-btn">
+              <span>How do I update AMBIO without losing my library?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body"><div class="faq-inner"><p>Every official release uses the exact same release signing certificate, so you can install new APKs directly over your current version (or let Obtainium update automatically) without losing playlists or settings.</p></div></div>
+          </div>
+
+          <div class="faq-item glass-panel">
+            <button class="faq-btn">
+              <span>Why isn't AMBIO on the Google Play Store?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body"><div class="faq-inner"><p>Google Play prohibits open-source third-party streaming clients that offer ad-free playback and multi-server audio/video sources. Publishing directly via GitHub Releases, aslns.online, and Obtainium keeps AMBIO 100% FOSS and independent.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="f-display" style="font-size:clamp(2.2rem,5.8vw,4.6rem);font-weight:800;line-height:0.96;">
+        MUSIC, WITH <span class="f-serif" style="color:var(--accent);">ZERO</span> NOISE.
+      </div>
+      <div class="footer-links">
+        <a href="#download">Download APK</a>
+        <a href="obtainium://add/https://github.com/amsoulness/AMBIO">Obtainium</a>
+        <a href="https://github.com/amsoulness/AMBIO" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://aslns.online" target="_blank" rel="noopener noreferrer">aslns.online</a>
+        <a href="https://www.aslns.online/tools" target="_blank" rel="noopener noreferrer">Tools</a>
+        <a href="https://www.aslns.online/session" target="_blank" rel="noopener noreferrer">Session</a>
+        <a href="https://buymeacoffee.com/amsoulness" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Buy Me a Coffee ☕</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;">
+        <span class="f-mono" style="font-size:0.72rem;color:var(--muted);">&copy; 2026 Emmanuel Cherian (ASLNS / @ft.aslns) &middot; Hosted at aslns.online/ambio</span>
+        <a href="#home" class="nav-pill-btn" style="padding:5px 12px;">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- Ask AI Modal -->
+  <div id="ai-modal" class="modal" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 class="f-display" style="font-size:1.3rem;">Ask AI About Emmanuel <span style="color:var(--accent);">✦</span></h3>
+      <button id="ai-close" class="nav-pill-btn">Close &times;</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
+      <button class="nav-pill-btn ai-q" data-q="Why should I work with Emmanuel Cherian (ASLNS / AMSOULNESS, @ft.aslns, Kerala)? Summarize his AI & ML engineering and 5+ yrs After Effects editing.">Why hire Emmanuel?</button>
+      <button class="nav-pill-btn ai-q" data-q="Explain AMBIO Test 19.5 by Emmanuel Cherian (amsoulness/AMBIO) — FOSS Android architecture, Google+AI original resolver, H.264 Video HUD, and Watch Together.">About AMBIO Test 19.5</button>
+      <button class="nav-pill-btn ai-q" data-q="I need a cinematic After Effects edit or Android/web app from Emmanuel Cherian (aslns.online). What stack and style does he use?">Book an Edit or App</button>
+    </div>
+    <textarea id="ai-text" class="ai-textarea">Why should I work with Emmanuel Cherian (ASLNS / AMSOULNESS, @ft.aslns, Kerala)? Summarize his AI & ML engineering and 5+ yrs After Effects editing.</textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+      <button id="ai-copy" class="btn btn-outline" style="padding:10px 16px;font-size:0.8rem;">Copy Prompt</button>
+      <a id="ai-gpt" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:10px 18px;font-size:0.8rem;">Open in ChatGPT ↗</a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:10px 18px;font-size:0.8rem;">Open in Gemini ↗</a>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', function () {
+      'use strict';
+
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+      const isDesktopFine = !isTouchDevice && window.innerWidth >= 960;
+      const isMobile = isTouchDevice || window.innerWidth <= 900;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function haptic(ms = 8) {
+        try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+      }
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+      function copyText(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); haptic(8); showToast(msg || 'Copied ✓'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      function getThemeColors() {
+        const s = getComputedStyle(document.documentElement);
+        return {
+          accent: s.getPropertyValue('--accent').trim() || '#E02D3C',
+          crimson: s.getPropertyValue('--crimson').trim() || '#D6B26E',
+          ink: s.getPropertyValue('--ink').trim() || '#F4F1EA',
+          bg: s.getPropertyValue('--bg').trim() || '#050507'
+        };
+      }
+
+      /* Kinetic Character Splitting for Hero Heading */
+      const heroH1 = document.getElementById('hero-h1');
+      if (heroH1 && isDesktopFine && !reducedMotion) {
+        const words = heroH1.textContent.trim().split(/\s+/);
+        heroH1.innerHTML = words.map((w) =>
+          `<span style="display:inline-block;white-space:nowrap;">${
+            w.split('').map((ch) => `<span class="h-char">${ch}</span>`).join('')
+          }</span>`
+        ).join(' ');
+      }
+
+      /* Studio Runtime Widget Tabs & CLI */
+      function runCli() {
+        const lines = document.querySelectorAll('#cli-lines .t-line');
+        lines.forEach((l) => l.classList.remove('show'));
+        lines.forEach((l, i) => setTimeout(() => l.classList.add('show'), 100 + i * 130));
+      }
+      document.getElementById('rerun-cli').addEventListener('click', () => { haptic(8); runCli(); });
+
+      document.querySelectorAll('.sw-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.sw;
+          document.querySelectorAll('.sw-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('sw-cli').classList.toggle('active', t === 'cli');
+          document.getElementById('sw-ae').classList.toggle('active', t === 'ae');
+          document.getElementById('sw-flow').classList.toggle('active', t === 'flow');
+          haptic(8);
+        });
+      });
+
+      /* Preloader Shutter */
+      const pre = document.getElementById('preloader');
+      const preNum = document.getElementById('pre-num');
+      let preDone = false;
+      function finishPre() {
+        if (preDone) return;
+        preDone = true;
+        preNum.textContent = '100%';
+        if (window.gsap && !reducedMotion) {
+          gsap.to('#pre-center', { opacity: 0, scale: 0.92, duration: 0.22 });
+          gsap.to('#sh-top', { yPercent: -100, duration: 0.54, ease: 'power4.inOut' });
+          gsap.to('#sh-bot', { yPercent: 100, duration: 0.54, ease: 'power4.inOut', onComplete: () => (pre.style.display = 'none') });
+        } else {
+          pre.style.display = 'none';
+        }
+        runCli();
+      }
+      pre.addEventListener('click', finishPre);
+      window.addEventListener('wheel', finishPre, { once: true, passive: true });
+      window.addEventListener('touchstart', finishPre, { once: true, passive: true });
+      window.addEventListener('keydown', finishPre, { once: true });
+      setTimeout(finishPre, 1100);
+      const t0 = performance.now();
+      (function tickPre(now) {
+        if (preDone) return;
+        const p = Math.min(100, Math.round(((now - t0) / 580) * 100));
+        preNum.textContent = String(p).padStart(3, '0') + '%';
+        if (p >= 100) finishPre();
+        else requestAnimationFrame(tickPre);
+      })(t0);
+
+      /* Theme & Accent Swatches */
+      let onCgiThemeSync = null;
+      const icSun = document.getElementById('ic-sun');
+      const icMoon = document.getElementById('ic-moon');
+      const metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        icSun.style.display = theme === 'dark' ? 'block' : 'none';
+        icMoon.style.display = theme === 'light' ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050507' : '#F3F0E8');
+        try { localStorage.setItem('aslns-theme', theme); } catch (e) {}
+        if (typeof onCgiThemeSync === 'function') onCgiThemeSync();
+      }
+      function applyAccent(acc) {
+        document.documentElement.setAttribute('data-accent', acc);
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s.dataset.acc === acc));
+        try { localStorage.setItem('aslns-accent', acc); } catch (e) {}
+        if (typeof onCgiThemeSync === 'function') onCgiThemeSync();
+      }
+      try {
+        const st = localStorage.getItem('aslns-theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+        const sa = localStorage.getItem('aslns-accent');
+        if (sa) applyAccent(sa);
+      } catch (e) {}
+
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        haptic(8);
+        showToast(next === 'dark' ? 'Void Obsidian Dark' : 'Paperlight Ivory');
+      }
+      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('opt-theme-btn').addEventListener('click', toggleTheme);
+      document.querySelectorAll('.swatch').forEach((s) => {
+        s.addEventListener('click', () => { applyAccent(s.dataset.acc); haptic(8); showToast('Palette: ' + s.title); });
+      });
+
+      /* Kerala IST Clock */
+      const istEl = document.getElementById('ist-clock');
+      function updateIST() {
+        try {
+          istEl.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+        } catch (e) { istEl.textContent = new Date().toTimeString().slice(0, 5); }
+      }
+      updateIST();
+      setInterval(updateIST, 15000);
+
+      /* Options Overlay & Lenis Smooth Scroll */
+      const optionsBtn = document.getElementById('options-btn');
+      const optionsOverlay = document.getElementById('options-overlay');
+      let lenis = null;
+      let scrollVel = 0;
+      let globalScrollProgress = 0;
+
+      function setScrollLock(locked) {
+        document.body.classList.toggle('scroll-locked', locked);
+        if (lenis) { if (locked) lenis.stop(); else lenis.start(); }
+      }
+      function setOptionsOpen(open) {
+        optionsBtn.classList.toggle('open', open);
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        optionsOverlay.classList.toggle('open', open);
+        optionsOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        setScrollLock(open);
+      }
+      optionsBtn.addEventListener('click', () => { haptic(8); setOptionsOpen(!optionsOverlay.classList.contains('open')); });
+      optionsOverlay.addEventListener('click', (e) => { if (e.target === optionsOverlay) setOptionsOpen(false); });
+      document.querySelectorAll('.opt-nav').forEach((a) => a.addEventListener('click', () => setOptionsOpen(false)));
+
+      if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+      if (window.Lenis && isDesktopFine && !reducedMotion) {
+        lenis = new Lenis({ duration: 1.12, smoothWheel: true });
+        lenis.on('scroll', (e) => {
+          scrollVel = e.velocity || 0;
+          if (window.ScrollTrigger) ScrollTrigger.update();
+        });
+        if (window.gsap) {
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+        }
+      }
+
+      const scrollPctEl = document.getElementById('scroll-pct');
+      const scrollLine = document.getElementById('scroll-line');
+      const skipPill = document.getElementById('skip-story');
+      const mqTop = document.getElementById('mq-top');
+      const mqBot = document.getElementById('mq-bot');
+
+      window.addEventListener('scroll', () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        globalScrollProgress = Math.min(1, Math.max(0, window.scrollY / max));
+        const pct = Math.round(globalScrollProgress * 100);
+        scrollPctEl.textContent = String(pct).padStart(2, '0') + '%';
+        scrollLine.style.width = pct + '%';
+
+        const projEl = document.getElementById('showcase');
+        const projTop = projEl ? projEl.getBoundingClientRect().top : 9999;
+        skipPill.classList.toggle('hidden', projTop < window.innerHeight * 0.6);
+
+        if (isDesktopFine) {
+          const skew = Math.max(-9, Math.min(9, scrollVel * 0.42));
+          if (mqTop) mqTop.style.transform = `skewX(${skew}deg)`;
+          if (mqBot) mqBot.style.transform = `skewX(${-skew}deg)`;
+        }
+      }, { passive: true });
+
+      function jumpTo(sel) {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        if (lenis) lenis.scrollTo(el);
+        else el.scrollIntoView({ behavior: 'smooth' });
+      }
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const h = a.getAttribute('href');
+          if (h && h.length > 1) { e.preventDefault(); jumpTo(h); }
+        });
+      });
+      skipPill.addEventListener('click', () => jumpTo('#showcase'));
+
+      /* 3D WebGL Liquid Monolith & Particle Swarm */
+      const SHAPES = ['ROAM', 'HALO', 'HELIX', 'TORUS', 'WAVE', 'GALAXY'];
+      const PHYSICS_MODES = ['SWIRL', 'REPEL', 'ATTRACT', 'MESH'];
+      const flowState = { turbulence: 1.0, roamSpeed: 1.0, shapeIdx: 0, physicsIdx: 0, codeBlend: 0.5, pulseBoost: 0 };
+      const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, nx: 0, ny: 0, vx: 0, vy: 0, speed: 0, down: false };
+      let triggerLiquidRipple = () => {};
+      let setMorphShapeByIdx = () => {};
+
+      function setPhysicsModeByIdx(idx) {
+        flowState.physicsIdx = ((idx % PHYSICS_MODES.length) + PHYSICS_MODES.length) % PHYSICS_MODES.length;
+        const name = PHYSICS_MODES[flowState.physicsIdx];
+        document.querySelectorAll('.phys-btn').forEach((b) => b.classList.toggle('active', parseInt(b.dataset.phys, 10) === flowState.physicsIdx));
+        const hudP = document.getElementById('hud-physics');
+        const mobP = document.getElementById('mob-physics');
+        if (hudP) hudP.textContent = name;
+        if (mobP) mobP.textContent = name;
+      }
+
+      document.getElementById('sl-turb').addEventListener('input', (e) => {
+        flowState.turbulence = parseFloat(e.target.value);
+        document.getElementById('val-turb').textContent = flowState.turbulence.toFixed(1) + 'x';
+      });
+      document.getElementById('sl-spd').addEventListener('input', (e) => {
+        flowState.roamSpeed = parseFloat(e.target.value);
+        document.getElementById('val-spd').textContent = flowState.roamSpeed.toFixed(1) + 'x';
+      });
+      document.querySelectorAll('.shape-btn').forEach((btn) => btn.addEventListener('click', () => setMorphShapeByIdx(parseInt(btn.dataset.shape, 10))));
+      document.querySelectorAll('.phys-btn').forEach((btn) => btn.addEventListener('click', () => setPhysicsModeByIdx(parseInt(btn.dataset.phys, 10))));
+
+      const cgiCanvas = document.getElementById('cgi-canvas');
+      const pN = isMobile ? 850 : 2400;
+      let lastWinW = window.innerWidth;
+      let lastWinH = window.innerHeight;
+      let perfTierLow = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || false;
+
+      if (window.THREE && cgiCanvas) {
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 120);
+          camera.position.set(0, 0.15, 8.4);
+
+          const renderer = new THREE.WebGLRenderer({ canvas: cgiCanvas, alpha: true, antialias: !isMobile, powerPreference: 'high-performance' });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
+          renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+          const maxRipples = 6;
+          const rippleData = [];
+          for (let i = 0; i < maxRipples; i++) rippleData.push(new THREE.Vector4(-10, -10, -99, 0));
+          let ripplePtr = 0;
+
+          const bgUniforms = {
+            uTime: { value: 0 },
+            uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+            uBg: { value: new THREE.Color('#050507') },
+            uColA: { value: new THREE.Color('#E02D3C') },
+            uColB: { value: new THREE.Color('#D6B26E') },
+            uRipples: { value: rippleData }
+          };
+
+          const bgMesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(46, 30),
+            new THREE.ShaderMaterial({
+              depthWrite: false,
+              uniforms: bgUniforms,
+              vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+              fragmentShader: `
+                uniform float uTime; uniform vec2 uMouse; uniform vec3 uBg; uniform vec3 uColA; uniform vec3 uColB; uniform vec4 uRipples[6];
+                varying vec2 vUv;
+                float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+                float noise(vec2 p){
+                  vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+                  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+                }
+                float fbm(vec2 p){
+                  float v = 0.0, a = 0.5;
+                  for(int i = 0; i < 4; i++){ v += a * noise(p); p *= 2.02; a *= 0.5; }
+                  return v;
+                }
+                void main(){
+                  vec2 uv = vUv;
+                  float dM = length(uv - uMouse);
+                  vec2 swirl = (uv - uMouse) * exp(-dM * 3.2) * 0.13;
+                  float rip = 0.0;
+                  for(int i = 0; i < 6; i++){
+                    float age = uTime - uRipples[i].z;
+                    if(age > 0.0 && age < 2.2){
+                      float dist = length(uv - uRipples[i].xy);
+                      rip += sin((dist - age * 0.55) * 28.0) * exp(-dist * 4.5) * exp(-age * 1.4) * 0.08;
+                    }
+                  }
+                  vec2 q = vec2(fbm(uv * 2.4 + swirl + uTime * 0.08), fbm(uv * 2.4 + vec2(5.2, 1.3) - uTime * 0.06));
+                  float f = fbm(uv * 2.6 + q * 1.8 + rip);
+                  vec3 col = mix(uBg, uColA, smoothstep(0.56, 0.86, f) * 0.16);
+                  col = mix(col, uColB, smoothstep(0.68, 0.94, fbm(uv * 3.2 - q + uTime * 0.05)) * 0.12);
+                  col += uColA * abs(rip) * 1.6;
+                  gl_FragColor = vec4(col, 1.0);
+                }
+              `
+            })
+          );
+          bgMesh.position.z = -12;
+          scene.add(bgMesh);
+
+          const monolithGroup = new THREE.Group();
+          scene.add(monolithGroup);
+
+          const mUniforms = {
+            uTime: { value: 0 }, uDisp: { value: 0.34 }, uMouse: { value: new THREE.Vector2(0, 0) },
+            uColA: { value: new THREE.Color('#E02D3C') }, uColB: { value: new THREE.Color('#D6B26E') }, uCore: { value: new THREE.Color('#09090D') }
+          };
+          const sphereGeo = new THREE.IcosahedronGeometry(1.62, isDesktopFine ? 28 : 14);
+          const monolithMesh = new THREE.Mesh(sphereGeo, new THREE.ShaderMaterial({
+            uniforms: mUniforms, transparent: true,
+            vertexShader: `
+              uniform float uTime; uniform float uDisp; uniform vec2 uMouse;
+              varying vec3 vN; varying vec3 vV; varying float vW;
+              void main(){
+                vec3 p = position;
+                float w = (sin(p.x * 2.5 + uTime) * cos(p.y * 2.4 - uTime * 0.8) + sin(p.z * 2.8 + uMouse.x * 2.0) * 0.5) * uDisp;
+                vW = w;
+                vec4 mv = modelViewMatrix * vec4(p + normal * w, 1.0);
+                vN = normalize(normalMatrix * normal);
+                vV = -mv.xyz;
+                gl_Position = projectionMatrix * mv;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uCore;
+              varying vec3 vN; varying vec3 vV; varying float vW;
+              void main(){
+                vec3 N = normalize(vN), V = normalize(vV);
+                float fr = pow(1.0 - max(dot(N, V), 0.0), 2.3);
+                vec3 c = mix(uCore, uColA, fr * 0.92 + smoothstep(-0.2, 0.35, vW) * 0.22);
+                c = mix(c, uColB, pow(1.0 - max(dot(N, V), 0.0), 4.8) * 0.55);
+                gl_FragColor = vec4(c, 0.90);
+              }
+            `
+          }));
+          monolithGroup.add(monolithMesh);
+
+          const gimbalMat = new THREE.MeshBasicMaterial({ color: 0xE02D3C, wireframe: true, transparent: true, opacity: 0.28 });
+          const crimsonMat = new THREE.MeshBasicMaterial({ color: 0xD6B26E, wireframe: true, transparent: true, opacity: 0.22 });
+          const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.025, 10, 64), gimbalMat);
+          const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.018, 10, 72), crimsonMat);
+          ring2.rotation.x = Math.PI / 2.6;
+          const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(2.25, 1), gimbalMat);
+          monolithGroup.add(ring1, ring2, cage);
+
+          const gridFloor = new THREE.GridHelper(48, 36, 0xE02D3C, 0xE02D3C);
+          gridFloor.position.y = -4.3;
+          gridFloor.material.transparent = true;
+          gridFloor.material.opacity = 0.13;
+          scene.add(gridFloor);
+
+          const pGeo = new THREE.BufferGeometry();
+          const pPos = new Float32Array(pN * 3);
+          const pVel = new Float32Array(pN * 3);
+          const pCol = new Float32Array(pN * 3);
+          const shapeBuffers = {};
+
+          for (let i = 0; i < pN; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 18;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 12;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+          }
+
+          ['HALO', 'HELIX', 'TORUS', 'WAVE', 'GALAXY'].forEach((name) => {
+            const arr = new Float32Array(pN * 3);
+            for (let i = 0; i < pN; i++) {
+              const t = i / pN;
+              let x = 0, y = 0, z = 0;
+              if (name === 'HALO') {
+                const a = t * Math.PI * 2 * 13, r = 4.2 + Math.sin(t * 40) * 1.4;
+                x = Math.cos(a) * r; y = Math.sin(a) * r * 0.65; z = (Math.random() - 0.5) * 4.5;
+              } else if (name === 'HELIX') {
+                const a = t * Math.PI * 16 + (i % 2) * Math.PI;
+                x = Math.cos(a) * 2.8; y = (t - 0.5) * 11.0; z = Math.sin(a) * 2.8;
+              } else if (name === 'TORUS') {
+                const u = t * Math.PI * 2 * 19, v = t * Math.PI * 2;
+                x = (3.8 + 1.35 * Math.cos(u)) * Math.cos(v); y = (3.8 + 1.35 * Math.cos(u)) * Math.sin(v); z = 1.35 * Math.sin(u);
+              } else if (name === 'WAVE') {
+                const gx = (i % 50) / 50 - 0.5, gz = Math.floor(i / 50) / (pN / 50) - 0.5;
+                x = gx * 14.0; z = gz * 10.0; y = Math.sin(gx * 10.0) * Math.cos(gz * 8.0) * 1.8;
+              } else {
+                const arm = i % 3, r = Math.pow(Math.random(), 0.7) * 6.8, a = r * 0.85 + arm * ((Math.PI * 2) / 3);
+                x = Math.cos(a) * r; y = (Math.random() - 0.5) * 1.4; z = Math.sin(a) * r;
+              }
+              arr[i * 3] = x; arr[i * 3 + 1] = y; arr[i * 3 + 2] = z;
+            }
+            shapeBuffers[name] = arr;
+          });
+
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+          pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+          const swarmPts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.055, vertexColors: true, transparent: true, opacity: 0.84 }));
+          scene.add(swarmPts);
+
+          setMorphShapeByIdx = function (idx) {
+            flowState.shapeIdx = ((idx % SHAPES.length) + SHAPES.length) % SHAPES.length;
+            document.querySelectorAll('.shape-btn').forEach((b) => b.classList.toggle('active', parseInt(b.dataset.shape, 10) === flowState.shapeIdx));
+            const hudS = document.getElementById('hud-shape');
+            const mobS = document.getElementById('mob-shape');
+            if (hudS) hudS.textContent = SHAPES[flowState.shapeIdx] + ' ↻';
+            if (mobS) mobS.textContent = SHAPES[flowState.shapeIdx] + ' ↻';
+          };
+
+          triggerLiquidRipple = function (clientX, clientY) {
+            rippleData[ripplePtr].set(clientX / window.innerWidth, 1.0 - clientY / window.innerHeight, bgUniforms.uTime.value, 1.0);
+            ripplePtr = (ripplePtr + 1) % maxRipples;
+          };
+
+          function syncCgiColors() {
+            const c = getThemeColors();
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            bgUniforms.uBg.value.set(c.bg);
+            bgUniforms.uColA.value.set(c.accent);
+            bgUniforms.uColB.value.set(c.crimson);
+            mUniforms.uColA.value.set(c.accent);
+            mUniforms.uColB.value.set(c.crimson);
+            mUniforms.uCore.value.set(isLight ? '#E6E1D5' : '#08080C');
+            gimbalMat.color.set(c.accent);
+            crimsonMat.color.set(c.crimson);
+            gridFloor.material.color.set(c.accent);
+
+            const colA = new THREE.Color(c.accent), colB = new THREE.Color(c.crimson), colI = new THREE.Color(c.ink);
+            const arr = pGeo.attributes.color.array;
+            for (let i = 0; i < pN; i++) {
+              const pick = i % 5 === 0 ? colB : (i % 2 === 0 ? colA : colI);
+              arr[i * 3] = pick.r; arr[i * 3 + 1] = pick.g; arr[i * 3 + 2] = pick.b;
+            }
+            pGeo.attributes.color.needsUpdate = true;
+          }
+          syncCgiColors();
+          onCgiThemeSync = syncCgiColors;
+
+          let resizeT = null;
+          window.addEventListener('resize', () => {
+            const dw = Math.abs(window.innerWidth - lastWinW);
+            const dh = Math.abs(window.innerHeight - lastWinH);
+            if (dw < 2 && dh < 140) return;
+            lastWinW = window.innerWidth;
+            lastWinH = window.innerHeight;
+            clearTimeout(resizeT);
+            resizeT = setTimeout(() => {
+              camera.aspect = window.innerWidth / window.innerHeight;
+              camera.updateProjectionMatrix();
+              renderer.setSize(window.innerWidth, window.innerHeight, false);
+              if (window.ScrollTrigger) ScrollTrigger.refresh();
+            }, 140);
+          });
+
+          const clock = new THREE.Clock();
+          (function renderCGI() {
+            requestAnimationFrame(renderCGI);
+            if (document.hidden) return;
+            const dt = Math.min(0.05, clock.getDelta());
+            bgUniforms.uTime.value += dt;
+            mUniforms.uTime.value += dt;
+            const tNow = bgUniforms.uTime.value;
+
+            bgUniforms.uMouse.value.set(mouse.x / Math.max(1, window.innerWidth), 1.0 - mouse.y / Math.max(1, window.innerHeight));
+            mUniforms.uMouse.value.set(mouse.nx, mouse.ny);
+            flowState.pulseBoost *= 0.92;
+            mUniforms.uDisp.value = (0.28 + flowState.codeBlend * 0.42) + flowState.pulseBoost;
+            cage.material.opacity = 0.14 + (1.0 - flowState.codeBlend) * 0.34;
+
+            const tx = Math.sin(globalScrollProgress * Math.PI * 3.0) * 2.1;
+            const ty = Math.cos(globalScrollProgress * Math.PI * 2.2) * 0.6;
+            monolithGroup.position.x += (tx - monolithGroup.position.x) * 0.04;
+            monolithGroup.position.y += (ty - monolithGroup.position.y) * 0.04;
+            monolithGroup.rotation.y += 0.004 + (mouse.nx * 0.65 - monolithGroup.rotation.y) * 0.025;
+            monolithGroup.rotation.x += (mouse.ny * 0.45 - monolithGroup.rotation.x) * 0.025;
+            ring1.rotation.z += 0.005;
+            ring2.rotation.y -= 0.004;
+            cage.rotation.x -= 0.0025;
+
+            const posArr = pGeo.attributes.position.array;
+            const mx3 = mouse.nx * 5.6, my3 = -mouse.ny * 3.8;
+            const shapeName = SHAPES[flowState.shapeIdx];
+            const targetBuf = shapeBuffers[shapeName];
+            const turb = flowState.turbulence * 0.32;
+            const spd = flowState.roamSpeed * 0.016;
+
+            for (let i = 0; i < pN; i++) {
+              const i3 = i * 3;
+              let px = posArr[i3], py = posArr[i3 + 1], pz = posArr[i3 + 2];
+
+              if (shapeName === 'ROAM') {
+                const fx = Math.sin(py * turb + tNow * 0.55) * Math.cos(pz * turb - tNow * 0.35);
+                const fy = Math.cos(px * turb - tNow * 0.48) * Math.sin(pz * turb + tNow * 0.42);
+                const fz = Math.sin(px * turb + py * turb + tNow * 0.3);
+                pVel[i3] = pVel[i3] * 0.94 + fx * spd;
+                pVel[i3 + 1] = pVel[i3 + 1] * 0.94 + fy * spd;
+                pVel[i3 + 2] = pVel[i3 + 2] * 0.94 + fz * spd;
+                px += pVel[i3]; py += pVel[i3 + 1]; pz += pVel[i3 + 2];
+                if (px > 10) px = -10; if (px < -10) px = 10;
+                if (py > 6.8) py = -6.8; if (py < -6.8) py = 6.8;
+                if (pz > 5.5) pz = -5.5; if (pz < -5.5) pz = 5.5;
+              } else if (targetBuf) {
+                px += (targetBuf[i3] - px) * 0.045;
+                py += (targetBuf[i3 + 1] - py) * 0.045;
+                pz += (targetBuf[i3 + 2] - pz) * 0.045;
+              }
+
+              const dx = px - mx3, dy = py - my3;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < 4.8 && d2 > 0.01) {
+                const f = ((4.8 - d2) / 4.8) * 0.095;
+                if (mouse.down) {
+                  px -= (dx * f * 1.1) + (dy * f * 0.8);
+                  py -= (dy * f * 1.1) - (dx * f * 0.8);
+                } else {
+                  px += (dx * f) - (dy * f * 0.6);
+                  py += (dy * f) + (dx * f * 0.6);
+                }
+              }
+              posArr[i3] = px; posArr[i3 + 1] = py; posArr[i3 + 2] = pz;
+            }
+            pGeo.attributes.position.needsUpdate = true;
+            if (shapeName !== 'ROAM') swarmPts.rotation.y += 0.0018 * flowState.roamSpeed;
+
+            renderer.render(scene, camera);
+          })();
+        } catch (e) {
+          cgiCanvas.style.background = 'radial-gradient(circle at 50% 35%, var(--accent-soft), var(--bg) 70%)';
+        }
+      }
+
+      /* 2D Interactive Particle FX Canvas */
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      function sizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+      sizeFx();
+      let fxLastW = window.innerWidth, fxLastH = window.innerHeight;
+      window.addEventListener('resize', () => {
+        if (Math.abs(window.innerWidth - fxLastW) < 2 && Math.abs(window.innerHeight - fxLastH) < 140) return;
+        fxLastW = window.innerWidth; fxLastH = window.innerHeight;
+        sizeFx();
+      });
+
+      const drifterCount = isMobile ? 34 : 95;
+      const fireflyCount = isMobile ? 8 : 22;
+      const cometCount = isMobile ? 2 : 5;
+      const bokehCount = isMobile ? 4 : 8;
+
+      const embers = [];
+      const fireflies = [];
+      const comets = [];
+      const bokehOrbs = [];
+      const shockwaves = [];
+      const trail = [];
+      const glints = [];
+
+      for (let i = 0; i < drifterCount; i++) {
+        embers.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1,
+          r: 1.2 + Math.random() * 1.9,
+          seed: Math.random() * 100,
+          tone: i % 5 === 0 ? 'crimson' : (i % 2 === 0 ? 'accent' : 'ink')
+        });
+      }
+      for (let i = 0; i < fireflyCount; i++) {
+        fireflies.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 2.0,
+          vy: (Math.random() - 0.5) * 2.0,
+          seed: Math.random() * 100,
+          hist: [],
+          tone: i % 3 === 0 ? 'crimson' : 'accent'
+        });
+      }
+      function spawnComet() {
+        const fromLeft = Math.random() > 0.5;
+        return {
+          x: fromLeft ? -30 : window.innerWidth + 30,
+          y: Math.random() * window.innerHeight * 0.75 + 40,
+          vx: (fromLeft ? 1 : -1) * (3.2 + Math.random() * 2.6),
+          vy: (Math.random() - 0.5) * 1.8,
+          curve: (Math.random() - 0.5) * 0.032,
+          hist: [],
+          tone: Math.random() > 0.4 ? 'accent' : 'crimson'
+        };
+      }
+      for (let i = 0; i < cometCount; i++) comets.push(spawnComet());
+      for (let i = 0; i < bokehCount; i++) {
+        bokehOrbs.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          r: 36 + Math.random() * 64,
+          depth: 0.3 + Math.random() * 0.7,
+          tone: i % 2 === 0 ? 'accent' : 'crimson'
+        });
+      }
+
+      function fireShockwave(x, y, count = 22, maxR = 160, isDouble = true) {
+        const c = getThemeColors();
+        shockwaves.push({ x, y, r: 8, maxR, life: 1, col: c.accent });
+        if (isDouble) shockwaves.push({ x, y, r: 2, maxR: maxR * 0.65, life: 0.9, col: c.crimson });
+        triggerLiquidRipple(x, y);
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+          const sp = 2.4 + Math.random() * 5.6;
+          embers.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2.0, life: 1, tone: i % 3 === 0 ? 'crimson' : 'accent', temp: true });
+        }
+      }
+
+      window.addEventListener('pointerdown', (e) => {
+        mouse.down = true;
+        fireShockwave(e.clientX, e.clientY, isMobile ? 14 : 22, 145, true);
+      });
+      window.addEventListener('pointerup', () => { mouse.down = false; });
+      window.addEventListener('dblclick', (e) => {
+        flowState.pulseBoost = 0.4;
+        fireShockwave(e.clientX, e.clientY, isMobile ? 28 : 48, 280, true);
+      });
+
+      window.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        const t = e.touches[0];
+        mouse.x = t.clientX; mouse.y = t.clientY;
+        mouse.nx = (t.clientX / window.innerWidth) * 2 - 1;
+        mouse.ny = (t.clientY / window.innerHeight) * 2 - 1;
+        triggerLiquidRipple(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        const t = e.touches[0];
+        mouse.vx = t.clientX - mouse.x;
+        mouse.vy = t.clientY - mouse.y;
+        mouse.x = t.clientX; mouse.y = t.clientY;
+        mouse.nx = (t.clientX / window.innerWidth) * 2 - 1;
+        mouse.ny = (t.clientY / window.innerHeight) * 2 - 1;
+        if (!perfTierLow) {
+          trail.push({ x: t.clientX, y: t.clientY, life: 1, w: 2.4 });
+          if (trail.length > 14) trail.shift();
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => { mouse.down = false; }, { passive: true });
+
+      const interactiveHeadings = Array.from(document.querySelectorAll('.interactive-heading'));
+      document.addEventListener('mousemove', (e) => {
+        mouse.vx = e.clientX - mouse.x;
+        mouse.vy = e.clientY - mouse.y;
+        mouse.speed = Math.min(99, Math.round(Math.hypot(mouse.vx, mouse.vy)));
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.nx = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.ny = (e.clientY / window.innerHeight) * 2 - 1;
+
+        document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+        document.documentElement.style.setProperty('--my', e.clientY + 'px');
+
+        if (isDesktopFine) {
+          trail.push({ x: e.clientX, y: e.clientY, life: 1, w: Math.min(4.0, 1.4 + mouse.speed * 0.08) });
+          if (trail.length > 24) trail.shift();
+          if (mouse.speed > 16 && glints.length < 30) {
+            glints.push({ x: e.clientX + (Math.random() - 0.5) * 14, y: e.clientY + (Math.random() - 0.5) * 14, r: 3.4 + Math.random() * 2.8, rot: Math.random() * Math.PI, life: 1 });
+          }
+          for (let i = 0; i < interactiveHeadings.length; i++) {
+            const r = interactiveHeadings[i].getBoundingClientRect();
+            if (r.bottom < -120 || r.top > window.innerHeight + 120) continue;
+            interactiveHeadings[i].style.setProperty('--hx', (e.clientX - r.left) + 'px');
+            interactiveHeadings[i].style.setProperty('--hy', (e.clientY - r.top) + 'px');
+          }
+        }
+      }, { passive: true });
+
+      interactiveHeadings.forEach((h) => {
+        h.addEventListener('click', (e) => {
+          const on = h.classList.toggle('is-accented');
+          const kId = h.dataset.kicker;
+          if (kId) {
+            const kEl = document.getElementById(kId);
+            if (kEl) kEl.textContent = on ? (kEl.dataset.alt || kEl.textContent) : (kEl.dataset.base || kEl.textContent);
+          }
+          haptic(8);
+          fireShockwave(e.clientX, e.clientY, 14, 115, false);
+        });
+      });
+
+      function cycleShape() {
+        setMorphShapeByIdx(flowState.shapeIdx + 1);
+        haptic(8);
+        showToast('3D Formation → ' + SHAPES[flowState.shapeIdx]);
+      }
+      function cyclePhysics() {
+        setPhysicsModeByIdx(flowState.physicsIdx + 1);
+        haptic(8);
+        showToast('Cursor Physics → ' + PHYSICS_MODES[flowState.physicsIdx]);
+      }
+      function fireSupernova(e) {
+        if (e) e.stopPropagation();
+        flowState.pulseBoost = 0.42;
+        haptic(10);
+        fireShockwave(window.innerWidth / 2, window.innerHeight / 2, isMobile ? 32 : 52, 290, true);
+        showToast('✦ Supernova Burst Fired');
+      }
+      document.getElementById('hud-shape').addEventListener('click', cycleShape);
+      document.getElementById('hud-physics').addEventListener('click', cyclePhysics);
+      document.getElementById('hud-pulse').addEventListener('click', fireSupernova);
+      document.getElementById('mob-shape').addEventListener('click', cycleShape);
+      document.getElementById('mob-physics').addEventListener('click', cyclePhysics);
+      document.getElementById('mob-pulse').addEventListener('click', fireSupernova);
+
+      const hudFps = document.getElementById('hud-fps');
+      let fpsFrames = 0, fpsLast = performance.now(), fxTime = 0, lowFpsStreak = 0;
+
+      (function loopFx(now) {
+        requestAnimationFrame(loopFx);
+        if (document.hidden) return;
+        fxTime += 0.014 * flowState.roamSpeed;
+        fpsFrames++;
+        if (now - fpsLast >= 500) {
+          const curFps = Math.min(120, Math.round((fpsFrames * 1000) / (now - fpsLast)));
+          if (hudFps) hudFps.textContent = curFps;
+          if (curFps < 44) {
+            lowFpsStreak++;
+            if (lowFpsStreak >= 2) perfTierLow = true;
+          } else {
+            lowFpsStreak = 0;
+          }
+          fpsFrames = 0; fpsLast = now;
+        }
+
+        const c = getThemeColors();
+        const mode = PHYSICS_MODES[flowState.physicsIdx];
+        const turbScale = 0.0028 * flowState.turbulence;
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+        for (let i = 0; i < bokehOrbs.length; i++) {
+          const b = bokehOrbs[i];
+          b.x += b.vx * flowState.roamSpeed;
+          b.y += b.vy * flowState.roamSpeed;
+          if (b.x < -b.r) b.x = fxCanvas.width + b.r;
+          if (b.x > fxCanvas.width + b.r) b.x = -b.r;
+          if (b.y < -b.r) b.y = fxCanvas.height + b.r;
+          if (b.y > fxCanvas.height + b.r) b.y = -b.r;
+          const bx = b.x - mouse.nx * 22 * b.depth;
+          const by = b.y - mouse.ny * 16 * b.depth;
+          const grad = fxCtx.createRadialGradient(bx, by, 0, bx, by, b.r);
+          grad.addColorStop(0, b.tone === 'accent' ? c.accent : c.crimson);
+          grad.addColorStop(1, 'transparent');
+          fxCtx.globalAlpha = 0.045;
+          fxCtx.fillStyle = grad;
+          fxCtx.beginPath();
+          fxCtx.arc(bx, by, b.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.globalAlpha = 1;
+
+        for (let i = 0; i < comets.length; i++) {
+          const cm = comets[i];
+          cm.vy += cm.curve;
+          cm.x += cm.vx * flowState.roamSpeed;
+          cm.y += cm.vy * flowState.roamSpeed;
+          cm.hist.push({ x: cm.x, y: cm.y });
+          if (cm.hist.length > (perfTierLow ? 7 : 14)) cm.hist.shift();
+          if (Math.hypot(cm.x - mouse.x, cm.y - mouse.y) < 34) {
+            fireShockwave(cm.x, cm.y, 12, 85, false);
+            comets[i] = spawnComet();
+            continue;
+          }
+          if (cm.x < -120 || cm.x > fxCanvas.width + 120 || cm.y < -120 || cm.y > fxCanvas.height + 120) {
+            comets[i] = spawnComet();
+            continue;
+          }
+          if (cm.hist.length > 1) {
+            fxCtx.beginPath();
+            fxCtx.moveTo(cm.hist[0].x, cm.hist[0].y);
+            for (let k = 1; k < cm.hist.length; k++) fxCtx.lineTo(cm.hist[k].x, cm.hist[k].y);
+            fxCtx.strokeStyle = cm.tone === 'crimson' ? c.crimson : c.accent;
+            fxCtx.lineWidth = 1.7;
+            fxCtx.globalAlpha = 0.65;
+            fxCtx.stroke();
+          }
+          fxCtx.fillStyle = c.ink;
+          fxCtx.globalAlpha = 0.9;
+          fxCtx.beginPath();
+          fxCtx.arc(cm.x, cm.y, 2.2, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.globalAlpha = 1;
+
+        for (let i = 0; i < fireflies.length; i++) {
+          const f = fireflies[i];
+          const ang = (Math.sin(f.x * turbScale * 1.4 + fxTime * 1.3) + Math.cos(f.y * turbScale * 1.4 - fxTime)) * Math.PI + Math.sin(f.seed + fxTime) * 0.8;
+          f.vx = f.vx * 0.94 + Math.cos(ang) * 0.14 * flowState.roamSpeed;
+          f.vy = f.vy * 0.94 + Math.sin(ang) * 0.14 * flowState.roamSpeed;
+          const dx = f.x - mouse.x, dy = f.y - mouse.y, d = Math.hypot(dx, dy);
+          if (d < 175 && d > 2) {
+            const p = (175 - d) / 175;
+            f.vx += (-dy / d) * p * 0.42 + (dx / d) * p * 0.12;
+            f.vy += (dx / d) * p * 0.42 + (dy / d) * p * 0.12;
+          }
+          f.x += f.vx; f.y += f.vy;
+          if (f.x < 0 || f.x > fxCanvas.width || f.y < 0 || f.y > fxCanvas.height) {
+            f.x = (f.x + fxCanvas.width) % fxCanvas.width;
+            f.y = (f.y + fxCanvas.height) % fxCanvas.height;
+            f.hist.length = 0;
+          }
+          f.hist.push({ x: f.x, y: f.y });
+          if (f.hist.length > (perfTierLow ? 4 : 7)) f.hist.shift();
+          if (f.hist.length > 1) {
+            fxCtx.beginPath();
+            fxCtx.moveTo(f.hist[0].x, f.hist[0].y);
+            for (let k = 1; k < f.hist.length; k++) fxCtx.lineTo(f.hist[k].x, f.hist[k].y);
+            fxCtx.strokeStyle = f.tone === 'crimson' ? c.crimson : c.accent;
+            fxCtx.lineWidth = 1.4;
+            fxCtx.globalAlpha = 0.52;
+            fxCtx.stroke();
+          }
+          fxCtx.fillStyle = c.ink;
+          fxCtx.globalAlpha = 0.82;
+          fxCtx.beginPath();
+          fxCtx.arc(f.x, f.y, 1.5, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.globalAlpha = 1;
+
+        for (let i = 1; i < trail.length; i++) {
+          const a = trail[i - 1], b = trail[i];
+          b.life -= 0.046;
+          if (b.life <= 0) continue;
+          const frac = i / trail.length;
+          fxCtx.beginPath();
+          fxCtx.moveTo(a.x, a.y);
+          fxCtx.lineTo(b.x, b.y);
+          fxCtx.strokeStyle = c.accent;
+          fxCtx.lineWidth = frac * b.w;
+          fxCtx.globalAlpha = b.life * 0.46;
+          fxCtx.stroke();
+        }
+        if (isDesktopFine) {
+          for (let i = glints.length - 1; i >= 0; i--) {
+            const g = glints[i];
+            g.life -= 0.036; g.rot += 0.1;
+            if (g.life <= 0) { glints.splice(i, 1); continue; }
+            fxCtx.save();
+            fxCtx.translate(g.x, g.y);
+            fxCtx.rotate(g.rot);
+            fxCtx.globalAlpha = g.life * 0.82;
+            fxCtx.fillStyle = c.accent;
+            const s = g.r * g.life;
+            fxCtx.beginPath();
+            fxCtx.moveTo(0, -s); fxCtx.lineTo(s * 0.6, 0); fxCtx.lineTo(0, s); fxCtx.lineTo(-s * 0.6, 0);
+            fxCtx.closePath();
+            fxCtx.fill();
+            fxCtx.restore();
+          }
+        }
+        fxCtx.globalAlpha = 1;
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * 0.14 + 2.5;
+          sw.life -= 0.038;
+          if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
+          fxCtx.beginPath();
+          fxCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          fxCtx.strokeStyle = sw.col;
+          fxCtx.lineWidth = 1.8 * sw.life;
+          fxCtx.globalAlpha = sw.life * 0.68;
+          fxCtx.stroke();
+        }
+        fxCtx.globalAlpha = 1;
+
+        const linkDist = mode === 'MESH' ? 130 : 86;
+        for (let i = embers.length - 1; i >= 0; i--) {
+          const p = embers[i];
+          if (p.temp) {
+            p.life -= 0.028;
+            if (p.life <= 0) { embers.splice(i, 1); continue; }
+          } else {
+            const angle = (Math.sin(p.x * turbScale + fxTime) + Math.cos(p.y * turbScale - fxTime * 0.8)) * Math.PI + Math.sin(p.seed + fxTime * 0.4) * 0.6;
+            p.vx += Math.cos(angle) * 0.056 * flowState.roamSpeed;
+            p.vy += Math.sin(angle) * 0.056 * flowState.roamSpeed;
+          }
+
+          const dx = p.x - mouse.x, dy = p.y - mouse.y;
+          const d = Math.hypot(dx, dy);
+          if ((mouse.down || mode === 'ATTRACT') && d < 280 && d > 8) {
+            const pull = (280 - d) / 280;
+            p.vx += (-dx / d) * pull * 0.62 - (dy / d) * pull * 0.8;
+            p.vy += (-dy / d) * pull * 0.62 + (dx / d) * pull * 0.8;
+          } else if (d < 180 && d > 1) {
+            const f = (180 - d) / 180;
+            if (mode === 'SWIRL') {
+              p.vx += (-dy / d) * f * 0.52 + mouse.vx * 0.014;
+              p.vy += (dx / d) * f * 0.52 + mouse.vy * 0.014;
+            } else if (mode === 'REPEL') {
+              p.vx += (dx / d) * f * 0.62;
+              p.vy += (dy / d) * f * 0.62;
+            } else {
+              p.vx += (dx / d) * f * 0.14;
+              p.vy += (dy / d) * f * 0.14;
+            }
+          }
+
+          p.vx *= 0.96; p.vy *= 0.96;
+          p.x += p.vx; p.y += p.vy;
+
+          if (!p.temp) {
+            if (p.x < -10) p.x = fxCanvas.width + 10;
+            if (p.x > fxCanvas.width + 10) p.x = -10;
+            if (p.y < -10) p.y = fxCanvas.height + 10;
+            if (p.y > fxCanvas.height + 10) p.y = -10;
+
+            if (isDesktopFine && !perfTierLow) {
+              for (let j = i - 1; j >= Math.max(0, i - 16); j--) {
+                const q = embers[j];
+                if (q.temp) continue;
+                const pd = Math.hypot(p.x - q.x, p.y - q.y);
+                if (pd < linkDist) {
+                  fxCtx.beginPath();
+                  fxCtx.moveTo(p.x, p.y);
+                  fxCtx.lineTo(q.x, q.y);
+                  fxCtx.strokeStyle = c.accent;
+                  fxCtx.lineWidth = 0.55;
+                  fxCtx.globalAlpha = (1 - pd / linkDist) * 0.2;
+                  fxCtx.stroke();
+                }
+              }
+            }
+          }
+
+          fxCtx.globalAlpha = p.temp ? p.life : 0.64;
+          fxCtx.fillStyle = p.tone === 'crimson' ? c.crimson : (p.tone === 'accent' ? c.accent : c.ink);
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.globalAlpha = 1;
+      })(performance.now());
+
+      /* Custom Cursor & Magnetic Buttons */
+      if (isDesktopFine) {
+        const dot = document.getElementById('c-dot');
+        const ring = document.getElementById('c-ring');
+        const cLabel = document.getElementById('c-label');
+        let rx = 0, ry = 0;
+        document.addEventListener('mousemove', (e) => {
+          document.body.classList.add('c-on');
+          dot.style.left = e.clientX + 'px';
+          dot.style.top = e.clientY + 'px';
+        }, { passive: true });
+        (function rLoop() {
+          requestAnimationFrame(rLoop);
+          if (document.hidden) return;
+          rx += (mouse.x - rx) * 0.16;
+          ry += (mouse.y - ry) * 0.16;
+          ring.style.left = rx + 'px';
+          ring.style.top = ry + 'px';
+        })();
+
+        document.querySelectorAll('[data-cursor]').forEach((el) => {
+          el.addEventListener('mouseenter', () => { cLabel.textContent = el.dataset.cursor; document.body.classList.add('c-badge'); });
+          el.addEventListener('mouseleave', () => { cLabel.textContent = ''; document.body.classList.remove('c-badge'); });
+        });
+        document.querySelectorAll('.magnetic').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.2}px)`;
+          });
+          btn.addEventListener('mouseleave', () => (btn.style.transform = ''));
+        });
+      }
+
+      /* 3D Tilt Cards */
+      function bindTilt(el) {
+        if (!isDesktopFine) return;
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          el.style.setProperty('--gx', (px * 100) + '%');
+          el.style.setProperty('--gy', (py * 100) + '%');
+          el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 8}deg) rotateY(${(px - 0.5) * 8}deg)`;
+        });
+        el.addEventListener('mouseleave', () => (el.style.transform = ''));
+      }
+      document.querySelectorAll('.tilt-card').forEach(bindTilt);
+
+      /* Scrub Sentence & GSAP ScrollTrigger 5-Beat Hero */
+      const scrubSent = document.getElementById('scrub-sentence');
+      if (scrubSent) {
+        scrubSent.innerHTML = scrubSent.textContent.trim().split(/\s+/).map((w) => `<span class="scrub-word">${w}</span>`).join(' ');
+      }
+
+      if (window.gsap && window.ScrollTrigger && !reducedMotion) {
+        const bezPath = document.getElementById('bezier-path');
+        if (bezPath && bezPath.getTotalLength) {
+          const bezLen = bezPath.getTotalLength();
+          bezPath.style.strokeDasharray = bezLen;
+          bezPath.style.strokeDashoffset = bezLen;
+        }
+
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 960px)', () => {
+          const heroTl = gsap.timeline({
+            scrollTrigger: { trigger: '#home', start: 'top top', end: '+=420%', pin: true, scrub: 1 }
+          });
+          heroTl
+            .to('#beat-1', { opacity: 0, y: -36, duration: 0.9 }, 0.5)
+            .fromTo('#beat-2', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9 }, 1.0)
+            .to('#pc-1', { y: -44, duration: 1.4 }, 1.0)
+            .to('#pc-2', { y: 44, duration: 1.4 }, 1.0)
+            .to('#pc-3', { y: -32, duration: 1.4 }, 1.0)
+            .to('#beat-2', { opacity: 0, y: -36, duration: 0.9 }, 2.2)
+            .fromTo('#beat-3', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.8 }, 2.7)
+            .to('#beat-3 .scrub-word', { opacity: 1, stagger: 0.08, duration: 0.6 }, 2.8)
+            .to(bezPath, { strokeDashoffset: 0, duration: 1.2 }, 2.8)
+            .to('#beat-3', { opacity: 0, y: -36, duration: 0.9 }, 4.2)
+            .fromTo('#beat-4', { opacity: 0 }, { opacity: 1, duration: 0.7 }, 4.6)
+            .fromTo('#shear-top', { xPercent: 16 }, { xPercent: -22, duration: 1.5 }, 4.6)
+            .fromTo('#shear-bot', { xPercent: -22 }, { xPercent: 16, duration: 1.5 }, 4.6)
+            .to('#beat-4', { opacity: 0, duration: 0.7 }, 5.8)
+            .fromTo('#beat-5', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.9 }, 6.2)
+            .fromTo('#clash-l', { x: -80 }, { x: 0, duration: 0.9 }, 6.2)
+            .fromTo('#clash-r', { x: 80 }, { x: 0, duration: 0.9 }, 6.2);
+        });
+
+        ['home', 'showcase', 'features', 'download', 'faq'].forEach((id) => {
+          ScrollTrigger.create({
+            trigger: '#' + id, start: 'top 45%', end: 'bottom 45%',
+            onToggle: (self) => {
+              if (!self.isActive) return;
+              document.querySelectorAll('.rail-dot').forEach((d) => d.classList.toggle('active', d.dataset.sec === id));
+              document.querySelectorAll('.nav-links a[href^="#"]').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+            }
+          });
+        });
+      }
+
+      /* Ask AI Modal Controls */
+      const backdrop = document.getElementById('backdrop');
+      const aiModal = document.getElementById('ai-modal');
+
+      function openAiModal() {
+        setOptionsOpen(false);
+        backdrop.classList.add('open');
+        aiModal.classList.add('open');
+        setScrollLock(true);
+      }
+      function closeAll() {
+        backdrop.classList.remove('open');
+        aiModal.classList.remove('open');
+        setOptionsOpen(false);
+        setScrollLock(false);
+      }
+
+      document.getElementById('opt-ai-btn').addEventListener('click', openAiModal);
+      const aiText = document.getElementById('ai-text');
+      const aiGpt = document.getElementById('ai-gpt');
+      function syncAi() { aiGpt.href = `https://chatgpt.com/?q=${encodeURIComponent(aiText.value.trim())}`; }
+      syncAi();
+      aiText.addEventListener('input', syncAi);
+      document.querySelectorAll('.ai-q').forEach((b) => b.addEventListener('click', () => { aiText.value = b.dataset.q; syncAi(); }));
+      document.getElementById('ai-copy').addEventListener('click', () => copyText(aiText.value, 'Prompt copied ✓'));
+
+      backdrop.addEventListener('click', closeAll);
+      document.getElementById('ai-close').addEventListener('click', closeAll);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
+      /* Interactive 3D Android Phone Showcase & Source Switcher */
+      const chassis = document.getElementById('phone-chassis');
+      if (chassis && isDesktopFine) {
+        chassis.addEventListener('mousemove', (e) => {
+          const rect = chassis.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          chassis.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+        });
+        chassis.addEventListener('mouseleave', () => { chassis.style.transform = ''; });
+      }
+
+      const tabData = {
+        song: {
+          title: 'AI-Verified Studio Audio & One-Tap Source Switching',
+          desc: 'AMBIO automatically resolves the true studio release using title-only Google + open-source AI matching, keeping covers, slowed/reverb edits, and bootlegs out of your queue.',
+          bullets: [
+            '<strong>Audio Sources right below Lyrics Provider</strong> — inspect or switch between InnerTube, NewPipe, Piped, and Invidious in one tap.',
+            '<strong>Canonical Track Locking</strong> — stream retries stay locked to the exact track ID without silent cover swaps.',
+            '<strong>Per-Track Memory</strong> — manually chosen sources persist automatically across replays.'
+          ]
+        },
+        video: {
+          title: 'Butter-Smooth Video HUD with Zero Black Screens',
+          desc: 'Switch seamlessly from Song to Video mode with hardware-accelerated H.264 playback, a lifecycle-safe TextureView surface, and a locked HUD that never shifts.',
+          bullets: [
+            '<strong>Direct Video Sources Picker</strong> — browse catalog-matched official music videos right from the Video HUD top bar.',
+            '<strong>FIT / Speed / 1080p Controls</strong> — toggle aspect ratio, playback speed, and resolution without interrupting playback.',
+            '<strong>Instant Track Skip Cancellation</strong> — stale video lookups cancel immediately when you skip tracks.'
+          ]
+        },
+        watch: {
+          title: 'Watch Together · Under Construction',
+          desc: 'Host or join listening rooms with friends in real time. Playback, seeks, and reactions stay locked in sync without requiring a Google login.',
+          bullets: [
+            '<strong>Live Millisecond Sync</strong> — everyone hears the same beat at the exact same timestamp.',
+            '<strong>Live Reaction Pulses</strong> — react with emoji bursts right inside the room.',
+            '<strong>Zero Account Walls</strong> — share a room code and start listening immediately.'
+          ]
+        },
+        report: {
+          title: 'Shake-to-Report & Direct Developer Replies',
+          desc: 'Spot a glitch anywhere in AMBIO? Shake your phone like Instagram to send a report straight to the developer inbox—and get notified inside the app when it is fixed.',
+          bullets: [
+            '<strong>Auto-Attached Diagnostics</strong> — app version, device model, and active screen attach automatically.',
+            '<strong>Direct "Bug Fixed" Replies</strong> — developer responses pop up cleanly inside AMBIO.',
+            '<strong>100% Privacy-Safe</strong> — uses an anonymous local clientId with zero Firebase or tracking.'
+          ]
+        }
+      };
+
+      const tabPills = document.querySelectorAll('.tab-pill');
+      const phoneViews = {
+        song: document.getElementById('view-song'),
+        video: document.getElementById('view-video'),
+        watch: document.getElementById('view-watch'),
+        report: document.getElementById('view-report')
+      };
+      const phoneSheet = document.getElementById('phone-sheet');
+
+      function activateTab(key) {
+        if (phoneSheet) phoneSheet.classList.remove('open');
+        tabPills.forEach((btn) => {
+          const active = btn.dataset.tab === key;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        Object.keys(phoneViews).forEach((k) => {
+          if (phoneViews[k]) phoneViews[k].classList.toggle('active', k === key);
+        });
+        const data = tabData[key];
+        if (data) {
+          document.getElementById('copy-title').textContent = data.title;
+          document.getElementById('copy-desc').textContent = data.desc;
+          document.getElementById('copy-bullets').innerHTML = data.bullets
+            .map((b) => `<li><span class="bullet-dot">✓</span><span>${b}</span></li>`)
+            .join('');
+        }
+      }
+
+      tabPills.forEach((btn) => btn.addEventListener('click', () => { haptic(8); activateTab(btn.dataset.tab); }));
+      document.querySelectorAll('[data-switch]').forEach((btn) => {
+        btn.addEventListener('click', () => { haptic(8); activateTab(btn.dataset.switch); });
+      });
+
+      /* Simulated Playback & Scrubber */
+      let isPlaying = true, songSec = 76, videoSec = 94;
+      const scrubSong = document.getElementById('scrubber-song');
+      const scrubVideo = document.getElementById('scrubber-video');
+      const timeSong = document.getElementById('time-song');
+      const timeVideo = document.getElementById('time-video');
+      const waveform = document.getElementById('waveform');
+
+      function fmtTime(s) {
+        const m = Math.floor(s / 60), r = s % 60;
+        return `${m}:${r < 10 ? '0' : ''}${r}`;
+      }
+
+      document.querySelectorAll('.toggle-play').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          document.querySelectorAll('.ic-pause').forEach((el) => (el.style.display = isPlaying ? 'block' : 'none'));
+          document.querySelectorAll('.ic-play').forEach((el) => (el.style.display = isPlaying ? 'none' : 'block'));
+          if (waveform) waveform.classList.toggle('paused', !isPlaying);
+        });
+      });
+
+      setInterval(() => {
+        if (!isPlaying) return;
+        songSec = songSec >= 248 ? 0 : songSec + 1;
+        videoSec = videoSec >= 290 ? 0 : videoSec + 1;
+        if (scrubSong) scrubSong.value = songSec;
+        if (scrubVideo) scrubVideo.value = videoSec;
+        if (timeSong) timeSong.textContent = fmtTime(songSec);
+        if (timeVideo) timeVideo.textContent = fmtTime(videoSec);
+      }, 1000);
+
+      if (scrubSong) scrubSong.addEventListener('input', (e) => { songSec = parseInt(e.target.value, 10) || 0; timeSong.textContent = fmtTime(songSec); });
+      if (scrubVideo) scrubVideo.addEventListener('input', (e) => { videoSec = parseInt(e.target.value, 10) || 0; timeVideo.textContent = fmtTime(videoSec); });
+
+      document.querySelectorAll('.prev-track').forEach((b) => b.addEventListener('click', () => {
+        songSec = 0; videoSec = 0;
+        if (scrubSong) scrubSong.value = 0;
+        if (scrubVideo) scrubVideo.value = 0;
+        if (timeSong) timeSong.textContent = '0:00';
+        if (timeVideo) timeVideo.textContent = '0:00';
+      }));
+      document.querySelectorAll('.next-track').forEach((b) => b.addEventListener('click', () => showToast('Switched to next catalog-matched track')));
+
+      /* Video HUD Controls */
+      const fits = ['FIT', 'FILL', 'ZOOM'], speeds = ['1.0x', '1.25x', '1.5x', '0.75x'], quals = ['1080p', '720p', '480p'];
+      let fi = 0, si = 0, qi = 0;
+      const hudFit = document.getElementById('hud-fit');
+      const hudSpeed = document.getElementById('hud-speed');
+      const hudQual = document.getElementById('hud-qual');
+      if (hudFit) hudFit.addEventListener('click', (e) => { fi = (fi + 1) % fits.length; e.target.textContent = fits[fi]; });
+      if (hudSpeed) hudSpeed.addEventListener('click', (e) => { si = (si + 1) % speeds.length; e.target.textContent = speeds[si]; });
+      if (hudQual) hudQual.addEventListener('click', (e) => { qi = (qi + 1) % quals.length; e.target.textContent = quals[qi]; });
+
+      document.querySelectorAll('.react-btn').forEach((b) => b.addEventListener('click', () => showToast(`Sent ${b.dataset.react} to Watch Together room`)));
+      const btnDemoBug = document.getElementById('btn-send-demo-bug');
+      if (btnDemoBug) btnDemoBug.addEventListener('click', () => showToast('Bug report sent to AMBIO Master Control Inbox'));
+      const btnLyrics = document.getElementById('btn-lyrics');
+      if (btnLyrics) btnLyrics.addEventListener('click', () => showToast('Synced lyrics active via LRCLIB'));
+
+      /* In-Phone Audio & Video Source Switcher Sheet */
+      const audioSources = [
+        { name: 'Jhol (Official Studio Audio)', sub: 'Catalog matched Original · 99%', tag: 'AI Pick' },
+        { name: 'Jhol — Maanu & Annural Khalid', sub: 'InnerTube ATV · 256kbps Opus', tag: 'InnerTube' },
+        { name: 'Jhol (High Bitrate Mirror)', sub: 'NewPipeExtractor Stream', tag: 'NewPipe' },
+        { name: 'Jhol — Official Audio', sub: 'Piped Public Server Pool', tag: 'Piped' }
+      ];
+      const videoSources = [
+        { name: 'Superman (Official Music Video)', sub: 'Catalog matched Original · 1080p', tag: 'AI Pick' },
+        { name: 'Eminem — Superman (HD Remaster)', sub: 'InnerTube OMV · H.264 60fps', tag: 'InnerTube' },
+        { name: 'Superman (Official Video Mirror)', sub: 'Piped / Invidious Failover', tag: 'Piped' }
+      ];
+
+      function openSourceSheet(kind) {
+        const items = kind === 'audio' ? audioSources : videoSources;
+        document.getElementById('sheet-heading').textContent = kind === 'audio' ? 'Audio Sources' : 'Video Sources';
+        const list = document.getElementById('sheet-list');
+        list.innerHTML = '';
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.className = 'sheet-item';
+          btn.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;">
+              <span style="font-size:0.76rem;font-weight:700;">${item.name}</span>
+              <span class="f-mono" style="font-size:0.62rem;padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);">${item.tag}</span>
+            </div>
+            <div class="f-mono" style="font-size:0.64rem;color:var(--muted);">${item.sub}</div>
+          `;
+          btn.addEventListener('click', () => {
+            if (kind === 'audio') document.getElementById('lbl-audio-source').textContent = `${item.tag} · Locked ›`;
+            else document.getElementById('lbl-video-source').textContent = `${item.tag} · Locked`;
+            phoneSheet.classList.remove('open');
+            showToast(`Locked ${kind} source: ${item.tag}`);
+          });
+          list.appendChild(btn);
+        });
+        phoneSheet.classList.add('open');
+      }
+
+      const btnAudioSrc = document.getElementById('btn-audio-sources');
+      const btnVideoSrc = document.getElementById('btn-video-sources');
+      const btnSheetClose = document.getElementById('sheet-close');
+      if (btnAudioSrc) btnAudioSrc.addEventListener('click', () => openSourceSheet('audio'));
+      if (btnVideoSrc) btnVideoSrc.addEventListener('click', () => openSourceSheet('video'));
+      if (btnSheetClose) btnSheetClose.addEventListener('click', () => phoneSheet.classList.remove('open'));
+
+      /* FAQ Accordion */
+      document.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      /* SHA-256 Checksum Copy */
+      let shaText = '';
+      const copyShaBtn = document.getElementById('copy-sha');
+      if (copyShaBtn) {
+        copyShaBtn.addEventListener('click', () => {
+          const val = shaText || document.getElementById('sha-value').textContent.trim();
+          copyText(val, 'SHA-256 checksum copied ✓');
+        });
+      }
+
+      /* Live GitHub Releases API Sync */
+      fetch('https://api.github.com/repos/amsoulness/AMBIO/releases?per_page=10', { headers: { Accept: 'application/vnd.github+json' } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rel) => {
+          if (!Array.isArray(rel)) return;
+          rel = rel.find((item) => Array.isArray(item.assets) && item.assets.some((asset) => asset.name && asset.name.toLowerCase().endsWith('.apk'))) || rel[0];
+          if (!rel) return;
+          const tag = rel.tag_name || 'v0.1.0-test.19.5';
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const apk = assets.find((a) => a.name && a.name.toLowerCase().endsWith('.apk'));
+          const totalDownloads = assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+
+          document.getElementById('hero-eyebrow').textContent = `OFFICIAL ${tag} • 100% FOSS • ANDROID`;
+          document.getElementById('stat-ver').textContent = `${tag} Official`;
+          document.getElementById('github-rel-link').href = rel.html_url || 'https://github.com/amsoulness/AMBIO/releases';
+
+          if (rel.published_at) {
+            document.getElementById('stat-date').textContent = new Date(rel.published_at).toLocaleDateString('en-US', {
+              month: 'short', day: 'numeric', year: 'numeric'
+            });
+          }
+          if (totalDownloads > 0) {
+            document.getElementById('stat-downloads').textContent = totalDownloads.toLocaleString();
+          }
+          if (apk) {
+            const mb = (apk.size / (1024 * 1024)).toFixed(1);
+            document.getElementById('stat-size').textContent = `${mb} MB`;
+            document.getElementById('dl-filename').textContent = apk.name;
+            document.getElementById('main-apk-btn').href = apk.browser_download_url;
+            document.getElementById('main-apk-label').textContent = `Download APK (${mb} MB) ↓`;
+            document.getElementById('hero-dl-btn').href = apk.browser_download_url;
+            document.getElementById('hero-dl-label').textContent = `Download AMBIO ${tag} ↓`;
+          }
+          if (typeof rel.body === 'string') {
+            const m = rel.body.match(/\b[a-fA-F0-9]{64}\b/);
+            if (m) {
+              shaText = m[0].toLowerCase();
+              document.getElementById('sha-value').textContent = shaText;
+            }
+          }
+        }).catch(() => {});
+    });
+  </script>
+</body>
+</html>

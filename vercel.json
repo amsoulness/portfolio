@@ -110,6 +110,10 @@
   "redirects": [],
   "rewrites": [
     {
+      "source": "/ambio",
+      "destination": "/ambio.html"
+    },
+    {
       "source": "/session/plugins",
       "destination": "/session/plugins.html"
     },
