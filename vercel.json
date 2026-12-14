@@ -53,6 +53,24 @@
       ]
     },
     {
+      "source": "/session",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/session.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/index.html",
       "headers": [
         {
@@ -112,6 +130,10 @@
     {
       "source": "/ambio",
       "destination": "/ambio.html"
+    },
+    {
+      "source": "/session",
+      "destination": "/session.html"
     },
     {
       "source": "/session/plugins",
