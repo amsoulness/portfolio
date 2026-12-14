@@ -1837,6 +1837,10 @@
   // This block only drives presentation; authentication remains server-side below.
   const auraEl = document.getElementById('mouse-aura');
   const tapLayer = document.getElementById('tap-glow-layer');
+  const lockSection = document.getElementById('lock-screen');
+  const cipherCore = document.getElementById('cipher-core-badge');
+  const cipherStream = document.getElementById('cipher-stream-readout');
+  const cipherGlyphs = '0123456789ABCDEF░▒▓█';
   let targetX = window.innerWidth * 0.5;
   let targetY = window.innerHeight * 0.25;
   let curX = targetX;
@@ -1872,6 +1876,24 @@
       spark.addEventListener('animationend', () => spark.remove(), { once: true });
     }
   }
+
+  function scrambleLockCipher() {
+    if (!lockSection || lockSection.hidden || document.hidden) return;
+    if (cipherCore) {
+      const glyphs = Array.from({ length: 4 }, () => cipherGlyphs[Math.floor(Math.random() * cipherGlyphs.length)]);
+      cipherCore.textContent = `VAULT // ${glyphs.join('')}`;
+    }
+    if (cipherStream) {
+      const hex = '0123456789ABCDEF';
+      const a = hex[Math.floor(Math.random() * hex.length)];
+      const b = hex[Math.floor(Math.random() * hex.length)];
+      const c = cipherGlyphs[Math.floor(Math.random() * cipherGlyphs.length)];
+      const d = cipherGlyphs[Math.floor(Math.random() * cipherGlyphs.length)];
+      cipherStream.textContent = `0x${a}${b}·${c}${d}`;
+    }
+  }
+  scrambleLockCipher();
+  window.setInterval(scrambleLockCipher, 280);
 
   const canvas = document.getElementById('session-particle-canvas');
   const ctx = canvas?.getContext('2d', { alpha: true });
