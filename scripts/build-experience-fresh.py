@@ -9,8 +9,8 @@ d=BeautifulSoup(raw,'html.parser');data=json.loads(Path('docs/experience/home-co
 def text(sel,value):d.select_one(sel).clear();d.select_one(sel).append(value)
 def html(sel,value):d.select_one(sel).clear();d.select_one(sel).append(BeautifulSoup(value,'html.parser'))
 def link(url,label):return '<a href="'+e(url)+'" target="_top">'+e(label)+'</a>'
-hero='I’m Emmanuel, a BCA student who builds web projects and edits videos. This is where I share what I’m learning, the things I make, and a few tools I wanted for myself.'
-text('title','AMSOULNESS | Emmanuel Cherian');d.select_one('meta[name="description"]')['content']=hero
+hero='AMSOULNESS / ASLNS builds AMBIO, an Android music app, a WhatsApp automation bot, and creative web projects. Explore selected work, tools, and the creator profile.'
+text('title','AMSOULNESS / ASLNS — Projects & Creative Work');d.select_one('meta[name="description"]')['content']=hero
 text('.brand-tx b','ASLNS');text('.brand-tx i','AMSOULNESS / ASLNS')
 html('.h-hero','<span class="mask-line"><span>Emmanuel</span></span><span class="mask-line"><span>Cherian.</span></span>');text('.hero-sub',hero)
 text('.eyebrow','✦ DEVELOPER × CREATIVE EDITOR');text('.hero-side span','ASLNS');text('.word-fb','ASLNS');text('.peek-cap b','ASLNS');text('.peek-cap i','AMSOULNESS / ASLNS')
@@ -38,14 +38,14 @@ text('.foot-brand p','Open to conversations about software development, creative
 for ul,items in zip(d.select('.foot-grid ul'),[[('/#gate','Projects'),('/#pathways','Cinematic Edits'),('/#lessons','Skills'),('/#eternity','Experience')],[('/tools','TOOLS LAB'),('/session','SESSION'),('/session/deploy','Deploy'),('/session/plugins','Plugins'),('/our-space','OUR LITTLE SPACE ♥')],[(data['EMAIL'],'SEND AN EMAIL'),(data['GITHUB'],'GITHUB'),(data['LINKEDIN'],'LINKEDIN'),(data['INSTAGRAM'],'INSTAGRAM @FT.ASLNS')]]):
  ul.clear()
  for u,t in items:ul.append(BeautifulSoup('<li>'+link(u,t)+'</li>','html.parser'))
-text('.foot-base','© 2026 AMSOULNESS / ASLNS — EMMANUEL CHERIAN · BUILT WITH CURIOSITY & CREATIVITY ✳')
+text('.foot-base','© 2026 AMSOULNESS / ASLNS · BUILT WITH CURIOSITY & CREATIVITY ✳')
 for el in d.select('.jp'):
  if re.search('[\u3040-\u30ff\u3400-\u9fff]',el.get_text()):el.string='ASLNS'
 for icon in d.select('link[rel="icon"]'):icon.decompose()
 d.head.append(BeautifulSoup('<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="custom-fonts.css"><link rel="stylesheet" href="customization.css">','html.parser'))
-d.head.append(BeautifulSoup('<link rel="canonical" href="https://www.aslns.online/"><meta property="og:title" content="AMSOULNESS | Emmanuel Cherian"><meta property="og:description" content="'+e(hero)+'"><meta property="og:type" content="website"><meta property="og:url" content="https://www.aslns.online/">','html.parser'))
+d.head.append(BeautifulSoup('<link rel="canonical" href="https://www.aslns.online/"><meta property="og:title" content="AMSOULNESS / ASLNS — Projects & Creative Work"><meta property="og:description" content="'+e(hero)+'"><meta property="og:type" content="website"><meta property="og:url" content="https://www.aslns.online/">','html.parser'))
 out=str(d).replace('ASLNS','ASLNS').replace('ASLNS','AMSOULNESS')
-out=re.sub(r"const names = \[.*?\];", "const names = ['Emmanuel Cherian', 'Projects', 'Cinematic Edits', 'Skills', 'Experience', 'Contact'];",out)
+out=re.sub(r"const names = \[.*?\];", "const names = ['AMSOULNESS / ASLNS', 'Projects', 'Cinematic Edits', 'Skills', 'Experience', 'Contact'];",out)
 out=out.replace("SECS.indexOf(document.querySelector(l.getAttribute('href')))","SECS.indexOf(l.hash && l.getAttribute('href').startsWith('#') ? document.getElementById(l.hash.slice(1)) : null)")
 out=out.replace("LOW ? 1.4 : 1.8","LOW ? 1.5 : 2")
 out=out.replace("queue();\n  window.__experience","queue();\n  setTimeout(() => { const target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView({behavior:'instant'}); }, 400);\n  window.__experience")

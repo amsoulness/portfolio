@@ -16,8 +16,8 @@ export default function PrivatePage({ theme, smoothMode }: { theme: SiteTheme; s
     document.title = 'Our Space | AMSOULNESS / ASLNS'
     document.querySelector('meta[name="description"]')?.setAttribute('content', 'A secured page.')
     return () => {
-      document.title = 'Emmanuel Cherian | AMSOULNESS / ASLNS'
-      document.querySelector('meta[name="description"]')?.setAttribute('content', 'The portfolio and creative lab of Emmanuel Cherian: software projects, cinematic edits, and free browser-based tools from AMSOULNESS / ASLNS.')
+      document.title = 'AMSOULNESS / ASLNS'
+      document.querySelector('meta[name="description"]')?.setAttribute('content', 'AMSOULNESS / ASLNS builds AMBIO, an Android music app, a WhatsApp automation bot, and creative web projects. Explore selected work, tools, and the creator profile.')
     }
   }, [])
 

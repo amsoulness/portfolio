@@ -12,16 +12,16 @@ def link(url,label):return f'<a href="{esc(url)}" target="_top" data-cursor>{esc
 copy=Path('docs/experience/home-copy-verbatim.txt').read_text(encoding='utf-8')
 hero=re.search(r'<p className="hero-description">(.*?)</p>',copy).group(1)
 about=[BeautifulSoup(x,'html.parser').get_text() for x in re.findall(r'<Reveal[^>]*><p>(.*?)</p>',copy)]
-txt('title','AMSOULNESS | Emmanuel Cherian');soup.select_one('meta[name="description"]')['content']=hero
+txt('title','AMSOULNESS / ASLNS — Projects & Creative Work');soup.select_one('meta[name="description"]')['content']=hero
 soup.select_one('link[rel="icon"]')['href']='assets/favicon.svg';shutil.copyfile('public/favicon.svg','public/experience/assets/favicon.svg')
-for name,content in [('og:title','AMSOULNESS | Emmanuel Cherian'),('og:description',hero),('og:type','website'),('og:url','https://aslns.online/'),('og:image','https://aslns.online/experience/assets/game-of-thrones-art.jpg')]:
+for name,content in [('og:title','AMSOULNESS / ASLNS — Projects & Creative Work'),('og:description',hero),('og:type','website'),('og:url','https://aslns.online/'),('og:image','https://aslns.online/experience/assets/game-of-thrones-art.jpg')]:
  el=soup.new_tag('meta',attrs={'property':name,'content':content});soup.head.append(el)
 soup.head.append(soup.new_tag('link',attrs={'rel':'canonical','href':'https://aslns.online/'}))
-txt('.brand-tx b','ASLNS');txt('.brand-tx i','AMSOULNESS / ASLNS');txt('.pre-jp','ASLNS');txt('.pre-meta span','EMMANUEL CHERIAN')
+txt('.brand-tx b','ASLNS');txt('.brand-tx i','AMSOULNESS / ASLNS');txt('.pre-jp','ASLNS');txt('.pre-meta span','AMSOULNESS / ASLNS')
 labels=['Projects','Cinematic Edits','Skills','Experience']
 for a,label in zip(soup.select('.nav-link'),labels):
  a.select_one('span').string=label;a.select_one('.alt').string=label
-put('.h-hero','<span class="mask-line"><span>Emmanuel</span></span><span class="mask-line"><span>Cherian.</span></span>')
+put('.h-hero','<span class="mask-line"><span>AMSOULNESS</span></span><span class="mask-line"><span>/ ASLNS.</span></span>')
 txt('.hero-top .eyebrow','✦ DEVELOPER × CREATIVE EDITOR');txt('.hero-sub',hero);txt('.hero-cue>span','SCROLL TO EXPLORE ↓')
 for chip,label,desc in zip(soup.select('.chip'),labels,['Things I’ve worked on.','Movie, web-series and anime edits with deliberate pacing, sound design, transitions and cinematic visual effects.','Technical × creative.','Learning by doing.']):chip.select_one('b').string=label;chip.select_one('p').string=desc
 txt('.peek-cap b','ASLNS');txt('.peek-cap i','AMSOULNESS / ASLNS');soup.select_one('.peek')['aria-label']='AMSOULNESS / ASLNS';txt('.word-fb','ASLNS');txt('.hero-side span','ASLNS')
@@ -55,7 +55,7 @@ txt('.foot-brand p',"Open to conversations about software development, creative 
 for ul,items in zip(soup.select('.foot-grid ul'),[[('#gate','Projects'),('#pathways','Cinematic Edits'),('#lessons','Skills'),('#eternity','Experience')],[('/tools','TOOLS LAB'),('/session','SESSION'),('/session/deploy','Deploy bot ↗'),('/session/plugins','Plugins ↗'),('/our-space','OUR LITTLE SPACE ♥')],[(d['EMAIL'],'SEND AN EMAIL'),(d['GITHUB'],'GITHUB'),(d['LINKEDIN'],'LINKEDIN'),(d['INSTAGRAM'],'INSTAGRAM @FT.ASLNS')]]):
  ul.clear()
  for u,t in items:ul.append(BeautifulSoup('<li>'+ (link(u,t) if not u.startswith('#') else f'<a href="{u}" data-cursor>{t}</a>')+'</li>','html.parser'))
-put('.foot-base','<span>© 2026 AMSOULNESS / ASLNS — EMMANUEL CHERIAN · BUILT WITH CURIOSITY & CREATIVITY ✳</span>')
+put('.foot-base','<span>© 2026 AMSOULNESS / ASLNS · BUILT WITH CURIOSITY & CREATIVITY ✳</span>')
 append('.foot-brand','<h2 class="display">Let\'s create<br>something bold.</h2><p class="body">USEFUL TOOLS. NO EXTRA FUSS.</p><p class="body">I put five handy tools here: update a WhatsApp photo, work with images, make QR codes, try out colors, and generate passwords. Open one and give it a go.</p>')
 for el in soup.select('.jp'):
  if re.search('[\u3040-\u30ff\u3400-\u9fff]',el.get_text()):el.clear()
@@ -64,6 +64,6 @@ style=soup.new_tag('style');style.string='.aslns-picks{display:grid;grid-templat
 out=str(soup).replace("const word = 'ASLNS'","const word = 'ASLNS'")
 # No source shaders/rig changed; only brand token in comments/text too.
 out=out.replace('ASLNS','ASLNS').replace('ASLNS','AMSOULNESS')
-out=out.replace("const names = ['The Hidden Gate','The Sanmon','Still Gardens','Sacred Craft','Afterlight','Colophon'];","const names = ['Emmanuel Cherian','Projects','Cinematic Edits','Skills','Experience','Contact'];")
+out=out.replace("const names = ['The Hidden Gate','The Sanmon','Still Gardens','Sacred Craft','Afterlight','Colophon'];","const names = ['AMSOULNESS / ASLNS','Projects','Cinematic Edits','Skills','Experience','Contact'];")
 p.write_text(out,encoding='utf-8')
 

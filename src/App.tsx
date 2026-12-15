@@ -4,7 +4,7 @@ import ExperiencePages from './ExperiencePages'
 const LegacyApp=lazy(()=>import('./PrivateEntry'))
 const publicPaths=['/tools','/tools/whatsapp','/tools/image','/tools/qr','/tools/color','/tools/password','/session','/session/deploy','/session/plugins','/session/deploy/render','/session/deploy/koyeb','/session/deploy/heroku']
 const pageTitles:Record<string,string>={
- '/':'Emmanuel Cherian | AMSOULNESS / ASLNS',
+ '/':'AMSOULNESS / ASLNS',
  '/tools':'Tools | AMSOULNESS / ASLNS',
  '/tools/whatsapp':'WhatsApp Profile Updater | AMSOULNESS / ASLNS',
  '/tools/image':'Image Studio | AMSOULNESS / ASLNS',
