@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0c10" />
+    <meta name="description" content="Support Amsoulness / ASLNS with a shake through secure Razorpay Checkout." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Buy Me a Shake — Amsoulness / ASLNS" />
+    <meta property="og:description" content="Support Amsoulness / ASLNS with a shake through secure Razorpay Checkout." />
+    <title>Buy Me a Shake — Amsoulness / ASLNS</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://checkout.razorpay.com" crossorigin />
+    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0c10;
+        --surface: #13151b;
+        --surface-2: #191c24;
+        --border: rgba(143, 175, 152, .24);
+        --border-strong: rgba(214, 178, 110, .45);
+        --sage: #8faf98;
+        --sage-dim: rgba(143, 175, 152, .14);
+        --gold: #d6b26e;
+        --gold-dim: rgba(214, 178, 110, .14);
+        --cream: #f4f1ea;
+        --muted: #a5a9b3;
+        --danger: #ef9999;
+        --radius: 20px;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 25px 18px 60px;
+        color: var(--cream);
+        background: radial-gradient(900px 420px at 48% -12%, rgba(143,175,152,.16), transparent 67%), radial-gradient(600px 340px at 100% 12%, rgba(214,178,110,.09), transparent 62%), var(--bg);
+        line-height: 1.55;
+      }
+      body::before { position:fixed; z-index:0; inset:12% auto auto -12%; width:min(48vw,560px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(143,175,152,.075),transparent 68%); content:""; pointer-events:none; animation:ambient-drift 24s ease-in-out infinite alternate; }
+      button, input, textarea { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; }
+      .wrap { position:relative; z-index:1; width: min(100%, 960px); margin: 0 auto; }
+      .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding: 0 0 18px; border-bottom:1px solid var(--border); margin-bottom:30px; }
+      .brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; font-size:.84rem; font-weight:750; letter-spacing:.1em; }
+      .brand-dot { width:10px; height:10px; flex:0 0 10px; border-radius:50%; background:var(--sage); box-shadow:0 0 16px rgba(143,175,152,.7); }
+      .back-link { color:var(--muted); text-decoration:none; font-size:.9rem; }
+      .back-link:hover { color:var(--gold); }
+      .hero { text-align:center; margin:0 0 28px; }
+      .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; margin-bottom:12px; border:1px solid var(--border); border-radius:999px; background:var(--sage-dim); color:var(--sage); font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+      h1 { margin:0 0 8px; font-size:clamp(2rem,5.6vw,3.15rem); line-height:1.08; letter-spacing:-.045em; }
+      .hero p { max-width:580px; margin:0 auto; color:var(--muted); font-size:1rem; }
+      .grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(285px,.88fr); gap:18px; align-items:start; }
+      .card { min-width:0; padding:clamp(18px,3vw,25px); border:1px solid var(--border); border-radius:var(--radius); background:linear-gradient(155deg,rgba(25,28,36,.96),rgba(19,21,27,.96)); box-shadow:0 20px 60px rgba(0,0,0,.28); }
+      .card-kicker { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; color:var(--gold); font-size:.74rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+      .amount-badge { padding:5px 10px; border:1px solid var(--border-strong); border-radius:999px; color:var(--cream); letter-spacing:0; font-size:.9rem; }
+      .presets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin-bottom:17px; }
+      .preset-btn { min-width:0; border:1px solid var(--border); border-radius:13px; padding:12px 8px; background:var(--surface-2); color:var(--cream); cursor:pointer; transition:border-color .18s,background .18s,transform .18s; }
+      .preset-btn:hover { border-color:var(--sage); transform:translateY(-1px); }
+      .preset-btn.active { border-color:var(--gold); background:var(--gold-dim); }
+      .preset-shakes { display:block; color:var(--muted); font-size:.75rem; }
+      .preset-price { display:block; margin-top:2px; font-size:1.02rem; font-weight:750; }
+      .field { margin-bottom:14px; }
+      label { display:block; margin-bottom:6px; color:var(--muted); font-size:.82rem; }
+      input, textarea { width:100%; min-width:0; border:1px solid var(--border); border-radius:12px; padding:11px 13px; background:#0c0c10; color:var(--cream); outline:none; }
+      input:focus, textarea:focus { border-color:var(--sage); box-shadow:0 0 0 3px rgba(143,175,152,.1); }
+      input[type="number"] { appearance:textfield; }
+      input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { appearance:none; margin:0; }
+      textarea { min-height:76px; resize:vertical; }
+      .primary-btn, .secondary-btn, .copy-btn { display:inline-flex; min-height:46px; justify-content:center; align-items:center; gap:8px; border-radius:12px; padding:11px 15px; text-decoration:none; font-weight:750; cursor:pointer; transition:transform .18s,filter .18s,border-color .18s; }
+      .primary-btn { width:100%; border:1px solid var(--sage); background:linear-gradient(110deg,#8faf98,#b5c9ad); color:#111510; }
+      .secondary-btn, .copy-btn { border:1px solid var(--border-strong); background:var(--surface-2); color:var(--cream); }
+      .primary-btn:hover, .secondary-btn:hover, .copy-btn:hover { transform:translateY(-1px); filter:brightness(1.07); }
+      button:disabled { opacity:.58; cursor:wait; transform:none; }
+      .fineprint { margin:10px 0 0; color:var(--muted); font-size:.78rem; }
+      .summary-card { position:sticky; top:18px; }
+      .summary-total { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:4px 0 14px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+      .summary-total span:first-child { color:var(--muted); font-size:.9rem; }
+      .summary-total strong { color:var(--cream); font-size:1.9rem; letter-spacing:-.04em; }
+      .receipt-row { display:flex; justify-content:space-between; gap:14px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.055); font-size:.85rem; }
+      .receipt-row span:first-child { color:var(--muted); }
+      .receipt-row span:last-child { text-align:right; overflow-wrap:anywhere; }
+      .receipt-row:last-of-type { border-bottom:0; }
+      .secure-note { margin:16px 0 0; padding:12px; border:1px solid var(--border); border-radius:12px; color:var(--muted); font-size:.78rem; }
+      .status-feedback { min-height:1.3em; margin:12px 0 0; color:var(--sage); font-size:.84rem; }
+      .status-feedback.error { color:var(--danger); }
+      .state-box { margin-top:16px; border:1px solid var(--border); border-radius:14px; padding:15px; background:var(--surface); }
+      .state-box[hidden] { display:none; }
+      .state-box.verified { border-color:rgba(143,175,152,.62); background:rgba(143,175,152,.09); }
+      .state-box.cancelled { border-color:rgba(239,153,153,.46); }
+      .state-badge { display:inline-block; margin-bottom:7px; padding:4px 8px; border-radius:99px; background:var(--sage-dim); color:var(--sage); font-size:.7rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+      .state-box h2 { margin:0 0 4px; font-size:1.08rem; }
+      .state-box p { margin:0; color:var(--muted); font-size:.87rem; }
+      .payment-id { margin-top:9px!important; font-size:.76rem!important; overflow-wrap:anywhere; }
+      .thankyou-media { margin-top:12px; }
+      .thankyou-media img { display:block; width:100%; max-width:1600px; height:auto; margin:auto; border:1px solid var(--border); border-radius:12px; }
+      .thankyou-media video, .thankyou-media audio { display:block; width:100%; margin-top:7px; border-radius:12px; }
+      .support-note { margin-top:20px; color:var(--muted); text-align:center; font-size:.8rem; }
+      .support-note a { color:var(--sage); }
+      @media (max-width:760px) {
+        body { padding:17px 14px 42px; }
+        .topbar { margin-bottom:23px; }
+        .grid { grid-template-columns:1fr; }
+        .summary-card { position:static; }
+      }
+      @media (max-width:480px) {
+        body { padding-inline:12px; }
+        .brand { font-size:.72rem; letter-spacing:.06em; }
+        .back-link { font-size:.8rem; }
+        .presets { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      }
+      @media (prefers-reduced-motion:reduce) {
+        *, *::before, *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+      }
+      @keyframes ambient-drift { from { transform:translate3d(0,0,0) scale(.96); } to { transform:translate3d(7vw,4vh,0) scale(1.05); } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Amsoulness home"><span class="brand-dot" aria-hidden="true"></span><span>AMSOULNESS // ASLNS</span></a>
+        <a class="back-link" href="/">← Back to ASLNS</a>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <span class="eyebrow">SECURE RAZORPAY CHECKOUT</span>
+        <h1 id="page-title">Buy Me a Shake</h1>
+        <p>Support Amsoulness / ASLNS with a shake through Razorpay. Payments are confirmed only after the server verifies the checkout signature.</p>
+      </section>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="amount-title">
+          <div class="card-kicker"><span id="amount-title">01 // Pick a shake amount</span><span class="amount-badge" id="summaryBadge">₹99</span></div>
+          <div class="presets" role="group" aria-label="Shake amount presets">
+            <button type="button" class="preset-btn active" data-amount="99" aria-pressed="true"><span class="preset-shakes">1 shake</span><span class="preset-price">₹99</span></button>
+            <button type="button" class="preset-btn" data-amount="249" aria-pressed="false"><span class="preset-shakes">3 shakes</span><span class="preset-price">₹249</span></button>
+            <button type="button" class="preset-btn" data-amount="499" aria-pressed="false"><span class="preset-shakes">5 shakes</span><span class="preset-price">₹499</span></button>
+            <button type="button" class="preset-btn" data-amount="custom" aria-pressed="false"><span class="preset-shakes">Custom</span><span class="preset-price">₹…</span></button>
+          </div>
+
+          <div class="field"><label for="amountInput">Amount (INR)</label><input id="amountInput" name="amount" type="number" inputmode="numeric" min="1" max="100000" step="1" value="99" required /></div>
+          <div class="field"><label for="supporterName">Your name <span>(optional)</span></label><input id="supporterName" name="name" type="text" maxlength="40" autocomplete="name" placeholder="Name" /></div>
+          <div class="field"><label for="supporterNote">A note <span>(optional)</span></label><textarea id="supporterNote" name="note" maxlength="140" placeholder="Keep building awesome tools!"></textarea></div>
+
+          <button type="button" id="payRazorpayBtn" class="primary-btn">Pay ₹99 with Razorpay</button>
+          <p class="fineprint">Choose from the payment methods available in Razorpay Checkout. Payment status is shown as successful only after the server verifies Razorpay’s signature.</p>
+
+          <p id="statusFeedback" class="status-feedback" role="status" aria-live="polite"></p>
+          <section id="statusPanel" class="state-box" hidden aria-live="polite">
+            <span id="stateBadge" class="state-badge"></span>
+            <h2 id="stateTitle"></h2>
+            <p id="stateDesc"></p>
+            <p id="paymentIdRow" class="payment-id" hidden>Razorpay payment ID: <code id="verifiedPaymentId"></code></p>
+            <div id="thankYouMedia" class="thankyou-media"></div>
+          </section>
+        </section>
+
+        <aside class="card summary-card" aria-label="Support summary">
+          <div class="card-kicker"><span>02 // Your support</span><span aria-hidden="true">✦</span></div>
+          <div class="summary-total"><span>Selected amount</span><strong id="sidebarTotal">₹99</strong></div>
+          <div class="receipt-row"><span>To</span><span>Amsoulness / ASLNS</span></div>
+          <div class="receipt-row"><span>Payment</span><span>Razorpay Checkout</span></div>
+          <p class="secure-note">Payments are confirmed by a server-side signature check. Your payment details are handled by Razorpay Checkout.</p>
+          <p class="support-note">Thank you for supporting independent projects. <a href="/">Explore ASLNS</a></p>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/buymeashake.ts"></script>
+  </body>
+</html>

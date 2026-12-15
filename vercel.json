@@ -107,6 +107,24 @@
       ]
     },
     {
+      "source": "/buymeashake",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/buymeashake.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/",
       "headers": [
         {
@@ -246,6 +264,10 @@
     {
       "source": "/tools/whatsapp",
       "destination": "/tools/whatsapp.html"
+    },
+    {
+      "source": "/buymeashake",
+      "destination": "/buymeashake.html"
     },
     {
       "source": "/session/deploy/render",

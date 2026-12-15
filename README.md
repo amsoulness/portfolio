@@ -1,6 +1,6 @@
 <div align="center">
 
-[![Support / Tip](https://img.shields.io/badge/Support%20/%20Tip-Buy%20Me%20a%20Coffee-D6B26E?style=for-the-badge&labelColor=0C0C10&logo=buy-me-a-coffee&logoColor=D6B26E)](https://buymeacoffee.com/amsoulness)
+[![Support / Tip](https://img.shields.io/badge/Support%20/%20Tip-Buy%20Me%20a%20Shake-D6B26E?style=for-the-badge&labelColor=0C0C10)](https://www.aslns.online/buymeashake)
 
 <br/><br/>
 
@@ -148,4 +148,4 @@ I’m learning software development, AI & ML, and cybersecurity, and I also spen
 
 ## Support Development
 
-If you find this project useful, you can [support its development](https://buymeacoffee.com/amsoulness). Thanks for visiting!
+If you find this project useful, you can [support its development with a shake](https://www.aslns.online/buymeashake). Thanks for visiting!

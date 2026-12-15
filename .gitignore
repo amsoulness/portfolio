@@ -79,3 +79,4 @@ renders/forest/chapter-finals-v6/**/*.png
 # Local film staging; published delivery is added only after verification.
 public/experience/film-preview/
 renders/forest/final-queue.log
+.vercel

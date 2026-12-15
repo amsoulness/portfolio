@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(projectRoot, 'index.html'),
         tools: resolve(projectRoot, 'tools/index.html'),
+        buymeashake: resolve(projectRoot, 'buymeashake.html'),
       },
     },
   },
