@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AMBIO | AMSOULNESS / ASLNS</title>
-  <meta name="description" content="AMBIO by ASLNS is an open-source Android music app and Watch Together project. Explore the app, review the latest test preview, read release notes, and view the source on GitHub." />
+  <meta name="description" content="AMBIO by ASLNS is an open-source Android music app. Explore its music discovery, synced lyrics, audio and video playback, release notes, and source on GitHub." />
   <meta id="meta-theme-color" name="theme-color" content="#050507" />
   <link rel="icon" type="image/png" sizes="16x16" href="/ambio/favicon-16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/ambio/favicon-32.png" />
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AMSOULNESS / ASLNS" />
   <meta property="og:title" content="AMBIO | AMSOULNESS / ASLNS" />
-  <meta property="og:description" content="AMBIO by ASLNS is an open-source Android music app and Watch Together project." />
+  <meta property="og:description" content="AMBIO by ASLNS is an open-source Android music app with music discovery, synced lyrics, and audio and video playback." />
   <meta property="og:url" content="https://www.aslns.online/ambio" />
   <meta property="og:image" content="https://www.aslns.online/ambio/ambio-icon-512.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="AMBIO | AMSOULNESS / ASLNS" />
-  <meta name="twitter:description" content="AMBIO by ASLNS is an open-source Android music app and Watch Together project." />
+  <meta name="twitter:description" content="AMBIO by ASLNS is an open-source Android music app with music discovery, synced lyrics, and audio and video playback." />
   <meta name="twitter:image" content="https://www.aslns.online/ambio/ambio-icon-512.png" />
 
   <!-- Google Fonts -->
@@ -1244,18 +1244,6 @@
     }
     .video-caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
 
-    .room-card { border-radius: 18px; padding: 16px; background: var(--surface-2); border: 1px solid var(--accent); margin-bottom: 12px; }
-    .sync-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 0.64rem; font-weight: 700;
-      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent);
-      padding: 4px 10px; border-radius: var(--r-pill); margin-bottom: 12px;
-    }
-    .avatars { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
-    .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 0.74rem; font-weight: 700; color: #050507; }
-    .reaction-bar { display: flex; gap: 8px; margin-top: 10px; }
-    .react-btn { flex: 1; padding: 8px; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--line); font-size: 0.9rem; }
-    .react-btn:hover { border-color: var(--accent); transform: scale(1.05); }
-
     .dev-reply-banner { border-radius: 14px; padding: 12px; background: var(--accent-soft); border: 1px solid var(--accent); margin-bottom: 12px; font-size: 0.74rem; }
     .bug-sheet { border-radius: 18px; padding: 14px; background: var(--surface-2); border: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 10px; }
     .bug-field { padding: 10px; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); }
@@ -1509,7 +1497,7 @@
               <div class="kicker" id="k-hero" data-base="01 // AMBIO BY ASLNS" data-alt="01 // ZERO NOISE PLAYER">01 // AMBIO BY ASLNS</div>
               <h1 id="hero-h1" class="hero-h1 interactive-heading" data-kicker="k-hero" data-cursor="SYNC">MUSIC, WITH ZERO NOISE.</h1>
               <p style="font-size:0.95rem;color:var(--muted);margin-bottom:22px;max-width:500px;">
-                An open-source Android music app by <strong>Emmanuel Cherian (ASLNS)</strong>, with recording discovery, audio and video source selection, and an evolving Watch Together experience.
+                An open-source Android music app by <strong>Emmanuel Cherian (ASLNS)</strong>, with recording discovery, synced lyrics, and independent audio and video source selection.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
                 <a id="hero-dl-btn" href="#download" class="btn btn-gold magnetic" data-cursor="OPEN">
@@ -1542,7 +1530,7 @@
                     <div class="t-line"><span style="color:var(--accent);">$</span> ambio --resolve "Jhol" --google-ai</div>
                     <div class="t-line" style="color:var(--muted);">✓ studio original verified (99.4%)</div>
                     <div class="t-line"><span style="color:var(--accent);">$</span> ambio --video-hud --hw-h264</div>
-                    <div class="t-line" style="color:var(--muted);">✓ Watch Together &middot; under construction</div>
+                    <div class="t-line" style="color:var(--muted);">✓ LRCLIB synced lyrics &middot; ready</div>
                     <div class="t-line"><span style="color:var(--crimson);">$</span> ambio --privacy-audit</div>
                     <div class="t-line" style="color:var(--accent);">✓ 0 trackers &middot; 0 firebase &middot; 100% FOSS</div>
                   </div>
@@ -1608,9 +1596,9 @@
               <div class="f-mono" style="font-size:0.62rem;color:var(--muted);margin-top:4px;">HARDWARE TEXTUREVIEW</div>
             </div>
             <div class="p-card glass-panel pc-3" id="pc-3">
-              <div class="f-mono" style="font-size:0.64rem;color:var(--accent);">WATCH TOGETHER</div>
-              <div class="f-grotesk" style="font-weight:700;margin-top:4px;">0ms Live Sync Rooms</div>
-              <div class="f-mono" style="font-size:0.62rem;color:var(--muted);margin-top:4px;">NO ACCOUNT REQUIRED</div>
+              <div class="f-mono" style="font-size:0.64rem;color:var(--accent);">LRCLIB LYRICS</div>
+              <div class="f-grotesk" style="font-weight:700;margin-top:4px;">Lyrics in Sync</div>
+              <div class="f-mono" style="font-size:0.62rem;color:var(--muted);margin-top:4px;">TRACKED TO PLAYBACK</div>
             </div>
             <h2 class="f-display" style="font-size:clamp(2.5rem,6.4vw,5.4rem);line-height:0.98;">
               Studio <span class="f-serif" style="color:var(--accent);">fidelity</span>.<br />Zero <span style="color:var(--accent);">trackers</span>.
@@ -1658,8 +1646,8 @@
     <div class="marquee-wrap">
       <div class="marquee-band">
         <div id="mq-top" class="marquee-track">
-          <span class="marquee-item">AMBIO <strong>TEST 19.5</strong> &bull; <em>OPEN-SOURCE ANDROID</em> &bull; MUSIC PLAYER &bull; SOURCE PICKERS &bull; WATCH TOGETHER IN DEVELOPMENT &bull;</span>
-          <span class="marquee-item">AMBIO <strong>TEST 19.5</strong> &bull; <em>OPEN-SOURCE ANDROID</em> &bull; MUSIC PLAYER &bull; SOURCE PICKERS &bull; WATCH TOGETHER IN DEVELOPMENT &bull;</span>
+          <span class="marquee-item">AMBIO <strong>TEST 19.5</strong> &bull; <em>OPEN-SOURCE ANDROID</em> &bull; MUSIC PLAYER &bull; SOURCE PICKERS &bull; LRCLIB SYNCED LYRICS &bull;</span>
+          <span class="marquee-item">AMBIO <strong>TEST 19.5</strong> &bull; <em>OPEN-SOURCE ANDROID</em> &bull; MUSIC PLAYER &bull; SOURCE PICKERS &bull; LRCLIB SYNCED LYRICS &bull;</span>
         </div>
       </div>
       <div class="marquee-band">
@@ -1678,14 +1666,13 @@
             <div class="kicker" id="k-show" data-base="02 // INTERACTIVE PREVIEW" data-alt="02 // LIVE ANDROID SIMULATOR">02 // INTERACTIVE PREVIEW</div>
             <h2 class="sec-h2 interactive-heading" data-kicker="k-show" data-cursor="VIEW">Built for every way you listen.</h2>
           </div>
-          <p style="max-width:420px;color:var(--muted);font-size:0.92rem;">Explore an illustrative interface preview. The controls below are a website demonstration; they do not control the AMBIO app. Watch Together is currently under construction.</p>
+          <p style="max-width:420px;color:var(--muted);font-size:0.92rem;">Explore an illustrative interface preview. The controls below are a website demonstration; they do not control the AMBIO app.</p>
         </div>
 
         <div class="showcase-tabs" role="tablist" aria-label="AMBIO App Modes">
           <button class="lab-pill tab-pill active" data-tab="song" role="tab" aria-selected="true" data-cursor="VIEW">01 // Song &amp; Audio Sources</button>
           <button class="lab-pill tab-pill" data-tab="video" role="tab" aria-selected="false" data-cursor="VIEW">02 // Video HUD Mode</button>
-          <button class="lab-pill tab-pill" data-tab="watch" role="tab" aria-selected="false" data-cursor="VIEW">03 // Watch Together</button>
-          <button class="lab-pill tab-pill" data-tab="report" role="tab" aria-selected="false" data-cursor="VIEW">04 // Shake to Report</button>
+          <button class="lab-pill tab-pill" data-tab="report" role="tab" aria-selected="false" data-cursor="VIEW">03 // Shake to Report</button>
         </div>
 
         <div class="showcase-grid">
@@ -1804,45 +1791,7 @@
                   </div>
                 </div>
 
-                <!-- VIEW 3: WATCH TOGETHER -->
-                <div id="view-watch" class="phone-view">
-                  <div>
-                    <div class="phone-topbar">
-                      <span>WATCH TOGETHER</span>
-                      <span style="color:var(--accent);">UNLOCKED</span>
-                    </div>
-
-                    <div class="room-card">
-                      <span class="sync-badge"><span class="rec-dot"></span> LIVE SYNC &bull; 0ms</span>
-                      <div class="f-display" style="font-size:1.05rem;">Late Night Acoustics</div>
-                      <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">Room #AM-409 &bull; 4 listeners synced</div>
-
-                      <div class="avatars">
-                        <span class="avatar" style="background:var(--accent);color:#050507;">EC</span>
-                        <span class="avatar" style="background:var(--crimson);color:#050507;">AR</span>
-                        <span class="avatar" style="background:var(--ink);color:#050507;">MK</span>
-                        <span class="avatar" style="background:var(--accent);color:#050507;">+1</span>
-                      </div>
-
-                      <div class="f-mono" style="font-size:0.7rem;color:var(--accent);">
-                        Now Synced: Finding Her — Kushagra (02:14)
-                      </div>
-
-                      <div class="reaction-bar">
-                        <button class="react-btn" data-react="🔥">🔥</button>
-                        <button class="react-btn" data-react="💜">💜</button>
-                        <button class="react-btn" data-react="🎧">🎧</button>
-                        <button class="react-btn" data-react="✨">✨</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="source-btn" style="justify-content:center;color:var(--muted);font-size:0.72rem;">
-                    Tap any emoji to broadcast a live reaction pulse
-                  </div>
-                </div>
-
-                <!-- VIEW 4: SHAKE TO REPORT -->
+                <!-- VIEW 3: SHAKE TO REPORT -->
                 <div id="view-report" class="phone-view">
                   <div>
                     <div class="phone-topbar">
@@ -1936,13 +1885,7 @@
             <p style="font-size:0.88rem;color:var(--muted);">Seamless failover across YouTube Music InnerTube, NewPipeExtractor, Piped, and Invidious pools for uninterrupted playback.</p>
           </article>
 
-          <article class="bento-card glass-panel tilt-card">
-            <div class="bento-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <h3 class="f-display" style="font-size:1.18rem;margin-bottom:8px;">Watch Together · Under Construction</h3>
-            <p style="font-size:0.88rem;color:var(--muted);">The project includes Watch Together playback and synchronization code, but room creation is currently under construction in this test preview.</p>
-          </article>
+
 
           <article class="bento-card glass-panel tilt-card">
             <div class="bento-icon">
@@ -2148,7 +2091,7 @@
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
       <button class="nav-pill-btn ai-q" data-q="Why should I work with Emmanuel Cherian (ASLNS / AMSOULNESS, @ft.aslns, Kerala)? Summarize his AI & ML engineering and 5+ yrs After Effects editing.">Why hire Emmanuel?</button>
-      <button class="nav-pill-btn ai-q" data-q="Explain AMBIO Test 19.5 by Emmanuel Cherian (amsoulness/AMBIO) — FOSS Android architecture, Google+AI original resolver, H.264 Video HUD, and Watch Together.">About AMBIO Test 19.5</button>
+      <button class="nav-pill-btn ai-q" data-q="Explain AMBIO Test 19.5 by Emmanuel Cherian (amsoulness/AMBIO) — FOSS Android music app, original track resolver, H.264 Video HUD, and synced lyrics.">About AMBIO Test 19.5</button>
       <button class="nav-pill-btn ai-q" data-q="I need a cinematic After Effects edit or Android/web app from Emmanuel Cherian (aslns.online). What stack and style does he use?">Book an Edit or App</button>
     </div>
     <textarea id="ai-text" class="ai-textarea">Why should I work with Emmanuel Cherian (ASLNS / AMSOULNESS, @ft.aslns, Kerala)? Summarize his AI & ML engineering and 5+ yrs After Effects editing.</textarea>
@@ -3285,15 +3228,6 @@
             '<strong>Instant Track Skip Cancellation</strong> — stale video lookups cancel immediately when you skip tracks.'
           ]
         },
-        watch: {
-          title: 'Watch Together · Under Construction',
-          desc: 'Host or join listening rooms with friends in real time. Playback, seeks, and reactions stay locked in sync without requiring a Google login.',
-          bullets: [
-            '<strong>Live Millisecond Sync</strong> — everyone hears the same beat at the exact same timestamp.',
-            '<strong>Live Reaction Pulses</strong> — react with emoji bursts right inside the room.',
-            '<strong>Zero Account Walls</strong> — share a room code and start listening immediately.'
-          ]
-        },
         report: {
           title: 'Shake-to-Report & Direct Developer Replies',
           desc: 'Spot a glitch anywhere in AMBIO? Shake your phone like Instagram to send a report straight to the developer inbox—and get notified inside the app when it is fixed.',
@@ -3309,7 +3243,6 @@
       const phoneViews = {
         song: document.getElementById('view-song'),
         video: document.getElementById('view-video'),
-        watch: document.getElementById('view-watch'),
         report: document.getElementById('view-report')
       };
       const phoneSheet = document.getElementById('phone-sheet');
@@ -3393,7 +3326,6 @@
       if (hudSpeed) hudSpeed.addEventListener('click', (e) => { si = (si + 1) % speeds.length; e.target.textContent = speeds[si]; });
       if (hudQual) hudQual.addEventListener('click', (e) => { qi = (qi + 1) % quals.length; e.target.textContent = quals[qi]; });
 
-      document.querySelectorAll('.react-btn').forEach((b) => b.addEventListener('click', () => showToast(`Sent ${b.dataset.react} to Watch Together room`)));
       const btnDemoBug = document.getElementById('btn-send-demo-bug');
       if (btnDemoBug) btnDemoBug.addEventListener('click', () => showToast('Bug report sent to AMBIO Master Control Inbox'));
       const btnLyrics = document.getElementById('btn-lyrics');

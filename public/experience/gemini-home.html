@@ -1669,7 +1669,7 @@
                     <div class="t-line"><span style="color:var(--accent);">$</span> ambio --resolve "Jhol" --google-ai</div>
                     <div class="t-line" style="color:var(--muted);">✓ studio original verified (99.4%)</div>
                     <div class="t-line"><span style="color:var(--accent);">$</span> ambio --video-hud --hw-h264</div>
-                    <div class="t-line" style="color:var(--muted);">✓ Watch Together synced &middot; 0ms lag</div>
+                    <div class="t-line" style="color:var(--muted);">✓ LRCLIB synced lyrics &middot; ready</div>
                     <div class="t-line"><span style="color:var(--crimson);">$</span> ae-render --comp darkroom_24fps</div>
                     <div class="t-line" style="color:var(--accent);">✓ frame locked &middot; ready to ship</div>
                   </div>
@@ -1877,10 +1877,10 @@
               <div id="iso-kicker" class="f-mono" style="font-size:0.7rem;font-weight:700;color:var(--accent);margin-bottom:8px;">LAYER 01 // PRESENTATION</div>
               <h3 id="iso-title" class="f-display" style="font-size:1.65rem;margin-bottom:12px;">UI &amp; H.264 Video HUD</h3>
               <p id="iso-desc" style="color:var(--muted);font-size:0.92rem;margin-bottom:18px;">
-                Built in Jetpack Compose with hardware-accelerated H.264 video decoding, lifecycle-safe TextureView, synced LRCLIB lyrics, and real-time Watch Together rooms.
+                Built in Jetpack Compose with hardware-accelerated H.264 video decoding, lifecycle-safe TextureView, synced LRCLIB lyrics.
               </p>
               <div id="iso-tags" class="tags">
-                <span class="tag">Jetpack Compose</span><span class="tag">H.264 HW HUD</span><span class="tag">Watch Together</span><span class="tag">LRCLIB</span>
+                <span class="tag">Jetpack Compose</span><span class="tag">H.264 HW HUD</span><span class="tag">LRCLIB</span>
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:16px;border-top:1px solid var(--line);">
@@ -2234,7 +2234,7 @@
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
       <button class="nav-pill-btn ai-q" data-q="Why should I work with Emmanuel Cherian (ASLNS / AMSOULNESS, @ft.aslns, Kerala)? Summarize his AI & ML engineering and 5+ yrs After Effects editing.">Why hire Emmanuel?</button>
-      <button class="nav-pill-btn ai-q" data-q="Explain AMBIO v1.0.0 by Emmanuel Cherian (amsoulness/AMBIO) — FOSS Android architecture, Google+AI original resolver, H.264 Video HUD, and Watch Together.">About AMBIO v1.0.0</button>
+      <button class="nav-pill-btn ai-q" data-q="Explain AMBIO v1.0.0 by Emmanuel Cherian (amsoulness/AMBIO) — FOSS Android architecture, Google+AI original resolver, H.264 Video HUD, and synced lyrics.">About AMBIO v1.0.0</button>
       <button class="nav-pill-btn ai-q" data-q="I need a cinematic After Effects edit or Android/web app from Emmanuel Cherian (aslns.online). What stack and style does he use?">Book an Edit or App</button>
     </div>
     <textarea id="ai-text" class="ai-textarea">Why should I work with Emmanuel Cherian (ASLNS / AMSOULNESS, @ft.aslns, Kerala)? Summarize his AI & ML engineering and 5+ yrs After Effects editing.</textarea>
@@ -3252,8 +3252,8 @@
       const projects = [
         {
           id: '01', name: 'AMBIO v1.0.0', sub: 'FOSS Android Music & Video App',
-          desc: '100% FOSS Android player with zero Play Services, AI-verified original tracks, hardware-accelerated Video HUD, and Watch Together.',
-          tags: ['Kotlin', 'FOSS', 'AI Resolver', 'Watch Together'],
+          desc: '100% FOSS Android player with zero Play Services, AI-verified original tracks, hardware-accelerated Video HUD, and synced lyrics.',
+          tags: ['Kotlin', 'FOSS', 'AI Resolver', 'LRCLIB Lyrics'],
           points: ['Zero Google Play Services or Firebase.', 'Direct Audio Sources right below Lyrics Provider.', 'Hardware H.264 Video HUD with zero black-screen glitches.'],
           links: [{ label: 'Open /ambio', url: '/ambio' }, { label: 'GitHub ↗', url: 'https://github.com/amsoulness/AMBIO' }],
           isAmbio: true
@@ -3364,7 +3364,7 @@
       });
 
       const isoData = [
-        { k: 'LAYER 01 // PRESENTATION', t: 'UI & H.264 Video HUD', d: 'Built in Jetpack Compose with hardware-accelerated H.264 video decoding, lifecycle-safe TextureView, synced LRCLIB lyrics, and real-time Watch Together rooms.', tags: ['Jetpack Compose', 'H.264 HW HUD', 'Watch Together', 'LRCLIB'] },
+        { k: 'LAYER 01 // PRESENTATION', t: 'UI & H.264 Video HUD', d: 'Built in Jetpack Compose with hardware-accelerated H.264 video decoding, lifecycle-safe TextureView, synced LRCLIB lyrics.', tags: ['Jetpack Compose', 'H.264 HW HUD', 'LRCLIB'] },
         { k: 'LAYER 02 // INTELLIGENCE', t: 'Google+AI Original Resolver', d: 'Combines title-only discovery with BM25 / Jaro-Winkler & open-source AI scoring to verify true studio audio and official music videos while rejecting covers and slowed edits.', tags: ['Google+AI', 'BM25', 'Originality Filter', 'Per-Track Memory'] },
         { k: 'LAYER 03 // NETWORK', t: 'Multi-Server Stream Waterfall', d: 'Seamless automatic failover across YouTube Music InnerTube, NewPipeExtractor, Piped, and Invidious pools locked strictly to canonical track IDs.', tags: ['InnerTube', 'NewPipe', 'Piped', 'Invidious'] },
         { k: 'LAYER 04 // FOUNDATION', t: 'Zero-Play-Services FOSS Core', d: '100% open-source Kotlin codebase with zero Google Play Services, zero Firebase telemetry, and verifiable SHA-256 GitHub Releases.', tags: ['Kotlin', '100% FOSS', 'Zero Trackers', 'SHA-256'] }
@@ -3441,7 +3441,7 @@
         { id: 0, title: '01 INGEST & AI', cat: 'hybrid', px: 0.06, py: 0.36, desc: 'Title-only discovery, NLP originality classification, and raw 24fps footage intake before routing into Kotlin or After Effects.', tags: ['Python', 'NLP', 'Metadata'] },
         { id: 1, title: '02 KOTLIN CORE', cat: 'code', px: 0.32, py: 0.14, desc: 'Zero-tracker Android audio/video engine with InnerTube, NewPipe, and Piped failover locked to canonical track IDs.', tags: ['Kotlin', 'ExoPlayer', 'FOSS'] },
         { id: 2, title: '03 MOTION & VFX', cat: 'cinema', px: 0.32, py: 0.62, desc: '5+ years of After Effects compositing, DaVinci Resolve darkroom grading, Blender 3D elements, and kinetic typography.', tags: ['After Effects', 'Resolve', 'Blender'] },
-        { id: 3, title: '04 SYNC ENGINE', cat: 'code', px: 0.60, py: 0.24, desc: 'Real-time Watch Together room state, synced LRCLIB lyrics, and instant track-skip cancellation.', tags: ['Watch Together', 'WebSockets', 'LRCLIB'] },
+        { id: 3, title: '04 LYRIC SYNC', cat: 'code', px: 0.60, py: 0.24, desc: 'LRCLIB lyrics stay aligned with playback, while track changes cancel stale source lookups.', tags: ['LRCLIB', 'Synced Lyrics', 'Playback'] },
         { id: 4, title: '05 PRODUCTION SHIP', cat: 'hybrid', px: 0.76, py: 0.56, desc: 'Signed FOSS APK releases on GitHub, aslns.online launch pages, and 24fps master exports delivered worldwide.', tags: ['GitHub Releases', 'aslns.online', '24fps Master'] }
       ];
       const edges = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 4]];
