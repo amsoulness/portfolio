@@ -1500,8 +1500,8 @@
                 An open-source Android music app by <strong>Emmanuel Cherian (ASLNS)</strong>, with search, playlists, downloads, synced lyrics, translations, and playback controls.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-                <a id="hero-dl-btn" href="#download" class="btn btn-gold magnetic" data-cursor="OPEN">
-                  <span id="hero-dl-label">Download AMBIO APK &darr;</span>
+                <a id="hero-dl-btn" href="https://github.com/amsoulness/AMBIO/releases/download/v1.0.0/AMBIO-v1.0.0.apk" class="btn btn-gold magnetic" data-cursor="OPEN">
+                  <span id="hero-dl-label">Download AMBIO 1.0.0 APK ↓</span>
                 </a>
                 <a href="https://github.com/amsoulness/AMBIO" target="_blank" rel="noopener noreferrer" class="btn btn-outline magnetic" data-cursor="OPEN">View on GitHub ↗</a>
               </div>
@@ -1943,8 +1943,8 @@
               <h3 id="dl-filename" class="f-display" style="font-size:1.6rem;margin-bottom:4px;">Finding latest APK…</h3>
               <p style="font-size:0.88rem;color:var(--muted);">Android 8.0+ &bull; arm64-v8a and armeabi-v7a</p>
             </div>
-            <a id="main-apk-btn" href="https://github.com/amsoulness/AMBIO/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-gold magnetic" style="padding:15px 30px;font-size:0.95rem;" data-cursor="OPEN">
-              <span id="main-apk-label">See latest GitHub release ↗</span>
+            <a id="main-apk-btn" href="https://github.com/amsoulness/AMBIO/releases/download/v1.0.0/AMBIO-v1.0.0.apk" class="btn btn-gold magnetic" style="padding:15px 30px;font-size:0.95rem;" data-cursor="OPEN">
+              <span id="main-apk-label">Download AMBIO 1.0.0 APK ↓</span>
             </a>
           </div>
 
@@ -3459,14 +3459,15 @@
           }).catch(() => {});
         })
         .catch(() => {
-          document.getElementById('hero-eyebrow').textContent = 'LATEST RELEASE · OPEN GITHUB FOR CURRENT DETAILS';
-          document.getElementById('stat-ver').textContent = 'Open latest releases';
-          document.getElementById('dl-filename').textContent = 'See the latest AMBIO release on GitHub';
-          document.getElementById('main-apk-btn').href = latestReleaseUrl;
-          document.getElementById('main-apk-label').textContent = 'Open latest GitHub release ↗';
-          document.getElementById('hero-dl-btn').href = latestReleaseUrl;
-          document.getElementById('hero-dl-label').textContent = 'Open latest AMBIO release ↗';
-          document.getElementById('stat-date').textContent = 'View on GitHub';
+          const stableApkUrl = 'https://github.com/amsoulness/AMBIO/releases/download/v1.0.0/AMBIO-v1.0.0.apk';
+          document.getElementById('hero-eyebrow').textContent = 'OFFICIAL AMBIO MUSIC · DIRECT APK DOWNLOAD';
+          document.getElementById('stat-ver').textContent = 'AMBIO 1.0.0';
+          document.getElementById('dl-filename').textContent = 'AMBIO-v1.0.0.apk';
+          document.getElementById('main-apk-btn').href = stableApkUrl;
+          document.getElementById('main-apk-label').textContent = 'Download AMBIO 1.0.0 APK ↓';
+          document.getElementById('hero-dl-btn').href = stableApkUrl;
+          document.getElementById('hero-dl-label').textContent = 'Download AMBIO 1.0.0 ↓';
+          document.getElementById('stat-date').textContent = 'Official stable release';
           document.getElementById('stat-downloads').textContent = '—';
           document.getElementById('stat-size').textContent = '—';
         });
