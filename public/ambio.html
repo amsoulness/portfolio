@@ -3397,73 +3397,66 @@
         });
       }
 
-      /* Live GitHub Releases API Sync */
+      /* Read the package-specific stable feed first; the migration bridge has a separate legacy feed. */
       const latestReleaseUrl = 'https://github.com/amsoulness/AMBIO/releases/latest';
-      fetch('https://api.github.com/repos/amsoulness/AMBIO/releases?per_page=10', {
-        headers: { Accept: 'application/vnd.github+json' },
+      fetch('https://raw.githubusercontent.com/amsoulness/AMBIO/main/updates/v1/android.json', {
+        headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
         cache: 'no-store'
       })
         .then((response) => {
-          if (!response.ok) throw new Error('Release lookup unavailable');
+          if (!response.ok) throw new Error('AMBIO stable feed unavailable');
           return response.json();
         })
-        .then((releases) => {
-          if (!Array.isArray(releases) || releases.length === 0) throw new Error('No releases returned');
-
-          const latestRelease = releases[0];
-          const apkRelease = releases.find((release) => Array.isArray(release.assets) &&
-            release.assets.some((asset) => asset.name && asset.name.toLowerCase().endsWith('.apk')));
-          const latestTag = latestRelease.tag_name || 'Latest';
-          const latestApkTag = apkRelease && apkRelease.tag_name ? apkRelease.tag_name : latestTag;
-          const assets = apkRelease && Array.isArray(apkRelease.assets) ? apkRelease.assets : [];
-          const apk = assets.find((asset) => asset.name && asset.name.toLowerCase().endsWith('.apk'));
-          const totalDownloads = assets.reduce((sum, asset) => sum + (asset.download_count || 0), 0);
+        .then((feed) => {
+          if (!feed || feed.applicationId !== 'com.aslns.ambio.music' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(feed.versionName || '') ||
+              !/^https:\/\/github\.com\/amsoulness\/AMBIO\/releases\/download\//.test(feed.downloadUrl || '') ||
+              !/^AMBIO-v[0-9][0-9A-Za-z.+_-]*\.apk$/i.test(decodeURIComponent(feed.downloadUrl.split('/').pop().split('?')[0])) ||
+              !Number.isSafeInteger(feed.size) || feed.size <= 0 || !/^[a-fA-F0-9]{64}$/.test(feed.sha256 || '')) {
+            throw new Error('AMBIO stable feed is invalid');
+          }
+          const latestTag = `v${feed.versionName.replace(/^v/i, '')}`;
+          const latestApkTag = latestTag;
+          const releaseUrl = feed.notesUrl || `https://github.com/amsoulness/AMBIO/releases/tag/${latestTag}`;
+          const apkName = decodeURIComponent(feed.downloadUrl.split('/').pop().split('?')[0]);
 
           document.getElementById('hero-eyebrow').textContent = `OFFICIAL ${latestTag} • OPEN SOURCE • ANDROID`;
           document.getElementById('stat-ver').textContent = `${latestTag} Official`;
-          document.getElementById('github-rel-link').href = latestRelease.html_url || latestReleaseUrl;
+          document.getElementById('github-rel-link').href = releaseUrl;
           document.querySelectorAll('.marquee-version').forEach((node) => { node.textContent = latestTag; });
           document.getElementById('showcase-version').textContent = `AMBIO ${latestTag}`;
           document.getElementById('ai-about-ambio').textContent = `About AMBIO ${latestTag}`;
 
-          if (latestRelease.published_at) {
-            document.getElementById('stat-date').textContent = new Date(latestRelease.published_at).toLocaleDateString('en-US', {
-              month: 'short', day: 'numeric', year: 'numeric'
-            });
-          }
-          document.getElementById('stat-downloads').textContent = totalDownloads.toLocaleString();
+          document.getElementById('stat-date').textContent = 'Official stable release';
+          document.getElementById('stat-downloads').textContent = '—';
 
           const apkButton = document.getElementById('main-apk-btn');
           const heroButton = document.getElementById('hero-dl-btn');
-          if (apk) {
-            const mb = (apk.size / (1024 * 1024)).toFixed(1);
-            document.getElementById('stat-size').textContent = `${mb} MB`;
-            document.getElementById('dl-filename').textContent = apk.name;
-            apkButton.href = apk.browser_download_url;
-            document.getElementById('main-apk-label').textContent = `Download ${latestApkTag} APK (${mb} MB) ↓`;
-            heroButton.href = apk.browser_download_url;
-            document.getElementById('hero-dl-label').textContent = `Download AMBIO ${latestApkTag} ↓`;
-          } else {
-            document.getElementById('stat-size').textContent = 'No APK attached';
-            document.getElementById('dl-filename').textContent = 'No APK is attached to the latest releases yet.';
-            apkButton.href = latestRelease.html_url || latestReleaseUrl;
-            document.getElementById('main-apk-label').textContent = 'View latest release ↗';
-            heroButton.href = latestRelease.html_url || latestReleaseUrl;
-            document.getElementById('hero-dl-label').textContent = 'View latest AMBIO release ↗';
-          }
+          const mb = (feed.size / (1024 * 1024)).toFixed(1);
+          document.getElementById('stat-size').textContent = `${mb} MB`;
+          document.getElementById('dl-filename').textContent = apkName;
+          apkButton.href = feed.downloadUrl;
+          document.getElementById('main-apk-label').textContent = `Download ${latestApkTag} APK (${mb} MB) ↓`;
+          heroButton.href = feed.downloadUrl;
+          document.getElementById('hero-dl-label').textContent = `Download AMBIO ${latestApkTag} ↓`;
 
           const shaTextNode = document.getElementById('sha-value');
           const copyButton = document.getElementById('copy-sha');
-          const checksum = typeof (apkRelease && apkRelease.body) === 'string'
-            ? apkRelease.body.match(/\b[a-fA-F0-9]{64}\b/)
-            : null;
-          if (checksum) {
-            shaText = checksum[0].toLowerCase();
-            shaTextNode.textContent = shaText;
-            copyButton.disabled = false;
-          } else {
-            shaTextNode.textContent = 'No checksum was published with this release.';
-          }
+          shaText = feed.sha256.toLowerCase();
+          shaTextNode.textContent = shaText;
+          copyButton.disabled = false;
+
+          /* Optional counts/date enhancement; never let this API replace the package-specific feed. */
+          fetch('https://api.github.com/repos/amsoulness/AMBIO/releases/latest', {
+            headers: { Accept: 'application/vnd.github+json' },
+            cache: 'no-store'
+          }).then((response) => response.ok ? response.json() : null).then((release) => {
+            if (!release || release.draft || release.prerelease || release.tag_name !== latestTag) return;
+            const totalDownloads = (release.assets || []).reduce((sum, asset) => sum + (/^AMBIO-v[0-9][0-9A-Za-z.+_-]*\.apk$/i.test(asset.name || '') ? (asset.download_count || 0) : 0), 0);
+            document.getElementById('stat-downloads').textContent = totalDownloads.toLocaleString();
+            if (release.published_at) document.getElementById('stat-date').textContent = new Date(release.published_at).toLocaleDateString('en-US', {
+              month: 'short', day: 'numeric', year: 'numeric'
+            });
+          }).catch(() => {});
         })
         .catch(() => {
           document.getElementById('hero-eyebrow').textContent = 'LATEST RELEASE · OPEN GITHUB FOR CURRENT DETAILS';
